@@ -46,8 +46,17 @@ service cloud.firestore {
       match /items/{iid} {
         allow read: if isMember(cid);
         allow create: if isMember(cid) && request.resource.data.by == request.auth.uid;
-        allow update: if isMember(cid) && resource.data.by == request.auth.uid
-                      && request.resource.data.by == request.auth.uid;
+        allow update: if isMember(cid)
+                      && (resource.data.by == request.auth.uid || isCourseOwner(cid))
+                      && request.resource.data.by == resource.data.by;
+        allow delete: if signedIn() && (resource.data.by == request.auth.uid || isCourseOwner(cid));
+      }
+      match /folders/{fid} {
+        allow read: if isMember(cid);
+        allow create: if isMember(cid) && request.resource.data.by == request.auth.uid;
+        allow update: if isMember(cid)
+                      && (resource.data.by == request.auth.uid || isCourseOwner(cid))
+                      && request.resource.data.by == resource.data.by;
         allow delete: if signedIn() && (resource.data.by == request.auth.uid || isCourseOwner(cid));
       }
       match /pages/{pid} {

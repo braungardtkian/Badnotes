@@ -197,6 +197,19 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 .thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:16px}
 .thumbs button{display:flex;flex-direction:column;gap:6px;align-items:center;font-size:13px;color:var(--mute);font-weight:600}
 .thumbs canvas{width:100%;aspect-ratio:1000/1414;border-radius:3px;box-shadow:0 1px 5px rgba(0,0,0,.22);display:block}
+.crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:800}
+.crumbs button{padding:0 12px;border-radius:9px;background:var(--paper);border:2px solid var(--edge);min-height:38px;font-weight:700}
+.crumbs button:last-child{background:var(--yel);color:#111216;border-color:#111216}
+.fhead{display:flex;align-items:center;gap:10px;background:var(--paper);border:2.5px solid var(--edge);border-left:12px solid var(--c);border-radius:16px;padding:14px;box-shadow:4px 4px 0 var(--hs)}.fhead>div{flex:1;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.fold{position:relative;text-align:left;background:color-mix(in srgb,var(--c) 24%,var(--paper));color:var(--ink);border:2.5px solid var(--edge);border-radius:4px 16px 16px 16px;box-shadow:5px 5px 0 var(--hs);padding:20px 14px 14px;min-height:132px;display:flex;flex-direction:column;gap:5px;justify-content:flex-end;margin-top:14px}
+.fold:hover{transform:translate(-2px,-2px)}
+.ftab{position:absolute;left:-2.5px;top:-15px;width:48%;height:17px;background:var(--c);border:2.5px solid var(--edge);border-bottom:0;border-radius:9px 9px 0 0}
+.fold b{font-size:17px;font-weight:800;line-height:1.2;hyphens:auto;overflow-wrap:break-word}.fold small{color:var(--mute);font-size:13px;font-weight:600}
+.fold.past{opacity:.62}
+.due{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--paper);color:var(--ink);border:2px solid var(--edge);width:max-content;max-width:100%}
+.due.soon{background:var(--acc);color:#fff;border-color:#111216}.due.over{color:var(--mute)}
+.mvl{flex-direction:column;align-items:stretch}.mvl button{justify-content:flex-start;gap:10px}
+.fdot{width:14px;height:14px;border-radius:4px;background:var(--c);border:2px solid var(--edge);flex:none}
 .thumbs .on canvas{outline:3px solid var(--blue);outline-offset:2px}
 .addt{justify-content:center;width:100%;aspect-ratio:1000/1414;border:2px dashed var(--line)!important;border-radius:6px}
 .stks{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:10px;margin-top:14px}
@@ -1002,7 +1015,7 @@ const C={
     const c={id:code,name,color,owner:store.uid,at:Date.now()};await D('courses/'+code).set(c);await this.addMe(code);return c},
   async join(code){const x=await D('courses/'+code).get();if(!x.exists)return null;await this.addMe(code);return clean(x.data())},
   async leave(c){await D('courses/'+c.id+'/members/'+store.uid).delete().catch(()=>{});await D(this.my()+'/'+c.id).delete()},
-  async del(c){for(const sub of['items','pages','members']){const s=await CL('courses/'+c.id+'/'+sub).get();await Promise.all(s.docs.map(d=>D('courses/'+c.id+'/'+sub+'/'+did(d)).delete().catch(()=>{})))}
+  async del(c){for(const sub of['items','pages','folders','members']){const s=await CL('courses/'+c.id+'/'+sub).get();await Promise.all(s.docs.map(d=>D('courses/'+c.id+'/'+sub+'/'+did(d)).delete().catch(()=>{})))}
     await D('courses/'+c.id).delete();await D(this.my()+'/'+c.id).delete().catch(()=>{})},
   async members(cid){const s=await CL('courses/'+cid+'/members').get();return s.docs.map(d=>(d.data()||{}).uid).filter(Boolean)},
   async items(cid){const s=await CL('courses/'+cid+'/items').get();return s.docs.map(d=>clean(d.data()||{})).filter(i=>i.id&&Array.isArray(i.pages))},
@@ -1011,6 +1024,10 @@ const C={
     for(const p of pgs){const id=gid();ids.push(id);await D('courses/'+cid+'/pages/'+id).set(clean({id,tpl:p.tpl||'blank',bg:p.bg||'w',bgA:p.bgA,bgD:p.bgD,bgF:p.bgF,items:pack(p.items)}))}
     const it=clean({...meta,pages:ids,by:store.uid,at:Date.now()});await D('courses/'+cid+'/items/'+meta.id).set(it);
     if(old)await Promise.all(old.map(id=>D('courses/'+cid+'/pages/'+id).delete().catch(()=>{})));return it},
+  async folders(cid){const s=await CL('courses/'+cid+'/folders').get();return s.docs.map(d=>clean(d.data()||{})).filter(f=>f.id&&f.name)},
+  async saveFolder(cid,f){await D('courses/'+cid+'/folders/'+f.id).set(clean({...f,end:f.end||null,parent:f.parent||null}))},
+  async delFolder(cid,f){await D('courses/'+cid+'/folders/'+f.id).delete()},
+  async moveItem(cid,it,to){const n=clean({...it,folder:to||null});await D('courses/'+cid+'/items/'+it.id).set(n);return n},
   async unshare(cid,it){await Promise.all(it.pages.map(id=>D('courses/'+cid+'/pages/'+id).delete().catch(()=>{})));await D('courses/'+cid+'/items/'+it.id).delete()}
 };
 const permErr=()=>toast('Das hat nicht geklappt – bist du online und noch im Kurs?');
@@ -1029,45 +1046,102 @@ function renderCourses(){
   g.innerHTML=`<div class="cact full"><button class="btn pri" id="cNew">${ic('plus')}Kurs anlegen</button><button class="btn sec" id="cJoin">Mit Code beitreten</button></div>`+
     courses.map(c=>`<button class="course" data-c="${esc(c.id)}" style="--c:${cCol(c)}"><b>${esc(c.name)}</b><small>${c.owner===store.uid?'Von dir angelegt':'Beigetreten'} · Code ${esc(c.id)}</small></button>`).join('');
 }
+let curFolder=null;
+const today0=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+const dayDiff=e=>{if(!e)return null;const[y,m,d]=e.split('-').map(Number);return Math.round((new Date(y,m-1,d)-today0())/864e5)};
+const fmtEnd=e=>{const[y,m,d]=e.split('-').map(Number);return new Date(y,m-1,d).toLocaleDateString('de-DE',{day:'numeric',month:'short',year:'numeric'})};
+const fCol=f=>COV.includes(f.color)?f.color:COV[0];
+function endBadge(f){const n=dayDiff(f.end);if(n===null)return '';const t=n<0?'Beendet':n===0?'Heute!':n===1?'Morgen':`Noch ${n} Tage`;return `<span class="due ${n<0?'over':n<=7?'soon':''}">${t} · ${fmtEnd(f.end)}</span>`}
+function folderPath(fid){const out=[];let f=cData.folders.find(x=>x.id===fid),g=0;while(f&&g++<50){out.unshift(f);f=cData.folders.find(x=>x.id===f.parent)}return out}
+const canEdit=(c,x)=>x.by===store.uid||c.owner===store.uid;
 async function renderCourse(c){
   const m=$('#libMsg'),g=$('#grid');m.hidden=true;
   const head=`<div class="chead full" style="--c:${cCol(c)}"><button class="ico" id="cBack" aria-label="Zurück zu den Kursen"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div><h2>${esc(c.name)}</h2>
     <p>Beitrittscode <span class="code">${esc(c.id)}</span><button class="chip" id="cCopy">Code kopieren</button></p><p class="mem" id="memL">Mitglieder werden geladen …</p></div>
-    <button class="ico" id="cMenu" aria-label="Kurs-Optionen">${ic('more','fat')}</button></div>
-    <div class="cact full"><button class="btn pri" id="cShare">${ic('plus')}Notizbuch freigeben</button></div>
-    <h3 class="h3 full">Geteilt in diesem Kurs</h3>`;
+    <button class="ico" id="cMenu" aria-label="Kurs-Optionen">${ic('more','fat')}</button></div>`;
   if(!cData||cData.c!==c){
     g.innerHTML=head+'<p class="full" style="color:var(--mute)">Lädt …</p>';
-    try{const[items,mem]=await Promise.all([C.items(c.id),C.members(c.id)]);const names={};
+    try{const[items,mem,folders]=await Promise.all([C.items(c.id),C.members(c.id),C.folders(c.id).catch(()=>[])]);const names={};
       try{if(store.user&&store.user.profiles){const ps=await store.user.profiles([...new Set([...mem,...items.map(i=>i.by)])]);for(const k in ps)names[k]=(ps[k]&&ps[k].name)||''}}catch(e){}
-      cData={c,items,mem,names}}catch(e){cData={c,items:[],mem:[],names:{}};toast('Kurs konnte nicht geladen werden')}
+      cData={c,items,mem,names,folders}}catch(e){cData={c,items:[],mem:[],names:{},folders:[]};toast('Kurs konnte nicht geladen werden')}
     if(curCourse!==c||filter!=='courses'||cur)return;
   }
-  const{items,mem,names}=cData,nm=id=>id===store.uid?'dir':(names[id]||'jemandem');
-  g.innerHTML=head+(items.length?'':'<p class="full" style="color:var(--mute)">Noch nichts geteilt. Tippe auf „Notizbuch freigeben“ oder wähle im Notizbuch-Menü „In einem Kurs freigeben“.</p>')+
-    [...items].sort((a,b)=>b.at-a.at).map(it=>{const id=esc(it.id),mine=it.by===store.uid;
-      return `<div><button class="cover" style="--c:${COV.includes(it.cover)?it.cover:COV[0]}" data-sopen="${id}" aria-label="${esc(it.title)} ansehen"><span class="lb">${esc(it.title)}</span></button>
-      <div class="meta"><div><b>${esc(it.title)}</b><small>${it.pages.length} ${it.pages.length===1?'Seite':'Seiten'} · von ${esc(nm(it.by))} · ${fmt(it.at)}</small>
-      <div class="sacts"><button data-scopy="${id}">Kopie speichern</button>${mine?`<button data-supd="${id}">Aktualisieren</button><button data-sdel="${id}" class="danger">Entfernen</button>`:''}</div></div></div></div>`}).join('');
+  const{items,mem,names,folders}=cData,nm=id=>id===store.uid?'dir':(names[id]||'jemandem');
+  if(curFolder&&!folders.some(f=>f.id===curFolder))curFolder=null;
+  const here=items.filter(i=>(i.folder||null)===curFolder).sort((a,b)=>b.at-a.at);
+  const subs=folders.filter(f=>(f.parent||null)===curFolder);
+  const act=subs.filter(f=>!(dayDiff(f.end)<0)).sort((a,b)=>(a.end||'9999').localeCompare(b.end||'9999')||a.name.localeCompare(b.name));
+  const past=subs.filter(f=>dayDiff(f.end)<0).sort((a,b)=>b.end.localeCompare(a.end));
+  const path=curFolder?folderPath(curFolder):[],cf=path[path.length-1];
+  const crumbs=curFolder?`<nav class="crumbs full" aria-label="Ordnerpfad"><button data-fgo="">${esc(c.name)}</button>${path.map(f=>`<span>›</span><button data-fgo="${esc(f.id)}">${esc(f.name)}</button>`).join('')}</nav>`:'';
+  const fhead=cf?`<div class="fhead full" style="--c:${fCol(cf)}"><div><h3 class="h3" style="margin:0">${esc(cf.name)}</h3>${endBadge(cf)}</div>${canEdit(c,cf)?`<button class="chip" data-fmenu="${esc(cf.id)}">Bearbeiten</button>`:''}</div>`:'';
+  const cnt=f=>items.filter(i=>i.folder===f.id).length+folders.filter(x=>x.parent===f.id).length;
+  const fcard=f=>{const n=cnt(f);return `<button class="fold${dayDiff(f.end)<0?' past':''}" data-fopen="${esc(f.id)}" style="--c:${fCol(f)}"><span class="ftab"></span><b>${esc(f.name)}</b><small>${n} ${n===1?'Eintrag':'Einträge'}</small>${endBadge(f)}</button>`};
+  const icard=it=>{const id=esc(it.id),mine=it.by===store.uid;
+    return `<div><button class="cover" style="--c:${COV.includes(it.cover)?it.cover:COV[0]}" data-sopen="${id}" aria-label="${esc(it.title)} ansehen"><span class="lb">${esc(it.title)}</span></button>
+    <div class="meta"><div><b>${esc(it.title)}</b><small>${it.pages.length} ${it.pages.length===1?'Seite':'Seiten'} · von ${esc(nm(it.by))} · ${fmt(it.at)}</small>
+    <div class="sacts"><button data-scopy="${id}">Kopie speichern</button>${canEdit(c,it)&&folders.length?`<button data-smove="${id}">Verschieben</button>`:''}${mine?`<button data-supd="${id}">Aktualisieren</button>`:''}${canEdit(c,it)?`<button data-sdel="${id}" class="danger">Entfernen</button>`:''}</div></div></div></div>`};
+  g.innerHTML=head+crumbs+fhead+
+    `<div class="cact full"><button class="btn sec" id="cNewF"><svg class="i" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z M12 11v5 M9.5 13.5h5"/></svg>${curFolder?'Unterordner anlegen':'Ordner anlegen'}</button><button class="btn pri" id="cShare">${ic('plus')}Notizbuch freigeben</button></div>`+
+    (act.length?`<h3 class="h3 full">${curFolder?'Unterordner':'Ordner'}</h3>`+act.map(fcard).join(''):'')+
+    `<h3 class="h3 full">${curFolder?'In diesem Ordner':'Geteilt in diesem Kurs'}</h3>`+
+    (here.length?here.map(icard).join(''):`<p class="full" style="color:var(--mute);margin:0">${curFolder?'Noch leer. Tippe auf „Notizbuch freigeben“, um hier etwas abzulegen.':'Noch nichts geteilt. Tippe auf „Notizbuch freigeben“ oder leg zuerst Ordner an, z. B. für jede Klausur.'}</p>`)+
+    (past.length?`<h3 class="h3 full">Abgelaufen</h3>`+past.map(fcard).join(''):'');
   $('#memL').textContent=`${mem.length} ${mem.length===1?'Mitglied':'Mitglieder'}: `+mem.map(id=>id===store.uid?'Du':(names[id]||'Unbekannt')).join(', ');
 }
 function courseClick(b){
   const c=curCourse;
   if(b.id==='cNew'){courseDialog();return true}
   if(b.id==='cJoin'){joinDialog();return true}
-  if(b.dataset.c){curCourse=courses.find(x=>x.id===b.dataset.c);cData=null;renderLib();return true}
-  if(b.id==='cBack'){curCourse=null;renderLib();return true}
+  if(b.dataset.c){curCourse=courses.find(x=>x.id===b.dataset.c);cData=null;curFolder=null;renderLib();return true}
+  if(b.id==='cBack'){curCourse=null;curFolder=null;renderLib();return true}
   if(b.id==='cCopy'){const t=c.id;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Code kopiert: '+t),()=>toast('Code: '+t));return true}
   if(b.id==='cMenu'){courseMenu(c);return true}
   if(b.id==='cShare'){pickNbDialog(c);return true}
-  const key=b.dataset.sopen||b.dataset.scopy||b.dataset.supd||b.dataset.sdel;
+  if(b.id==='cNewF'){folderDialog(c,null);return true}
+  if(b.dataset.fopen){curFolder=b.dataset.fopen;renderLib();$('#grid').scrollIntoView({block:'start'});return true}
+  if(b.dataset.fgo!==undefined){curFolder=b.dataset.fgo||null;renderLib();return true}
+  if(b.dataset.fmenu){folderDialog(c,cData.folders.find(f=>f.id===b.dataset.fmenu));return true}
+  const key=b.dataset.sopen||b.dataset.scopy||b.dataset.supd||b.dataset.sdel||b.dataset.smove;
   const it=key&&cData&&cData.items.find(i=>i.id===key);
   if(!it)return false;
   if(b.dataset.sopen)openShared(c,it);
   else if(b.dataset.scopy)copyShared(c,it).catch(()=>toast('Kopieren fehlgeschlagen'));
   else if(b.dataset.supd)updateShare(c,it);
+  else if(b.dataset.smove)moveDialog(c,it);
   else if(b.dataset.sdel){if(b.dataset.armed)C.unshare(c.id,it).then(()=>{cData.items=cData.items.filter(x=>x!==it);renderLib();toast('Freigabe entfernt')},permErr);else{b.dataset.armed=1;b.textContent='Wirklich entfernen?'}}
   return true;
+}
+function folderDialog(c,f){
+  const isNew=!f;let color=f?fCol(f):COV[(cData.folders.length+2)%COV.length],armed=false;
+  dialog(`<h2>${isNew?(curFolder?'Unterordner anlegen':'Ordner anlegen'):'Ordner bearbeiten'}</h2>
+  <label>Name<input class="tin" id="oN" maxlength="60" value="${esc(f?f.name:'')}" placeholder="z. B. Klausur Herz-Kreislauf"></label>
+  <label style="margin-top:14px">Enddatum <span style="font-weight:500;color:var(--mute)">(optional, z. B. Klausurtermin)</span><input class="tin" id="oE" type="date" value="${esc(f&&f.end||'')}"></label>
+  <p class="hint2" style="margin-top:6px">Mit Enddatum zeigt der Ordner einen Countdown. Danach rutscht er nach unten zu „Abgelaufen“ – der Inhalt bleibt erhalten.</p>
+  <p class="lab">Farbe</p><div class="csw" id="oC">${COV.map(v=>`<button type="button" class="cs${v===color?' on':''}" data-c="${v}" style="--c:${v}" aria-label="Farbe ${v}"></button>`).join('')}</div>
+  <div class="acts">${isNew?'':'<button class="ghost danger" id="oD">Löschen</button>'}<span></span><button class="ghost" id="oX">Abbrechen</button><button class="pri" id="oOk">${isNew?'Anlegen':'Speichern'}</button></div>`,b=>{
+    b.querySelector('#oC').onclick=e=>{const t=e.target.closest('button');if(!t)return;color=t.dataset.c;b.querySelectorAll('.cs').forEach(x=>x.classList.toggle('on',x===t))};
+    b.querySelector('#oX').onclick=closeDlg;
+    const ok=b.querySelector('#oOk');
+    ok.onclick=async()=>{const name=b.querySelector('#oN').value.trim();if(!name)return b.querySelector('#oN').focus();const end=b.querySelector('#oE').value||null;ok.disabled=true;
+      const nf=isNew?{id:gid(),name,end,color,parent:curFolder||null,by:store.uid,at:Date.now()}:{...f,name,end,color};
+      try{await C.saveFolder(c.id,nf);if(isNew)cData.folders.push(nf);else Object.assign(f,nf);closeDlg();renderLib();toast(isNew?'Ordner angelegt':'Gespeichert')}catch(e){ok.disabled=false;permErr()}};
+    const del=b.querySelector('#oD');
+    if(del)del.onclick=async()=>{
+      if(cData.items.some(i=>i.folder===f.id)||cData.folders.some(x=>x.parent===f.id))return toast('Der Ordner ist nicht leer – verschiebe oder entferne zuerst den Inhalt');
+      if(!armed){armed=true;del.textContent='Wirklich löschen?';return}
+      closeDlg();try{await C.delFolder(c.id,f);cData.folders=cData.folders.filter(x=>x!==f);if(curFolder===f.id)curFolder=f.parent||null;renderLib();toast('Ordner gelöscht')}catch(e){permErr()}};
+    setTimeout(()=>b.querySelector('#oN')?.focus(),50);
+  });
+}
+function moveDialog(c,it){
+  const tree=(p,d)=>cData.folders.filter(f=>(f.parent||null)===p).sort((a,b)=>a.name.localeCompare(b.name)).map(f=>`<button data-mv="${esc(f.id)}" class="${(it.folder||null)===f.id?'on':''}" style="padding-left:${14+d*22}px"><span class="fdot" style="--c:${fCol(f)}"></span>${esc(f.name)}${dayDiff(f.end)<0?' <small>(abgelaufen)</small>':''}</button>`+tree(f.id,d+1)).join('');
+  dialog(`<h2>„${esc(it.title)}“ verschieben</h2><div class="seg mvl" id="mvL"><button data-mv="" class="${it.folder?'':'on'}">Kurs-Hauptebene</button>${tree(null,0)}</div>
+  <div class="acts"><span></span><button class="ghost" id="mvX">Abbrechen</button></div>`,b=>{
+    b.querySelector('#mvX').onclick=closeDlg;
+    b.querySelector('#mvL').onclick=async e=>{const t=e.target.closest('button');if(!t)return;const to=t.dataset.mv||null;closeDlg();if((it.folder||null)===to)return;
+      try{const n=await C.moveItem(c.id,it,to);cData.items=cData.items.map(x=>x===it?n:x);renderLib();toast('Verschoben')}catch(e){permErr()}};
+  });
 }
 function courseDialog(){
   let color=COV[courses.length%COV.length];
@@ -1109,20 +1183,21 @@ function courseMenu(c){
 }
 function pickNbDialog(c){
   if(!nbs.length)return toast('Du hast noch keine Notizbücher');
-  dialog(`<h2>Was möchtest du in „${esc(c.name)}“ freigeben?</h2><div class="seg" id="pN" style="flex-direction:column;align-items:stretch">${[...nbs].sort((a,b)=>b.updated-a.updated).map(n=>`<button data-n="${esc(n.id)}">${esc(n.title)}</button>`).join('')}</div>
+  const fd=curFolder&&cData.folders.find(f=>f.id===curFolder);
+  dialog(`<h2>Was möchtest du in „${esc(fd?fd.name:c.name)}“ freigeben?</h2><div class="seg" id="pN" style="flex-direction:column;align-items:stretch">${[...nbs].sort((a,b)=>b.updated-a.updated).map(n=>`<button data-n="${esc(n.id)}">${esc(n.title)}</button>`).join('')}</div>
   <div class="acts"><span></span><button class="ghost" id="pX">Abbrechen</button></div>`,b=>{
     b.querySelector('#pX').onclick=closeDlg;
-    b.querySelector('#pN').onclick=e=>{const t=e.target.closest('button');if(!t)return;closeDlg();doShare(byId(t.dataset.n),[c.id],'nb')};
+    b.querySelector('#pN').onclick=e=>{const t=e.target.closest('button');if(!t)return;closeDlg();doShare(byId(t.dataset.n),[c.id],'nb',null,null,curFolder)};
   });
 }
 async function srcPages(nb,pageId){
   if(cur===nb&&!cur.ro){flushAll();return(pageId?pages.filter(p=>p.id===pageId):pages).map(p=>clean({tpl:p.tpl,bg:p.bg,bgA:p.bgA,bgD:p.bgD,bgF:p.bgF,items:p.items}))}
   const ids=pageId?[pageId]:nb.pages;return(await Promise.all(ids.map(id=>store.loadPage(id).catch(()=>null)))).filter(Boolean);
 }
-async function doShare(nb,cids,scope,pageId,pageNo){
+async function doShare(nb,cids,scope,pageId,pageNo,folder){
   toast('Wird freigegeben …',true);
   try{const pgs=await srcPages(nb,scope==='page'?pageId:null);if(!pgs.length)return toast('Keine Seiten gefunden');
-    for(const cid of cids){const it=await C.share(cid,{id:gid(),title:scope==='page'?`${nb.title} – Seite ${pageNo}`:nb.title,cover:nb.cover,src:nb.id,scope,srcPage:scope==='page'?pageId:null},pgs);
+    for(const cid of cids){const it=await C.share(cid,{id:gid(),title:scope==='page'?`${nb.title} – Seite ${pageNo}`:nb.title,cover:nb.cover,src:nb.id,scope,srcPage:scope==='page'?pageId:null,folder:folder||null},pgs);
       if(cData&&cData.c.id===cid){cData.items.push(it);if(!cur)renderLib()}}
     toast(cids.length===1?'Freigegeben':'In '+cids.length+' Kursen freigegeben');
   }catch(e){permErr()}
@@ -1147,7 +1222,7 @@ async function updateShare(c,it){
   if(it.scope==='page'&&!nb.pages.includes(it.srcPage))return toast('Die Original-Seite gibt es nicht mehr');
   toast('Wird aktualisiert …',true);
   try{const pgs=await srcPages(nb,it.scope==='page'?it.srcPage:null);
-    const n=await C.share(c.id,{id:it.id,title:it.title,cover:nb.cover,src:it.src,scope:it.scope,srcPage:it.srcPage},pgs,it.pages);
+    const n=await C.share(c.id,{id:it.id,title:it.title,cover:nb.cover,src:it.src,scope:it.scope,srcPage:it.srcPage,folder:it.folder||null},pgs,it.pages);
     cData.items=cData.items.map(x=>x===it?n:x);renderLib();toast('Freigabe aktualisiert')}catch(e){permErr()}
 }
 async function openShared(c,it){
