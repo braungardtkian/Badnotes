@@ -355,7 +355,7 @@ const store={mode:'local',db:null,uid:null,
     if(!window.firebase)return authOffline('Firebase konnte nicht geladen werden. Bist du online?');
     if(!cfg||!cfg.apiKey||/HIER|DEIN/.test(cfg.apiKey+cfg.projectId))return authOffline('Firebase ist noch nicht eingerichtet. Trag deine Projektdaten in „firebase-config.js“ ein – die Anleitung steht in LIESMICH.md.');
     try{firebase.initializeApp(cfg)}catch(e){return authOffline('Die Firebase-Daten in „firebase-config.js“ stimmen nicht.')}
-    const fs=firebase.firestore();if(window.FIREBASE_EMULATOR){firebase.auth().useEmulator('http://127.0.0.1:9099');fs.useEmulator('127.0.0.1',8080)}else{try{await fs.enablePersistence({synchronizeTabs:true})}catch(e){}}
+    const fs=firebase.firestore();if(window.FIREBASE_EMULATOR){firebase.auth().useEmulator('http://127.0.0.1:9099');fs.useEmulator('127.0.0.1',8080)}else{try{await withT(fs.enablePersistence(),4000)}catch(e){}}
     this.auth=firebase.auth();
     try{await this.auth.getRedirectResult()}catch(e){authErr(e)}
     const u=await new Promise(r=>{const off=this.auth.onAuthStateChanged(x=>{if(x){off();r(x)}else showAuth()})});
@@ -1031,10 +1031,12 @@ const C={
   async unshare(cid,it){await Promise.all(it.pages.map(id=>D('courses/'+cid+'/pages/'+id).delete().catch(()=>{})));await D('courses/'+cid+'/items/'+it.id).delete()}
 };
 const permErr=()=>toast('Das hat nicht geklappt – bist du online und noch im Kurs?');
+const withT=(p,ms=15000)=>Promise.race([p,new Promise((_,j)=>setTimeout(()=>j(new Error('timeout')),ms))]);
+function loadFail(msg){if(filter!=='courses')return;const m=$('#libMsg');m.hidden=false;m.textContent=msg;$('#grid').innerHTML='<div class="cact full"><button class="btn pri" id="cRetry">Nochmal versuchen</button></div>'}
 async function loadCourses(){
   if(store.mode!=='db')return renderLib();
   $('#libMsg').hidden=false;$('#libMsg').textContent='Kurse werden geladen …';$('#grid').innerHTML='';
-  try{courses=await C.list()}catch(e){courses=[]}
+  try{courses=await withT(C.list())}catch(e){return loadFail(e.message==='timeout'?'Das Laden dauert zu lange. Prüfe dein Internet und schließe andere Tabs mit Badnotes.':'Kurse konnten nicht geladen werden ('+(e.code||e.message||'Fehler')+').')}
   if(filter==='courses')renderLib();
 }
 const cCol=c=>COV.includes(c.color)?c.color:COV[0];
@@ -1061,9 +1063,9 @@ async function renderCourse(c){
     <button class="ico" id="cMenu" aria-label="Kurs-Optionen">${ic('more','fat')}</button></div>`;
   if(!cData||cData.c!==c){
     g.innerHTML=head+'<p class="full" style="color:var(--mute)">Lädt …</p>';
-    try{const[items,mem,folders]=await Promise.all([C.items(c.id),C.members(c.id),C.folders(c.id).catch(()=>[])]);const names={};
-      try{if(store.user&&store.user.profiles){const ps=await store.user.profiles([...new Set([...mem,...items.map(i=>i.by)])]);for(const k in ps)names[k]=(ps[k]&&ps[k].name)||''}}catch(e){}
-      cData={c,items,mem,names,folders}}catch(e){cData={c,items:[],mem:[],names:{},folders:[]};toast('Kurs konnte nicht geladen werden')}
+    try{const[items,mem,folders]=await withT(Promise.all([C.items(c.id),C.members(c.id),C.folders(c.id).catch(()=>[])]));const names={};
+      try{if(store.user&&store.user.profiles){const ps=await withT(store.user.profiles([...new Set([...mem,...items.map(i=>i.by)])]),8000);for(const k in ps)names[k]=(ps[k]&&ps[k].name)||''}}catch(e){}
+      cData={c,items,mem,names,folders}}catch(e){if(curCourse===c&&filter==='courses'&&!cur)loadFail(e.message==='timeout'?'Der Kurs lädt zu lange. Prüfe dein Internet und schließe andere Tabs mit Badnotes.':'Kurs konnte nicht geladen werden ('+(e.code||e.message||'Fehler')+').');return}
     if(curCourse!==c||filter!=='courses'||cur)return;
   }
   const{items,mem,names,folders}=cData,nm=id=>id===store.uid?'dir':(names[id]||'jemandem');
@@ -1091,6 +1093,7 @@ async function renderCourse(c){
 }
 function courseClick(b){
   const c=curCourse;
+  if(b.id==='cRetry'){cData=null;if(curCourse)renderLib();else loadCourses();return true}
   if(b.id==='cNew'){courseDialog();return true}
   if(b.id==='cJoin'){joinDialog();return true}
   if(b.dataset.c){curCourse=courses.find(x=>x.id===b.dataset.c);cData=null;curFolder=null;renderLib();return true}
