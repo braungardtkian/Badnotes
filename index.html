@@ -100,7 +100,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
     <section class="shelf">
       <p id="libMsg">Lädt …</p>
       <div id="grid"></div>
-      <p class="foot"><span id="store"></span> <button class="chip" id="logout" hidden>Abmelden</button><br><small class="ver">Badnotes · Version 7</small></p>
+      <p class="foot"><span id="store"></span> <button class="chip" id="logout" hidden>Abmelden</button><br><small class="ver">Badnotes · Version 8</small></p>
     </section>
   </div>
 </main>
@@ -175,6 +175,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
   <div id="pages"></div>
   <div id="selbar" hidden>
     <span id="selN"></span>
+    <button data-s="pu" aria-label="Auf vorherige Seite">↑ Seite</button>
+    <button data-s="pd" aria-label="Auf nächste Seite">↓ Seite</button>
     <button data-s="dn" aria-label="Kleiner">Kleiner</button>
     <button data-s="up" aria-label="Größer">Größer</button>
     <button data-s="col">Farbe</button>
@@ -183,6 +185,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
     <button data-s="done">Fertig</button>
   </div>
   <div id="pgi"></div>
+  <div id="aiBar" hidden role="status"><span id="aiMsg"></span><button id="aiStop">Stopp</button><button id="aiUndo" hidden>Rückgängig</button><button id="aiKeep" hidden>Behalten</button></div>
 </section>
 
 <style>
@@ -334,6 +337,23 @@ body{font-family:var(--font,'Archivo'),Archivo,Figtree,system-ui,sans-serif}
 .aiown{display:flex;gap:8px;margin-top:12px;align-items:stretch}.aiown .tin{margin-top:0;flex:1}
 .aiout{white-space:pre-wrap;background:var(--desk);border:2px solid var(--edge);border-radius:12px;padding:12px 14px;max-height:40vh;overflow:auto;font-size:15px;line-height:1.5;user-select:text;-webkit-user-select:text}
 .aiout.wait{color:var(--mute);animation:aipulse 1.2s infinite}@keyframes aipulse{50%{opacity:.45}}
+#aiBar{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 150px);display:flex;align-items:center;gap:6px;background:var(--paper);color:var(--ink);border:2.5px solid var(--edge);box-shadow:4px 4px 0 var(--hs);border-radius:16px;padding:6px 6px 6px 16px;z-index:7;max-width:calc(100% - 20px);font-weight:700;font-size:14px}
+.cover.pat-none{background:var(--c)}
+.cover.pat-stripes{background:repeating-linear-gradient(45deg,rgba(255,255,255,.17) 0 10px,transparent 10px 22px),var(--c)}
+.cover.pat-grid{background:linear-gradient(rgba(255,255,255,.2) 1.5px,transparent 1.5px) 0 0/18px 18px,linear-gradient(90deg,rgba(255,255,255,.2) 1.5px,transparent 1.5px) 0 0/18px 18px,var(--c)}
+.cover.pat-checks{background:conic-gradient(rgba(255,255,255,.15) 25%,transparent 0 50%,rgba(255,255,255,.15) 0 75%,transparent 0) 0 0/30px 30px,var(--c)}
+.cover.pat-waves{background:radial-gradient(circle at 50% 100%,transparent 9px,rgba(255,255,255,.2) 10px 13px,transparent 14px) 0 0/28px 16px,var(--c)}
+.cover.pat-confetti{background:radial-gradient(#fff 2.2px,transparent 2.8px) 0 0/30px 30px,radial-gradient(rgba(0,0,0,.28) 2.2px,transparent 2.8px) 15px 15px/30px 30px,radial-gradient(var(--acc) 2.2px,transparent 2.8px) 7px 21px/30px 30px,var(--c)}
+.cvimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cvsh{position:absolute;inset:45% 0 0;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.cover .lb{z-index:1}.cover.hasimg .lb{color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.cvrow{display:flex;gap:14px;align-items:flex-start}.cvprev{width:110px;flex:none;pointer-events:none}.cvprev .cover{box-shadow:4px 4px 0 var(--hs)}.cvprev .lb{font-size:14px}
+.cvrow>div:last-child{flex:1}
+#aiBar span{flex:1;min-width:0}
+.pg.dropT{outline:4px dashed var(--acc)!important;outline-offset:4px}
+#aiBar button{min-height:42px;padding:0 14px;border-radius:11px;font-weight:800;white-space:nowrap}
+#aiUndo{background:var(--acc);color:var(--onacc)}#aiStop,#aiKeep{background:var(--chip)}
+:root.soft #aiBar{border-color:transparent;box-shadow:0 10px 28px rgba(0,0,0,.18)}
 #aiB{color:var(--acc)}
 :root.soft .btn,:root.soft .cover,:root.soft .course,:root.soft .chead,:root.soft .fold,:root.soft .fhead,:root.soft .sheet,:root.soft .tbar,:root.soft .srch,:root.soft .pri,:root.soft .gbtn,:root.soft #toast,:root.soft #selbar,:root.soft .crumbs button,:root.soft .sacts button,:root.soft .new{border-color:transparent!important;box-shadow:0 10px 28px rgba(0,0,0,.14)!important}
 :root.soft .pg{outline:0;box-shadow:0 10px 30px rgba(0,0,0,.16)}
@@ -467,7 +487,7 @@ const store={mode:'local',db:null,uid:null,
     return Object.values(this.ls().nbs);
   },
   async saveNb(nb){
-    const c={id:nb.id,title:nb.title,cover:nb.cover,stk:nb.stk??null,tpl:nb.tpl,bg:nb.bg||'w',fav:!!nb.fav,folder:nb.folder||null,created:nb.created,updated:nb.updated,pages:[...nb.pages]};
+    const c={id:nb.id,title:nb.title,cover:nb.cover,stk:nb.stk??null,cvPat:nb.cvPat||null,cvImg:nb.cvImg||null,tpl:nb.tpl,bg:nb.bg||'w',fav:!!nb.fav,folder:nb.folder||null,created:nb.created,updated:nb.updated,pages:[...nb.pages]};
     if(this.db)return soft(this.db.doc(this.nbP()+'/'+nb.id).set(JSON.parse(JSON.stringify(c))));
     const d=this.ls();d.nbs[nb.id]=c;this.lsSave(d);
   },
@@ -552,28 +572,35 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-f]
 function setTab(f){filter=f;curCourse=null;$('#tabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.f===f));if(f==='courses')loadCourses();else renderLib()}
 
 function nbDialog(nb){
-  const isNew=!nb;let cover=nb?nb.cover:COV[(nbs.length)%COV.length],tpl='lined',bg='w',armed=false,stk=nb?cvName(nb):CVS[Math.floor(Math.random()*CVS.length)],fo=nb?(nbFolder(nb)||''):(libFolder||'');
+  const isNew=!nb;let cover=nb?nb.cover:COV[(nbs.length)%COV.length],tpl='lined',bg='w',armed=false,stk=nb?cvName(nb):CVS[Math.floor(Math.random()*CVS.length)],fo=nb?(nbFolder(nb)||''):(libFolder||''),pat=nb&&nb.cvPat||'dots',cvImg=nb&&nb.cvImg||null;
   dialog(`<h2>${isNew?'Neues Notizbuch':'Notizbuch bearbeiten'}</h2>
   <label>Titel<input class="tin" id="fT" maxlength="60" value="${esc(nb?nb.title:'')}" placeholder="z. B. Anatomie"></label>
   ${myFolders.length?`<p class="lab">Ordner</p><div class="seg mvl" id="fF"><button type="button" data-o="" class="${fo?'':'on'}">Kein Ordner</button>${lfTree().map(([x,d])=>`<button type="button" data-o="${esc(x.id)}" class="${x.id===fo?'on':''}" style="padding-left:${14+d*22}px"><span class="fdot" style="--c:${fCol(x)}"></span>${esc(x.name)}</button>`).join('')}</div>`:''}
   <p class="lab">Cover-Sticker</p><div class="cst" id="fS"><button type="button" data-s="" class="${stk?'':'on'}">Keiner</button>${CVS.map(k=>`<button type="button" data-s="${esc(k)}" class="${k===stk?'on':''}" title="${esc(k)}">${stkSvg(k)}</button>`).join('')}</div>
-  <p class="lab">Einband</p><div class="csw" id="fC">${COV.map(c=>`<button type="button" class="cs${c===cover?' on':''}" data-c="${c}" style="--c:${c}" aria-label="Farbe ${c}"></button>`).join('')}</div>
+  <p class="lab">Cover</p><div class="cvrow"><div class="cvprev" id="cvP"></div><div>
+    <div class="seg" id="fPat">${PATS.map(([k,l])=>`<button type="button" data-p="${k}" class="${k===pat?'on':''}">${l}</button>`).join('')}</div>
+    <div class="row" style="margin-top:8px"><button type="button" id="fUp">Eigenes Bild hochladen</button><button type="button" id="fRm" class="danger" ${cvImg?'':'hidden'}>Bild entfernen</button></div></div></div>
+  <p class="lab">Einbandfarbe</p><div class="csw" id="fC">${COV.map(c=>`<button type="button" class="cs${c===cover?' on':''}" data-c="${c}" style="--c:${c}" aria-label="Farbe ${c}"></button>`).join('')}</div>
   ${isNew?`<p class="lab">Papier</p><div class="seg" id="fP">${TPL.map(([k,l])=>`<button type="button" data-t="${k}" class="${k===tpl?'on':''}">${l}</button>`).join('')}</div>
   <p class="lab">Papierfarbe</p><div class="seg" id="fB">${Object.entries(PAP).map(([k,[l]])=>`<button type="button" data-b="${k}" class="${k===bg?'on':''}">${l}</button>`).join('')}</div>`:''}
   ${isNew?'':'<p class="lab">Teilen</p><div class="row"><button id="fShare">In einem Kurs freigeben</button></div>'}
   <div class="acts">${isNew?'':'<button class="ghost danger" id="fDel">Löschen</button>'}<span></span><button class="ghost" id="fX">Abbrechen</button><button class="pri" id="fOk">${isNew?'Anlegen':'Speichern'}</button></div>`,b=>{
     const pick=(sel,attr,fn)=>{const g=b.querySelector(sel);g&&g.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t));fn(t.dataset[attr])})};
-    pick('#fC','c',v=>cover=v);pick('#fS','s',v=>stk=v);pick('#fF','o',v=>fo=v);pick('#fP','t',v=>tpl=v);pick('#fB','b',v=>bg=v);
+    const prev=()=>{const pv=b.querySelector('#cvP');pv.innerHTML=coverEl({id:nb?nb.id:'neu',title:b.querySelector('#fT').value.trim()||'Titel',cover,stk,cvPat:pat,cvImg});hydrateCovers(pv);b.querySelector('#fRm').hidden=!cvImg};
+    pick('#fC','c',v=>{cover=v;prev()});pick('#fS','s',v=>{stk=v;prev()});pick('#fPat','p',v=>{pat=v;prev()});
+    b.querySelector('#fT').addEventListener('input',prev);
+    b.querySelector('#fUp').onclick=async()=>{const r=await coverUpload();if(r){cvImg=r;prev()}};
+    b.querySelector('#fRm').onclick=()=>{cvImg=null;prev()};prev();pick('#fF','o',v=>fo=v);pick('#fP','t',v=>tpl=v);pick('#fB','b',v=>bg=v);
     b.querySelector('#fX').onclick=closeDlg;
     const ok=async()=>{
       const title=b.querySelector('#fT').value.trim()||'Ohne Titel';
       if(isNew){
         const now=Date.now(),id=gid(),pid=gid();
-        const n={id,title,cover,stk,folder:fo||null,tpl,bg,fav:false,created:now,updated:now,pages:[pid]};
+        const n={id,title,cover,stk,cvPat:pat,cvImg,folder:fo||null,tpl,bg,fav:false,created:now,updated:now,pages:[pid]};
         nbs.push(n);closeDlg();
         try{await store.savePage({id:pid,nb:id,tpl,bg,items:[]});await store.saveNb(n)}catch(e){failS(e)}
         openNb(id);
-      }else{nb.title=title;nb.cover=cover;nb.stk=stk;nb.folder=fo||null;saveNb(nb,true);closeDlg();if(cur===nb)$('#nbTitle').textContent=title;else renderLib()}
+      }else{nb.title=title;nb.cover=cover;nb.stk=stk;nb.cvPat=pat;nb.cvImg=cvImg;nb.folder=fo||null;saveNb(nb,true);closeDlg();if(cur===nb)$('#nbTitle').textContent=title;else renderLib()}
     };
     b.querySelector('#fOk').onclick=ok;
     b.querySelector('#fT').addEventListener('keydown',e=>{if(e.key==='Enter')ok()});
@@ -600,7 +627,7 @@ async function openNb(id){
   pages=cur.pages.map((pid,i)=>{const g=got[i]||{};return{id:pid,nb:cur.id,tpl:g.tpl||cur.tpl||'lined',bg:g.bg||cur.bg||'w',bgA:g.bgA,bgD:g.bgD,bgF:g.bgF,items:Array.isArray(g.items)?g.items:[]}});
   hist=[];fut=[];sel=null;zoom=1;updUndo();renderTools();buildPages();box.scrollTop=0;
 }
-function leave(){const ro=cur&&cur.ro;if(ro){tool=prevTool;$('#ed').classList.remove('ro')}else flushAll();clearSel();cur=null;pages=[];box.innerHTML='';show('lib');renderLib()}
+function leave(){$('#aiBar').hidden=true;if(aiCtl)aiCtl.abort();aiLast=null;const ro=cur&&cur.ro;if(ro){tool=prevTool;$('#ed').classList.remove('ro')}else flushAll();clearSel();cur=null;pages=[];box.innerHTML='';show('lib');renderLib()}
 $('#back').onclick=leave;
 $('#nbTitle').onclick=()=>{if(!cur.ro)nbDialog(cur)};
 
@@ -806,11 +833,13 @@ function moveAct(e){
   for(const ev of evs){
     const[x,y,pr]=pt(ev,a.pg);
     if(a.er){erase(a.x,a.y,x,y);a.x=x;a.y=y}
-    else if(a.mv){const dx=x-a.lx,dy=y-a.ly;a.lx=x;a.ly=y;a.dx+=dx;a.dy+=dy;sel.items.forEach(it=>shift(it,dx,dy));sel.box=[sel.box[0]+dx,sel.box[1]+dy,sel.box[2]+dx,sel.box[3]+dy]}
+    else if(a.mv){a.cy=ev.clientY;const dx=x-a.lx,dy=y-a.ly;a.lx=x;a.ly=y;a.dx+=dx;a.dy+=dy;sel.items.forEach(it=>shift(it,dx,dy));sel.box=[sel.box[0]+dx,sel.box[1]+dy,sel.box[2]+dx,sel.box[3]+dy]}
     else if(a.lasso)a.lasso.push(x,y);
     else if(a.it.k==='sh'){a.it.x1=rd(x);a.it.y1=rd(y);if(ev.shiftKey&&a.it.t!=='line'&&a.it.t!=='arrow'){const s=Math.max(Math.abs(a.it.x1-a.it.x0),Math.abs(a.it.y1-a.it.y0));a.it.x1=a.it.x0+Math.sign(a.it.x1-a.it.x0||1)*s;a.it.y1=a.it.y0+Math.sign(a.it.y1-a.it.y0||1)*s}}
     else{const p=a.it.p;if(Math.hypot(x-p[p.length-3],y-p[p.length-2])>=1.2)p.push(rd(x),rd(y),pr)}
   }
+  if(a.mv&&a.cy!=null){const br=box.getBoundingClientRect();if(a.cy<br.top+70)box.scrollTop-=14;else if(a.cy>br.bottom-70)box.scrollTop+=14}
+  if(a.mv){const tp=pageAtY(a.cy);pages.forEach(p=>p.el.classList.toggle('dropT',p===tp&&tp!==a.pg))}
   if(a.mv&&!mq)mq=requestAnimationFrame(()=>{mq=0;paint(a.pg)});
   live();
 }
@@ -818,7 +847,9 @@ function cancelAct(){const a=act;act=null;clearOv(a.pg);if(a.er&&a.rem.length){r
 function endAct(cancel){
   const a=act;act=null;clearOv(a.pg);
   if(a.er){remH(a.pg,a.rem);live();return}
-  if(a.mv){if(a.dx||a.dy){const its=sel.items,dx=a.dx,dy=a.dy;push({pg:a.pg,u(){its.forEach(it=>shift(it,-dx,-dy))},r(){its.forEach(it=>shift(it,dx,dy))}});paint(a.pg);changed(a.pg)}live();return}
+  if(a.mv){pages.forEach(p=>p.el.classList.remove('dropT'));if(a.dx||a.dy){const its=sel.items,dx=a.dx,dy=a.dy;push({pg:a.pg,u(){its.forEach(it=>shift(it,-dx,-dy))},r(){its.forEach(it=>shift(it,dx,dy))}});paint(a.pg);changed(a.pg)}
+    const tp=a.cy!=null&&pageAtY(a.cy);if(tp&&tp!==a.pg){const ro=a.pg.cv.getBoundingClientRect(),rn=tp.cv.getBoundingClientRect(),k=W/ro.width,its=sel.items;clearOv(a.pg);sel=null;transferItems(its,a.pg,tp,(ro.left-rn.left)*k,(ro.top-rn.top)*k);sel={pg:tp,items:its,box:unionBox(its)};$('#selbar').hidden=false;toast(`Auf Seite ${pages.indexOf(tp)+1} verschoben`)}
+    live();return}
   if(a.lasso){select(a.pg,a.lasso);return}
   if(cancel)return live();
   if(a.it.k==='sh'&&Math.hypot(a.it.x1-a.it.x0,a.it.y1-a.it.y0)<4)return live();
@@ -841,6 +872,7 @@ function clearSel(){if(!sel)return;const pg=sel.pg;sel=null;$('#selbar').hidden=
 $('#selbar').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b||!sel)return;const{pg,items}=sel,s=b.dataset.s;
   if(s==='done')return clearSel();
+  if(s==='pu'||s==='pd')return moveSelPage(s==='pu'?-1:1);
   if(s==='del'){clearSel();removeItems(pg,items);return}
   if(s==='dup'){const cp=items.map(it=>{const c=JSON.parse(JSON.stringify(it));shift(c,30,30);return c});addItems(pg,cp);sel={pg,items:cp,box:unionBox(cp)};live();return}
   if(s==='up'||s==='dn'){const f=s==='up'?1.2:1/1.2,b0=sel.box,ox=(b0[0]+b0[2])/2,oy=(b0[1]+b0[3])/2;items.forEach(it=>scaleIt(it,f,ox,oy));push({pg,u(){items.forEach(it=>scaleIt(it,1/f,ox,oy))},r(){items.forEach(it=>scaleIt(it,f,ox,oy))}});sel.box=unionBox(items);paint(pg);changed(pg);live();return}
@@ -1442,7 +1474,7 @@ function renderLib(){
   const cnt=f=>nbs.filter(n=>n.folder===f.id).length+myFolders.filter(x=>x.parent===f.id).length;
   const fcard=f=>{const n=cnt(f);return `<button class="fold${dayDiff(f.end)<0?' past':''}" data-lfopen="${esc(f.id)}" style="--c:${fCol(f)}"><span class="ftab"></span><b>${esc(f.name)}</b><small>${n} ${n===1?'Eintrag':'Einträge'}</small>${endBadge(f)}</button>`};
   const ncard=n=>{const c=COV.includes(n.cover)?n.cover:COV[0],id=esc(n.id),fp=flat&&nbFolder(n)?lfPath(n.folder).map(f=>f.name).join(' › '):'';
-    return `<div><button class="cover${lum(c)>.45?' lt':''}" style="--c:${c}" data-open="${id}" aria-label="${esc(n.title)} öffnen"><span class="lb">${esc(n.title)}</span>${cvSvg(n)}</button>
+    return `<div>${coverEl(n,`data-open="${id}" aria-label="${esc(n.title)} öffnen"`)}
     <div class="meta"><div><b>${esc(n.title)}</b><small>${n.pages.length} ${n.pages.length===1?'Seite':'Seiten'} · ${fmt(n.updated)}${fp?' · '+esc(fp):''}</small></div>
     <button class="ico${n.fav?' fav':''}" data-star="${id}" aria-label="Favorit" aria-pressed="${!!n.fav}">${ic('star')}</button>
     <button class="ico" data-menu="${id}" aria-label="Bearbeiten">${ic('more','fat')}</button></div></div>`};
@@ -1450,6 +1482,7 @@ function renderLib(){
     (filter==='all'&&!q?`<button class="new" id="newNb">${ic('plus')}<span>${libFolder?'Neues Notizbuch hier':'Neues Notizbuch'}</span></button>`:'')+
     list.map(ncard).join('')+
     (past.length?`<h3 class="h3 full">Abgelaufen</h3>`+past.map(fcard).join(''):'');
+  hydrateCovers($('#grid'));
 }
 function libFolderClick(b){
   if(b.id==='lfNew'){lfDialog(null);return true}
@@ -1512,16 +1545,17 @@ function aiErr(e){const m=String(e&&(e.message||e.code)||'');
   return 'Das hat nicht geklappt: '+m.slice(0,180)}
 /* KI-Schreibhilfe */
 const AI_ACTS=[
- ['um','Umformulieren','Formuliere den Text klarer und flüssiger um. Inhalt und Bedeutung bleiben gleich.'],
- ['korr','Korrigieren','Korrigiere nur Rechtschreibung, Grammatik und Zeichensetzung. Ändere sonst nichts.'],
- ['fach','Fachsprache','Formuliere den Text in korrekter Fachsprache des jeweiligen Fachs, so wie man es in einer Prüfung oder einem Bericht schreiben würde.'],
- ['einfach','Einfach erklären','Erkläre den Inhalt einfach und verständlich, so als würdest du es einer Mitschülerin erklären.'],
- ['kurz','Kürzer','Kürze den Text auf das Wesentliche.'],
- ['lang','Ausführlicher','Formuliere den Text ausführlicher und vollständiger aus.'],
- ['stich','Stichpunkte','Fasse den Inhalt als übersichtliche Stichpunkte zusammen.'],
- ['zus','Zusammenfassen','Fasse den Inhalt in 3 bis 5 Sätzen zusammen.'],
- ['fragen','Lernfragen','Erstelle 5 Lernfragen mit kurzen Antworten zu diesem Inhalt. Format je Frage: "F: …" in einer Zeile, darunter "A: …".'],
- ['ab','Handschrift abtippen','Schreibe die Handschrift auf dem Bild möglichst genau als Text ab. Erfinde nichts dazu; unleserliche Stellen markierst du mit [?].']
+ ['um','Umformulieren','Formuliere den Inhalt klarer und flüssiger um. Inhalt und Bedeutung bleiben gleich.','r'],
+ ['korr','Korrigieren','Korrigiere nur Rechtschreibung, Grammatik und Zeichensetzung. Ändere sonst nichts.','r'],
+ ['ab','Handschrift abtippen','Schreibe den Inhalt exakt als getippten Text ab. Erfinde nichts dazu; unleserliche Stellen markierst du mit [?].','r'],
+ ['stich','Stichpunkte','Bring den Inhalt in übersichtliche Stichpunkte.','r'],
+ ['fach','Fachsprache','Formuliere den Inhalt in korrekter Fachsprache des jeweiligen Fachs.','r'],
+ ['einfach','Einfacher','Formuliere den Inhalt einfach und verständlich, wie für eine Mitschülerin.','r'],
+ ['kurz','Kürzer','Kürze den Inhalt auf das Wesentliche.','r'],
+ ['lang','Ausführlicher','Formuliere den Inhalt ausführlicher und vollständiger aus.','r'],
+ ['zus','Zusammenfassen','Fasse den Inhalt in 3 bis 5 Sätzen zusammen.','a','Zusammenfassung'],
+ ['fragen','Lernfragen','Erstelle 5 Lernfragen mit kurzen Antworten zu diesem Inhalt. Format je Frage: "F: …" und in der nächsten Zeile "A: …".','a','Lernfragen'],
+ ['weiter','Weiterschreiben','Schreibe die Notiz sinnvoll weiter (zwei bis vier Absätze) im gleichen Stil. Gib NUR die Fortsetzung zurück.','a','']
 ];
 const AI_BASE='Du bist eine Schreibhilfe in einer Notiz-App für Schule und Ausbildung. Antworte auf Deutsch und gib NUR den fertigen Text zurück – ohne Einleitung, ohne Kommentar, ohne Markdown (keine Sternchen, keine Rauten). Für Aufzählungen nutze "• " am Zeilenanfang.';
 function wrapText(t,size,maxW){
@@ -1534,54 +1568,84 @@ function wrapText(t,size,maxW){
   return out.join('\n').replace(/\n{3,}/g,'\n\n').trim();
 }
 const cleanAI=t=>String(t).replace(/\*\*(.+?)\*\*/g,'$1').replace(/^#+\s*/gm,'').replace(/^[-*]\s+/gm,'• ').trim();
-function aiDialog(){
+function aiScope(){
+  const pg=sel?sel.pg:pages[ci()],items=sel?[...sel.items]:[...pg.items];
+  const txt=items.filter(i=>i.k==='tx').sort((a,b)=>bbox(a)[1]-bbox(b)[1]||a.x-b.x);
+  const ink=items.filter(i=>i.k==='pen'||i.k==='hl'||i.k==='sh');
+  const pic=items.some(i=>i.k==='img')||(!sel&&!!pgSrc(pg));
+  return{pg,items,txt,ink,pic,isSel:!!sel};
+}
+const blobOf=c=>new Promise(r=>c.toBlob(r,'image/jpeg',.85));
+let aiCtl=null,aiLast=null,aiTm=0;
+function aiBar(msg,mode){
+  const b=$('#aiBar');b.hidden=false;$('#aiMsg').textContent=msg;
+  $('#aiStop').hidden=mode!=='run';$('#aiUndo').hidden=$('#aiKeep').hidden=mode!=='done';
+  clearTimeout(aiTm);if(mode==='done')aiTm=setTimeout(()=>{b.hidden=true;aiLast=null},25000);if(mode==='err')aiTm=setTimeout(()=>b.hidden=true,9000);
+}
+$('#aiStop').onclick=()=>aiCtl&&aiCtl.abort();
+$('#aiUndo').onclick=()=>{if(aiLast&&hist[hist.length-1]===aiLast){undo();toast('KI-Änderung rückgängig gemacht')}else if(aiLast)toast('Du hast danach weiter geändert – nutze den Rückgängig-Pfeil oben');$('#aiBar').hidden=true;aiLast=null};
+$('#aiKeep').onclick=()=>{$('#aiBar').hidden=true;aiLast=null};
+async function aiRun(instr,mode,heading){
+  if(aiCtl)return toast('Die KI arbeitet noch');
+  const sc=aiScope();
+  if(!sc.txt.length&&!sc.ink.length&&!sc.pic)return toast(sc.isSel?'In deiner Auswahl steht nichts':'Auf dieser Seite steht noch nichts');
+  aiBar(sc.isSel?'KI liest deine Auswahl …':'KI liest die Seite …','run');
+  let img=null;
+  if(sc.ink.length||sc.pic){
+    try{await ready();const k=1.2,full=render(sc.pg,k);
+      if(sc.isSel){const b=unionBox(sc.items),p=30,x0=Math.max(0,(b[0]-p)*k),y0=Math.max(0,(b[1]-p)*k),w=Math.max(40,Math.min(full.width-x0,(b[2]-b[0]+2*p)*k)),h=Math.max(40,Math.min(full.height-y0,(b[3]-b[1]+2*p)*k));
+        const[c2,x2]=canvasFor(Math.round(w),Math.round(h));x2.drawImage(full,x0,y0,w,h,0,0,c2.width,c2.height);img=await blobOf(c2)}
+      else img=await blobOf(full)}catch(e){}
+  }
+  const typed=sc.txt.map(t=>t.src??t.v).join('\n\n');
+  const where=sc.isSel?'der markierten Stelle':'der Notizseite';
+  const prompt=`${AI_BASE}\nDu arbeitest direkt in der Notiz der Person. Frag nicht nach und erkläre nichts – liefere nur das fertige Ergebnis.\n\nAufgabe: ${instr}\n\n`+
+    (typed?`Getippter Text ${where}:\n"""\n${typed.slice(0,20000)}\n"""\n\n`:'')+
+    (img?`${typed?'Zusätzlich steht':'Der Inhalt steht'} handschriftlich auf ${sc.isSel?'dem Bildausschnitt':'der Notizseite im Bild'}. Lies die Handschrift und beziehe sie mit ein.`+(mode==='r'?' Gib den kompletten überarbeiteten Inhalt zurück – Getipptes und Handschriftliches zusammen als ein zusammenhängender Text.':''):'');
+  aiCtl=new AbortController();let out='';
+  try{
+    out=await aiAsk(prompt,img,t=>{out=t;aiBar(`KI schreibt … ${t.length} Zeichen`,'run')},aiCtl.signal);
+  }catch(e){
+    if(!(e&&e.code==='cancelled')){aiCtl=null;return aiBar(aiErr(e),'err')}
+    out=e.text||out;if(!out){aiCtl=null;$('#aiBar').hidden=true;return toast('Abgebrochen')}
+  }
+  aiCtl=null;
+  const res=cleanAI(out);if(!res)return aiBar('Die KI hat nichts zurückgegeben – versuch es nochmal.','err');
+  if(!cur||!pages.includes(sc.pg))return $('#aiBar').hidden=true;
+  clearSel();
+  const s0=(sc.txt[0]&&sc.txt[0].s)||24,c0=(sc.txt[0]&&sc.txt[0].c)||col.tx;
+  if(mode==='r'){
+    const rem=sc.items.filter(i=>i.k==='tx'||i.k==='pen'||i.k==='hl');
+    const g=lineGrid(sc.pg,s0),top=rem.length?Math.min(...rem.map(i=>bbox(i)[1])):null;
+    const x=sc.isSel&&rem.length?Math.min(...rem.map(i=>bbox(i)[0])):g.x0;
+    flowText(sc.pg,res,s0,c0,{remove:rem,x,y:top!=null?top+s0*.85:undefined});
+  }else flowText(sc.pg,(heading?heading+':\n':'')+res,s0,c0,{});
+  aiLast=hist[hist.length-1];
+  aiBar(mode==='r'?'KI hat überarbeitet. Gefällt’s dir nicht?':'KI hat ergänzt. Gefällt’s dir nicht?','done');
+}
+function aiSheet(){
   if(!cur||cur.ro)return;
-  const selTx=sel?sel.items.filter(it=>it.k==='tx'):[];
-  const one=selTx.length===1&&sel.items.length===1?selTx[0]:null;
-  const pre=selTx.map(it=>it.src??it.v).join('\n\n');
-  let ctl=null,out='';
-  dialog(`<h2 class="aih">${IC_AI}KI-Schreibhilfe</h2>
-  <label>Dein Text<textarea class="tin ait" id="aiT" rows="4" placeholder="Text eintippen oder einfügen – oder leer lassen und die Handschrift der Seite nutzen">${esc(pre)}</textarea></label>
-  <label class="chk"><input type="checkbox" id="aiImg" ${pre?'':'checked'}> Handschrift dieser Seite mitschicken</label>
-  <p class="lab">Was soll die KI tun?</p>
-  <div class="seg" id="aiA">${AI_ACTS.map(([k,l])=>`<button data-a="${k}">${l}</button>`).join('')}</div>
-  <div class="aiown"><input class="tin" id="aiQ" placeholder="Oder eigene Bitte, z. B. „Erklär mir das mit einem Beispiel“"><button class="pri" id="aiGo">Los</button></div>
-  <div id="aiBox" hidden><p class="lab">Vorschlag</p><div class="aiout" id="aiOut"></div>
-    <div class="row" id="aiR" hidden><span class="seg" id="aiSz"><button data-s="20">Klein</button><button data-s="24" class="on">Mittel</button><button data-s="32">Groß</button></span><button id="aiIns">Auf Seite einfügen</button>${one?'<button id="aiRep">Text ersetzen</button>':''}<button id="aiCp">Kopieren</button></div></div>
-  <p class="hint2">KI kann Fehler machen – prüf Fachinhalte, bevor du damit lernst.</p>
-  <div class="acts"><button class="ghost" id="aiStop" hidden>Stopp</button><span></span><button class="ghost" id="aiX">Schließen</button></div>`,b=>{
-    const g=s=>b.querySelector(s);
-    const busy=v=>{b.querySelectorAll('#aiA button,#aiGo').forEach(x=>x.disabled=v);g('#aiStop').hidden=!v};
-    const run=async instr=>{
-      const txt=g('#aiT').value.trim(),useImg=g('#aiImg').checked;
-      if(!txt&&!useImg)return toast('Gib einen Text ein oder schick die Handschrift der Seite mit');
-      let img=null;
-      if(useImg){try{await ready();const c=render(pages[ci()],1);img=await new Promise(r=>c.toBlob(r,'image/jpeg',.85))}catch(e){}}
-      const prompt=`${AI_BASE}\n\nAufgabe: ${instr}\n\n`+(txt?`Text:\n"""\n${txt.slice(0,20000)}\n"""`:'')+(img?`\n\n${txt?'Zusätzlich siehst du die':'Der Inhalt steht handschriftlich auf der'} Notizbuchseite im Bild.`:'');
-      g('#aiBox').hidden=false;g('#aiR').hidden=true;g('#aiOut').textContent='Denkt nach …';g('#aiOut').classList.add('wait');out='';busy(true);
-      ctl=new AbortController();
-      try{
-        out=await aiAsk(prompt,img,t=>{out=t;g('#aiOut').classList.remove('wait');g('#aiOut').textContent=cleanAI(t)},ctl.signal);
-        out=cleanAI(out);g('#aiOut').textContent=out;g('#aiOut').classList.remove('wait');g('#aiR').hidden=!out;
-      }catch(e){
-        g('#aiOut').classList.remove('wait');
-        if(e&&e.code==='cancelled'){if(out){out=cleanAI(out);g('#aiR').hidden=false}else g('#aiBox').hidden=true}
-        else{g('#aiOut').textContent=aiErr(e);out=''}
-      }finally{busy(false);ctl=null}
-    };
-    g('#aiA').onclick=e=>{const t=e.target.closest('button');if(!t)return;const a=AI_ACTS.find(x=>x[0]===t.dataset.a);if(a[0]==='ab')g('#aiImg').checked=true;run(a[2])};
-    g('#aiGo').onclick=()=>{const v=g('#aiQ').value.trim();if(!v)return g('#aiQ').focus();run(v)};
-    g('#aiQ').addEventListener('keydown',e=>{if(e.key==='Enter')g('#aiGo').click()});
-    g('#aiStop').onclick=()=>ctl&&ctl.abort();
-    g('#aiX').onclick=()=>{ctl&&ctl.abort();closeDlg()};
-    g('#aiCp').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(out):Promise.reject()).then(()=>toast('Kopiert'),()=>toast('Kopieren geht hier nicht – markiere den Text'))};
-    let aiS=24;g('#aiSz').onclick=e=>{const t=e.target.closest('button');if(!t)return;aiS=+t.dataset.s;g('#aiSz').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t))};
-    g('#aiIns').onclick=()=>{const pg=pages[ci()];closeDlg();clearSel();flowText(pg,out,aiS,col.tx);toast('Eingefügt')};
-    const rep=g('#aiRep');if(rep)rep.onclick=()=>{const it=one,pg=sel.pg;closeDlg();clearSel();flowText(pg,out,it.s,it.c,{x:it.x,y:it.bl?it.y:it.y+it.s*.85,replace:it});toast('Text ersetzt')};
-    if(!pre)setTimeout(()=>g('#aiQ')?.blur(),0);
+  const n=sel?sel.items.length:0,chips=m=>AI_ACTS.filter(a=>a[3]===m).map(([k,l])=>`<button data-a="${k}">${l}</button>`).join('');
+  dialog(`<h2 class="aih">${IC_AI}KI</h2>
+  <p class="hint2" style="margin:0">Arbeitet mit ${sel?`deiner Auswahl (${n} ${n===1?'Element':'Elemente'})`:'dieser Seite'} – auch mit Handschrift. Das Ergebnis landet direkt in der Notiz und lässt sich rückgängig machen.</p>
+  <p class="lab">Überarbeiten</p><div class="seg" id="aiA">${chips('r')}</div>
+  <p class="lab">Ergänzen</p><div class="seg" id="aiA2">${chips('a')}</div>
+  <p class="lab">Eigene Anweisung</p>
+  <div class="aiown"><input class="tin" id="aiQ" placeholder="z. B. „Übersetze ins Englische“"><button class="pri" id="aiGo">Los</button></div>
+  <div class="seg" id="aiM" style="margin-top:8px"><button data-m="r" class="on">Ersetzen</button><button data-m="a">Darunter einfügen</button></div>
+  <p class="hint2">KI kann Fehler machen – prüf Fachinhalte.</p>
+  <div class="acts"><span></span><button class="ghost" id="aiX">Schließen</button></div>`,b=>{
+    const g=s=>b.querySelector(s);let m='r';
+    const pick=e=>{const t=e.target.closest('button');if(!t)return;const a=AI_ACTS.find(x=>x[0]===t.dataset.a);closeDlg();aiRun(a[2],a[3],a[4])};
+    g('#aiA').onclick=pick;g('#aiA2').onclick=pick;
+    g('#aiM').onclick=e=>{const t=e.target.closest('button');if(!t)return;m=t.dataset.m;g('#aiM').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t))};
+    const go=()=>{const v=g('#aiQ').value.trim();if(!v)return g('#aiQ').focus();closeDlg();aiRun(v,m,'')};
+    g('#aiGo').onclick=go;g('#aiQ').addEventListener('keydown',e=>{if(e.key==='Enter')go()});
+    g('#aiX').onclick=closeDlg;
   });
 }
-$('#aiB').onclick=aiDialog;
+$('#aiB').onclick=aiSheet;
+
 /* Aussehen & Einstellungen */
 const LOOKS=[
  ['sonne','Sonne','#ffd23f','#ff5a3c','#2b45d4'],
@@ -1669,8 +1733,9 @@ function wrapL(t,size,maxW){
 const srcOfLines=ls=>ls.map((l,i)=>l.t+(i<ls.length-1?(l.soft?' ':'\n'):'')).join('');
 /* Fließt Text ab Position (x,y=Grundlinie) auf pg; erzeugt bei Bedarf neue Seiten. Ein Rückgängig-Schritt. */
 function flowText(pg0,text,s,c,o={}){
-  const added=[],created=[],old=o.replace||null;let oldAt=-1;
-  if(old){oldAt=pg0.items.indexOf(old);if(oldAt>=0)pg0.items.splice(oldAt,1)}
+  const added=[],created=[],rem=[];
+  for(const it of [...(o.remove||[]),...(o.replace?[o.replace]:[])]){const i=pg0.items.indexOf(it);if(i>=0)rem.push([it,i])}
+  rem.sort((a,b)=>b[1]-a[1]).forEach(([,i])=>pg0.items.splice(i,1));
   let pg=pg0,g=lineGrid(pg,s);
   let x=o.x!=null?clamp(o.x,30,g.x1-160):g.x0;
   let y=o.y!=null?snapBase(g,o.y):firstFree(pg,g,s);
@@ -1694,10 +1759,10 @@ function flowText(pg0,text,s,c,o={}){
   const apply=()=>{if(created.length){buildPages()}else touched.forEach(p=>paint(p));created.forEach(p=>savePg(p));touched.forEach(p=>changed(p));if(created.length)saveNb(cur)};
   push({pg:pg0,
     u(){added.forEach(([p,it])=>{const i=p.items.indexOf(it);if(i>=0)p.items.splice(i,1)});
-      if(old)pg0.items.splice(Math.min(oldAt<0?pg0.items.length:oldAt,pg0.items.length),0,old);
+      [...rem].sort((a,b)=>a[1]-b[1]).forEach(([it,i])=>pg0.items.splice(Math.min(i,pg0.items.length),0,it));
       [...created].reverse().forEach(p=>{const i=pages.indexOf(p);if(i>=0){pages.splice(i,1);cur.pages.splice(cur.pages.indexOf(p.id),1)}});
       if(created.length){buildPages();saveNb(cur)}touched.forEach(p=>changed(p))},
-    r(){if(old){const i=pg0.items.indexOf(old);if(i>=0)pg0.items.splice(i,1)}
+    r(){rem.forEach(([it])=>{const i=pg0.items.indexOf(it);if(i>=0)pg0.items.splice(i,1)});
       created.forEach(p=>{pages.splice(Math.min(p._ix,pages.length),0,p);cur.pages.splice(Math.min(p._ix,cur.pages.length),0,p.id)});
       added.forEach(([p,it])=>p.items.push(it));if(created.length){buildPages();saveNb(cur)}touched.forEach(p=>changed(p))}});
   apply();
@@ -1726,6 +1791,41 @@ function editText(pg,x,y){
   });
   pg.el.appendChild(ta);grow();ta.focus();
 }
+/* Elemente zwischen Seiten verschieben */
+function pageAtY(cy){let best=null,bd=1e9;for(const p of pages){const r=p.el.getBoundingClientRect();const d=cy<r.top?r.top-cy:cy>r.bottom?cy-r.bottom:0;if(d<bd){bd=d;best=p}}return bd<60?best:null}
+function transferItems(items,from,to,dx,dy){
+  const rem=[];items.forEach(it=>{const i=from.items.indexOf(it);if(i>=0)rem.push([it,i])});
+  rem.sort((a,b)=>b[1]-a[1]).forEach(([,i])=>from.items.splice(i,1));
+  items.forEach(it=>shift(it,dx,dy));
+  const b=unionBox(items);let sx=0,sy=0;
+  if(b[2]-b[0]<W-20){if(b[0]<10)sx=10-b[0];else if(b[2]>W-10)sx=W-10-b[2]}
+  if(b[3]-b[1]<H-20){if(b[1]<10)sy=10-b[1];else if(b[3]>H-10)sy=H-10-b[3]}else sy=10-b[1];
+  items.forEach(it=>{shift(it,sx,sy);to.items.push(it)});
+  const tx=dx+sx,ty=dy+sy;
+  push({pg:to,u(){items.forEach(it=>{const i=to.items.indexOf(it);if(i>=0)to.items.splice(i,1);shift(it,-tx,-ty)});[...rem].sort((a,b)=>a[1]-b[1]).forEach(([it,i])=>from.items.splice(Math.min(i,from.items.length),0,it));repaint(from);changed(from)},
+    r(){items.forEach(it=>{const i=from.items.indexOf(it);if(i>=0)from.items.splice(i,1);shift(it,tx,ty);to.items.push(it)});repaint(from);changed(from)}});
+  paint(from);paint(to);changed(from);changed(to);
+}
+function moveSelPage(dir){
+  if(!sel)return;const from=sel.pg,items=sel.items,i=pages.indexOf(from);let to=pages[i+dir];
+  if(!to){if(dir<0)return toast('Das ist schon die erste Seite');to=newPage(from);pages.splice(i+1,0,to);cur.pages.splice(i+1,0,to.id);buildPages();savePg(to);saveNb(cur)}
+  clearOv(from);sel=null;transferItems(items,from,to,0,0);
+  sel={pg:to,items,box:unionBox(items)};$('#selbar').hidden=false;
+  to.el.scrollIntoView({block:'center'});onScroll();live();toast(`Auf Seite ${pages.indexOf(to)+1} verschoben`);
+}
+/* Eigene Cover */
+const PATS=[['dots','Punkte'],['stripes','Streifen'],['grid','Karo'],['checks','Schach'],['waves','Wellen'],['confetti','Konfetti'],['none','Uni']];
+const cvKey=r=>r?(r.f?'f:'+r.f:r.a?'/_blob/'+r.a:r.d||null):null;
+function coverEl(n,attrs=''){const c=COV.includes(n.cover)?n.cover:COV[0],img=cvKey(n.cvImg),pat=PATS.some(p=>p[0]===n.cvPat)?n.cvPat:'dots';
+  return `<button class="cover pat-${pat}${img?' hasimg':''}${!img&&lum(c)>.45?' lt':''}" style="--c:${c}" ${attrs}>${img?`<img class="cvimg" alt="" data-cv="${esc(img)}"><span class="cvsh"></span>`:''}<span class="lb">${esc(n.title)}</span>${cvSvg(n)}</button>`}
+function hydrateCovers(root){root.querySelectorAll('img[data-cv]').forEach(el=>{const im=getImg(el.dataset.cv),set=()=>{if(im.src)el.src=im.src};if(im.complete&&im.naturalWidth)set();else im.addEventListener('load',set,{once:true})})}
+function coverUpload(){return new Promise(res=>{const inp=document.createElement('input');inp.type='file';inp.accept='image/*';
+  inp.onchange=async()=>{const f=inp.files[0];if(!f)return res(null);
+    try{toast('Cover wird hochgeladen …',true);const im=await fileImg(f),W2=600,H2=800,s=Math.max(W2/im.naturalWidth,H2/im.naturalHeight),w=im.naturalWidth*s,h=im.naturalHeight*s;
+      const[c,x]=canvasFor(W2,H2);x.drawImage(im,(W2-w)/2,(H2-h)/2,w,h);URL.revokeObjectURL(im.src);
+      const ref=await storeImg(c,await getAssets()),k=cvKey(ref);if(k&&!IMG[k]){const i2=new Image();i2.src=c.toDataURL('image/jpeg',.85);IMG[k]=i2}
+      toast('Cover hochgeladen');res(ref)}catch(e){toast(e.message||'Hochladen fehlgeschlagen');res(null)}};
+  inp.click()})}
 /* Tastatur */
 addEventListener('keydown',e=>{
   if(!cur||cur.ro||!dlg.hidden||e.target.closest('input,textarea'))return;
