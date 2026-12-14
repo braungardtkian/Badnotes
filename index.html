@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Badnotes</title>
 <meta name="theme-color" content="#ffd23f">
-<meta name="claude:search" content="Badnotes ist eine handschriftliche Notiz-App im Stil von GoodNotes: Notizbücher mit farbigen Einbänden anlegen und mit Stift, Textmarker, Radierer, Lasso, Formen und Text auf liniertem, kariertem oder gepunktetem Papier schreiben. Mit Stickern zu Anatomie und Pflege. Bilder und PDFs lassen sich importieren und beschriften, und in Kursen mit Beitrittscode lassen sich Notizbücher mit anderen teilen. Unterstützt Stiftdruck, Zoom mit zwei Fingern, Seitenübersicht und Export als PDF oder Bild. Digitales Notizbuch, Notes-App, Whiteboard für Tablet und Handy.">
+<meta name="claude:search" content="Badnotes ist eine handschriftliche Notiz-App im Stil von GoodNotes: Notizbücher mit farbigen Einbänden anlegen und mit Stift, Textmarker, Radierer, Lasso, Formen und Text auf liniertem, kariertem oder gepunktetem Papier schreiben. Mit Stickern, eigenem Farbschema und KI-Schreibhilfe. Bilder und PDFs lassen sich importieren und beschriften, und in Kursen mit Beitrittscode lassen sich Notizbücher mit anderen teilen. Unterstützt Stiftdruck, Zoom mit zwei Fingern, Seitenübersicht und Export als PDF oder Bild. Digitales Notizbuch, Notes-App, Whiteboard für Tablet und Handy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Figtree:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Fredoka:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Figtree:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--desk:light-dark(#e6e8ee,#111317);--bar:light-dark(#ffffff,#1c1f25);--ink:light-dark(#191c22,#eef0f4);--mute:light-dark(#5f6878,#9aa3b3);--line:light-dark(#d9dde5,#30343d);--chip:light-dark(#eef0f5,#272b33);--blue:#2b45d4;--acc:#ff5a3c}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -35,7 +35,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 .srch input{flex:1;background:none;border:0;color:#fff;font:inherit;font-size:16px;outline:0;min-height:44px}
 .srch input::placeholder{color:rgba(255,255,255,.72)}
 .btn{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:12px;font-weight:700}
-.btn.acc{background:var(--acc);color:#fff}
+.btn.acc{background:var(--acc);color:var(--onacc)}
 .tabs{display:flex;gap:6px;margin-top:16px}
 .tabs button{padding:0 16px;border-radius:99px;min-height:40px;color:#fff;opacity:.85;font-weight:600}
 .tabs .on{background:#fff;color:var(--blue);opacity:1}
@@ -61,7 +61,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 .foot{color:var(--mute);font-size:13px;margin-top:40px}
 .full{grid-column:1/-1}
 .cact{display:flex;gap:10px;flex-wrap:wrap}
-.btn.pri{background:var(--blue);color:#fff}.btn.sec{background:var(--bar);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn.pri{background:var(--blue);color:var(--onsec)}.btn.sec{background:var(--bar);box-shadow:inset 0 0 0 1.5px var(--line)}
 .course{background:var(--bar);border-radius:16px;padding:18px;border-top:10px solid var(--c);min-height:130px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;text-align:left;box-shadow:0 6px 18px rgba(0,0,0,.08)}
 .course b{font-size:18px;line-height:1.25;overflow-wrap:anywhere}.course small{color:var(--mute);font-size:13px}
 .course:hover{transform:translateY(-2px)}
@@ -77,14 +77,14 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 <main id="lib">
   <header class="band"><div id="deco" aria-hidden="true"></div><div class="in">
     <h1>Badnotes</h1>
-    <svg class="scrib" viewBox="0 0 300 18" aria-hidden="true"><path d="M4 12c40-8 80-8 120-2s90 6 172-6" stroke="#ff5a3c" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
-    <p>Schreiben, kritzeln, kleben. Deine Notizbücher für Schule, Pflege und alles dazwischen.</p>
+    <svg class="scrib" viewBox="0 0 300 18" aria-hidden="true"><path d="M4 12c40-8 80-8 120-2s90 6 172-6" stroke="#ff5a3c" style="stroke:var(--acc)" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
+    <p>Schreiben, kritzeln, kleben. Deine Notizbücher für alles, was du lernst.</p>
     <div class="bar">
       <label class="srch"><svg class="i" viewBox="0 0 24 24"><path d="M11 18a7 7 0 100-14 7 7 0 000 14z M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Notizbücher suchen" aria-label="Notizbücher suchen"></label>
       <button class="btn" id="impLib" style="background:rgba(255,255,255,.15)"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11 M7 10l5 5 5-5 M5 20h14"/></svg>Importieren</button>
       <button class="btn acc" id="newTop"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14"/></svg>Neues Notizbuch</button>
     </div>
-    <div class="tabs" id="tabs"><button data-f="all" class="on">Alle</button><button data-f="fav">Favoriten</button><button data-f="courses">Kurse</button></div>
+    <div class="tabs" id="tabs"><button data-f="all" class="on">Alle</button><button data-f="fav">Favoriten</button><button data-f="courses">Kurse</button><button class="setb" id="setB" aria-label="Aussehen anpassen"><svg class="i" viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg><span>Aussehen</span></button></div>
   </div></header>
   <section class="shelf">
     <p id="libMsg">Lädt …</p>
@@ -154,6 +154,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
     <button class="ico" id="redo" aria-label="Wiederholen" title="Wiederholen"><svg class="i" viewBox="0 0 24 24"><path d="M15 14l5-5-5-5 M20 9H9.5a5.5 5.5 0 000 11H13"/></svg></button>
     <button class="ico" id="ovw" aria-label="Seitenübersicht" title="Seitenübersicht"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z"/></svg></button>
     <button class="ico" id="impB" aria-label="Bild oder PDF importieren" title="Bild oder PDF importieren"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 16l5-5 4 4 2-2 5 5 M15.5 9.5h.01"/></svg></button>
+    <button class="ico" id="aiB" aria-label="KI-Schreibhilfe" title="KI-Schreibhilfe"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button>
     <button class="ico" id="stkB" aria-label="Sticker" title="Sticker"><svg class="i" viewBox="0 0 24 24"><path d="M14 21H8a5 5 0 01-5-5V8a5 5 0 015-5h8a5 5 0 015 5v6z M14 21v-3a4 4 0 014-4h3 M8.5 10h.01 M15.5 10h.01 M8.5 14.5c1.8 1.6 4.2 1.6 6 0"/></svg></button>
     <button class="ico" id="addTop" aria-label="Seite hinzufügen" title="Seite hinzufügen"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z M12 10v7 M8.5 13.5h7"/></svg></button>
     <button class="ico" id="moreB" aria-label="Seite und Export" title="Seite, Ansicht, Export"><svg class="i fat" viewBox="0 0 24 24"><path d="M5 12h.01 M12 12h.01 M19 12h.01"/></svg></button>
@@ -199,7 +200,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 .thumbs canvas{width:100%;aspect-ratio:1000/1414;border-radius:3px;box-shadow:0 1px 5px rgba(0,0,0,.22);display:block}
 .crumbs{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-weight:800}
 .crumbs button{padding:0 12px;border-radius:9px;background:var(--paper);border:2px solid var(--edge);min-height:38px;font-weight:700}
-.crumbs button:last-child{background:var(--yel);color:#111216;border-color:#111216}
+.crumbs button:last-child{background:var(--yel);color:var(--on);border-color:#111216}
 .fhead{display:flex;align-items:center;gap:10px;background:var(--paper);border:2.5px solid var(--edge);border-left:12px solid var(--c);border-radius:16px;padding:14px;box-shadow:4px 4px 0 var(--hs)}.fhead>div{flex:1;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .fold{position:relative;text-align:left;background:color-mix(in srgb,var(--c) 24%,var(--paper));color:var(--ink);border:2.5px solid var(--edge);border-radius:4px 16px 16px 16px;box-shadow:5px 5px 0 var(--hs);padding:20px 14px 14px;min-height:132px;display:flex;flex-direction:column;gap:5px;justify-content:flex-end;margin-top:14px}
 .fold:hover{transform:translate(-2px,-2px)}
@@ -253,9 +254,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 .wide{width:100%;margin-top:16px;min-height:50px}
 #logout{margin-left:6px}
 :root{--yel:#ffd23f;--edge:light-dark(#111216,#e8e8ee);--hs:light-dark(#111216,#ffd23f);--paper:light-dark(#ffffff,#1b1d22);--desk:light-dark(#eceef2,#111215);--dot:light-dark(#c6cad5,#2b2e36);--chip:light-dark(#f1f2f5,#262930);--wo:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(2px 3px 0 rgba(17,18,22,.85))}
-body{font-family:Archivo,Figtree,system-ui,sans-serif}
+body{font-family:var(--font,'Archivo'),Archivo,Figtree,system-ui,sans-serif}
+:root{--on:#111216;--onacc:#fff;--onsec:#fff}
 #lib,#pages{background-color:var(--desk);background-image:radial-gradient(var(--dot) 1.2px,transparent 1.4px);background-size:22px 22px}
-.band{background:var(--yel);color:#111216;position:relative;overflow:hidden;border-bottom:3px solid #111216;padding-bottom:24px}
+.band{background:var(--yel);color:var(--on);position:relative;overflow:hidden;border-bottom:3px solid #111216;padding-bottom:24px}
 .band .in{position:relative;z-index:1}
 .band h1{font-size:clamp(50px,14vw,92px);font-weight:900;letter-spacing:-.05em;line-height:.95;display:inline-block;transform:rotate(-2.5deg);transform-origin:left bottom;margin:6px 0 0}
 .scrib{display:block;width:min(300px,62vw);height:18px;margin:2px 0 14px 4px}
@@ -266,8 +268,10 @@ body{font-family:Archivo,Figtree,system-ui,sans-serif}
 .btn:active,.pri:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--hs)}
 .band .btn{border-color:#111216;box-shadow:3px 3px 0 #111216}
 #impLib{background:#fff!important;color:#111216}
-.tabs button{color:#111216;opacity:1;font-weight:800}
-.tabs .on{background:#111216;color:var(--yel)}
+.tabs button{color:var(--on);opacity:1;font-weight:800}
+.tabs .on{background:var(--on);color:var(--yel)}
+.tabs{align-items:center}@media(max-width:600px){.setb span{display:none}}.setb{margin-left:auto;display:inline-flex;align-items:center;gap:6px}
+.band h1{text-shadow:5px 5px 0 var(--acc)}
 #deco{position:absolute;right:0;top:calc(env(safe-area-inset-top) + 4px);width:min(48vw,460px);height:240px;pointer-events:none;z-index:0}
 #deco svg{position:absolute;filter:var(--wo)}
 @media(max-width:600px){#deco{top:calc(env(safe-area-inset-top) + 122px);width:44vw;height:150px}.band p{max-width:19ch}#addTop{display:none}}
@@ -278,7 +282,7 @@ body{font-family:Archivo,Figtree,system-ui,sans-serif}
 .cvs{position:absolute;right:6%;bottom:5%;width:46%;height:38%;transform:rotate(-9deg);filter:var(--wo);z-index:1}
 .meta b{font-weight:800;hyphens:auto;overflow-wrap:break-word}.lb{hyphens:auto;overflow-wrap:break-word}
 .new{border:2.5px dashed var(--edge);background:var(--paper);color:var(--ink);border-radius:6px 18px 18px 6px}
-.new:hover{border-style:solid;color:#111216;background:var(--yel);border-color:#111216}
+.new:hover{border-style:solid;color:var(--on);background:var(--yel);border-color:#111216}
 .course{border:2.5px solid var(--edge);border-top:12px solid var(--c);box-shadow:5px 5px 0 var(--hs)}
 .course b{font-weight:800}
 .chead{border:2.5px solid var(--edge);border-left:12px solid var(--c);box-shadow:5px 5px 0 var(--hs)}
@@ -292,8 +296,8 @@ body{font-family:Archivo,Figtree,system-ui,sans-serif}
 #opts:empty{display:none}
 .tl{border-radius:16px;color:var(--ink);opacity:.7;font-weight:700}
 .tl:hover{opacity:1}
-.tl.on{background:var(--yel);color:#111216;opacity:1;box-shadow:inset 0 0 0 2.5px #111216}
-.sz.on{background:var(--yel);box-shadow:inset 0 0 0 2.5px #111216}.sz.on i{background:#111216}
+.tl.on{background:var(--yel);color:var(--on);opacity:1;box-shadow:inset 0 0 0 2.5px #111216}
+.sz.on{background:var(--yel);box-shadow:inset 0 0 0 2.5px #111216}.sz.on i{background:var(--on)}
 .sw.on{box-shadow:0 0 0 2.5px var(--bar),0 0 0 5px var(--edge)}
 #pages{padding-bottom:230px}
 .pg{box-shadow:6px 6px 0 var(--hs);outline:2px solid var(--edge);border-radius:3px}
@@ -301,19 +305,40 @@ body{font-family:Archivo,Figtree,system-ui,sans-serif}
 #pgi{top:calc(env(safe-area-inset-top) + 62px);bottom:auto;left:auto;right:12px;transform:none;background:#111216;color:var(--yel);border-radius:10px;font-weight:800}
 #selbar{bottom:calc(env(safe-area-inset-bottom) + 150px);border:2.5px solid var(--edge);box-shadow:4px 4px 0 var(--hs)}
 .addpg{border:2.5px dashed var(--edge);color:var(--ink);background:var(--paper)}
-.addpg:hover{background:var(--yel);color:#111216;border-color:#111216}
+.addpg:hover{background:var(--yel);color:var(--on);border-color:#111216}
 .sheet{border:2.5px solid var(--edge);box-shadow:7px 7px 0 var(--hs);border-radius:22px}
 .sheet h2{font-weight:900;letter-spacing:-.025em}
-.pri{background:var(--acc);color:#fff;border:2.5px solid #111216;box-shadow:3px 3px 0 #111216;transition:transform .08s,box-shadow .08s}
-.seg .on,.chip.on{background:var(--yel);color:#111216;box-shadow:inset 0 0 0 2.5px #111216}
+.pri{background:var(--acc);color:var(--onacc);border:2.5px solid #111216;box-shadow:3px 3px 0 #111216;transition:transform .08s,box-shadow .08s}
+.seg .on,.chip.on{background:var(--yel);color:var(--on);box-shadow:inset 0 0 0 2.5px #111216}
 .cs.on{box-shadow:0 0 0 3px var(--bar),0 0 0 5.5px var(--edge)}
-.stk{border:2px solid transparent}.stk:hover{outline:none;border-color:#111216;background:var(--yel);color:#111216}
+.stk{border:2px solid transparent}.stk:hover{outline:none;border-color:#111216;background:var(--yel);color:var(--on)}
 .stk svg{filter:var(--wo)}
 .cst{display:grid;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));gap:6px}
 .cst button{height:52px;border-radius:12px;background:var(--chip);display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--mute);border:2px solid transparent}
-.cst button.on{background:var(--yel);border-color:#111216;color:#111216}
+.cst button.on{background:var(--yel);border-color:#111216;color:var(--on)}
 .cst svg{width:38px;height:38px}
-#toast{background:var(--yel);color:#111216;border:2.5px solid #111216;box-shadow:4px 4px 0 #111216}
+.aih{display:flex;align-items:center;gap:8px}.aih svg{width:28px;height:28px;color:var(--acc);flex:none}
+.ait{resize:vertical;min-height:96px;font-family:inherit;line-height:1.45;user-select:text;-webkit-user-select:text}
+.aiown{display:flex;gap:8px;margin-top:12px;align-items:stretch}.aiown .tin{margin-top:0;flex:1}
+.aiout{white-space:pre-wrap;background:var(--desk);border:2px solid var(--edge);border-radius:12px;padding:12px 14px;max-height:40vh;overflow:auto;font-size:15px;line-height:1.5;user-select:text;-webkit-user-select:text}
+.aiout.wait{color:var(--mute);animation:aipulse 1.2s infinite}@keyframes aipulse{50%{opacity:.45}}
+#aiB{color:var(--acc)}
+:root.soft .btn,:root.soft .cover,:root.soft .course,:root.soft .chead,:root.soft .fold,:root.soft .fhead,:root.soft .sheet,:root.soft .tbar,:root.soft .srch,:root.soft .pri,:root.soft .gbtn,:root.soft #toast,:root.soft #selbar,:root.soft .crumbs button,:root.soft .sacts button,:root.soft .new{border-color:transparent!important;box-shadow:0 10px 28px rgba(0,0,0,.14)!important}
+:root.soft .pg{outline:0;box-shadow:0 10px 30px rgba(0,0,0,.16)}
+:root.soft .band{border-bottom:0;border-radius:0 0 32px 32px}
+:root.soft .band h1{text-shadow:none}
+:root.soft .lb,:root.soft .ftab,:root.soft .top{border-color:transparent}
+:root.soft .tl.on,:root.soft .sz.on,:root.soft .seg .on,:root.soft .chip.on{box-shadow:none}
+:root.soft .cover,:root.soft .new,:root.soft .fold{border-radius:14px}
+.thms{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.thm{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:10px 12px;border-radius:14px;background:var(--chip);font-size:13px;font-weight:700;border:2.5px solid transparent;text-align:left}
+.thm.on{border-color:var(--edge);background:var(--paper)}
+.thd{display:flex}.thd i{width:22px;height:22px;border-radius:50%;border:2px solid var(--edge);margin-right:-6px}
+.thd i:nth-child(1){background:var(--a)}.thd i:nth-child(2){background:var(--b)}.thd i:nth-child(3){background:var(--c)}
+.lkc{display:flex;flex-wrap:wrap;gap:8px}.lkc label{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:12px;background:var(--chip);font-size:14px;font-weight:700;margin:0}
+.lkc input{width:36px;height:36px;border:0;padding:0;background:none;border-radius:8px;cursor:pointer}#ed.ro #aiB{display:none}
+@media(max-width:560px){#ovw{display:none}}
+#toast{background:var(--yel);color:var(--on);border:2.5px solid #111216;box-shadow:4px 4px 0 #111216}
 .thumbs .on canvas{outline:3px solid var(--acc)}
 </style>
 <script>
@@ -829,7 +854,7 @@ function more(){
   <p class="lab">Papier</p><div class="seg" id="mT">${TPL.map(([k,l])=>`<button data-t="${k}" class="${k===pg.tpl?'on':''}">${l}</button>`).join('')}</div>
   <p class="lab">Papierfarbe</p><div class="seg" id="mB">${Object.entries(PAP).map(([k,[l]])=>`<button data-b="${k}" class="${k===(pg.bg||'w')?'on':''}">${l}</button>`).join('')}</div>
   <label class="chk"><input type="checkbox" id="mAll"> Papier für alle Seiten übernehmen</label>
-  <p class="lab">Seite</p><div class="row"><button id="mAdd">${ic('plus')}Seite danach</button><button id="mDup">${ic('copy')}Duplizieren</button><button id="mDel" class="danger">${ic('trash')}Löschen</button></div>
+  <p class="lab">Seite</p><div class="row"><button id="mOv">Seitenübersicht</button><button id="mAdd">${ic('plus')}Seite danach</button><button id="mDup">${ic('copy')}Duplizieren</button><button id="mDel" class="danger">${ic('trash')}Löschen</button></div>
   <p class="lab">Teilen</p><div class="row"><button id="mSh">In einem Kurs freigeben</button></div>
   <p class="lab">Ansicht</p><div class="row"><button id="mZo" aria-label="Verkleinern">−</button><b id="mZv">${Math.round(zoom*100)} %</b><button id="mZi" aria-label="Vergrößern">+</button><button id="mZr">Einpassen</button></div>
   <label class="chk"><input type="checkbox" id="mPen" ${penOnly?'checked':''}> Nur mit Stift zeichnen – Finger blättert (für Apple Pencil &amp; Co.)</label>
@@ -840,6 +865,7 @@ function more(){
     g('#mT').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;g('#mT').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t));apply('tpl',t.dataset.t)});
     g('#mB').addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;g('#mB').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t));apply('bg',t.dataset.b)});
     g('#mAdd').onclick=()=>{closeDlg();addPage(i)};
+    g('#mOv').onclick=()=>{closeDlg();overview()};
     g('#mSh').onclick=()=>{closeDlg();shareDialog(cur,pg.id,i+1)};
     g('#mDup').onclick=()=>{closeDlg();const np=newPage(pg);np.bgA=pg.bgA;np.bgD=pg.bgD;np.bgF=pg.bgF;np.items=JSON.parse(JSON.stringify(pg.items));insertPage(np,i+1);toast('Seite dupliziert')};
     g('#mDel').onclick=async()=>{
@@ -1242,6 +1268,18 @@ $('#cpy').onclick=async()=>{const{course,item}=cur;try{const nb=await copyShared
 /* Sticker */
 const badge=(t,bg,fg)=>{const w=44+t.length*19;return{v:[w,80],s:`<rect x="4" y="4" width="${w-8}" height="72" rx="36" fill="${bg}"/><text x="${w/2}" y="52" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="800" font-size="32" fill="${fg}">${t}</text>`}};
 const STICKERS=[
+ {g:'Allgemein',n:'Stern',s:'<path d="M50 8l12 26 28 3-21 19 6 28-25-14-25 14 6-28-21-19 28-3z" fill="#ffd23f" stroke="#111216" stroke-width="3" stroke-linejoin="round"/><circle cx="41" cy="50" r="3.2" fill="#111216"/><circle cx="59" cy="50" r="3.2" fill="#111216"/><path d="M43 59q7 6 14 0" stroke="#111216" stroke-width="3" fill="none" stroke-linecap="round"/>'},
+ {g:'Allgemein',n:'Blitz',s:'<path d="M58 6L22 56h22l-8 38 40-54H52z" fill="#ffd23f" stroke="#111216" stroke-width="3" stroke-linejoin="round"/>'},
+ {g:'Allgemein',n:'Glühbirne',s:'<path d="M50 12a27 27 0 00-16 49c4 3 6 7 6 11h20c0-4 2-8 6-11a27 27 0 00-16-49z" fill="#fff3a6" stroke="#111216" stroke-width="3"/><rect x="38" y="74" width="24" height="8" rx="3" fill="#9aa3b3" stroke="#111216" stroke-width="3"/><path d="M44 60l6-14 6 14" stroke="#e0a100" stroke-width="3" fill="none"/><path d="M12 22l8 6M88 22l-8 6M50 2v4" stroke="#111216" stroke-width="4" stroke-linecap="round"/>'},
+ {g:'Allgemein',n:'Kaffee',s:'<path d="M70 42h6a10 10 0 010 20h-6" stroke="#111216" stroke-width="3" fill="none"/><path d="M20 36h50v28a18 18 0 01-18 18H38a18 18 0 01-18-18z" fill="#fff" stroke="#111216" stroke-width="3"/><path d="M21.5 37.5h47v8h-47z" fill="#8b5a2b"/><path d="M34 26c-4-6 4-8 0-14M46 26c-4-6 4-8 0-14M58 26c-4-6 4-8 0-14" stroke="#9aa3b3" stroke-width="3" fill="none" stroke-linecap="round"/>'},
+ {g:'Allgemein',n:'Rakete',s:'<g transform="rotate(35 50 50)"><path d="M42 58c0 12 4 22 8 30 4-8 8-18 8-30z" fill="#ffd23f" stroke="#111216" stroke-width="3"/><path d="M36 50l-12 14 14 2zM64 50l12 14-14 2z" fill="#ff5a3c" stroke="#111216" stroke-width="3" stroke-linejoin="round"/><path d="M50 6c14 10 18 30 14 52H36C32 36 36 16 50 6z" fill="#fff" stroke="#111216" stroke-width="3"/><circle cx="50" cy="32" r="7" fill="#33d6e0" stroke="#111216" stroke-width="3"/></g>'},
+ {g:'Allgemein',n:'Bleistift',s:'<g transform="rotate(-45 50 50)"><rect x="40" y="16" width="20" height="54" fill="#ffd23f" stroke="#111216" stroke-width="3"/><rect x="40" y="6" width="20" height="12" rx="3" fill="#ff8fc7" stroke="#111216" stroke-width="3"/><path d="M40 70l10 20 10-20z" fill="#f2cc8f" stroke="#111216" stroke-width="3" stroke-linejoin="round"/><path d="M47 84l3 6 3-6z" fill="#111216"/></g>'},
+ {g:'Allgemein',n:'Smiley',s:'<circle cx="50" cy="50" r="38" fill="#ffd23f" stroke="#111216" stroke-width="3"/><circle cx="38" cy="42" r="5" fill="#111216"/><circle cx="62" cy="42" r="5" fill="#111216"/><path d="M32 58q18 18 36 0" stroke="#111216" stroke-width="4" fill="none" stroke-linecap="round"/>'},
+ {g:'Allgemein',n:'Bücher',s:'<rect x="16" y="62" width="68" height="16" rx="3" fill="#2b45d4" stroke="#111216" stroke-width="3"/><rect x="22" y="46" width="60" height="16" rx="3" fill="#ff5a3c" stroke="#111216" stroke-width="3"/><rect x="14" y="30" width="62" height="16" rx="3" fill="#13a389" stroke="#111216" stroke-width="3"/><path d="M24 34v8M70 50v8M26 66v8" stroke="#fff" stroke-width="3"/>'},
+ {g:'Allgemein',n:'Herzchen',s:'<path d="M50 84C22 64 10 48 12 33c2-13 15-20 27-15 5 2 9 6 11 10 2-4 6-8 11-10 12-5 25 2 27 15 2 15-10 31-38 51z" fill="#ff4d8d" stroke="#111216" stroke-width="3"/><path d="M26 34c2-5 6-7 10-7" stroke="#fff" stroke-width="4" stroke-linecap="round" fill="none"/>'},
+ {g:'Allgemein',n:'Krone',s:'<path d="M14 70l-4-40 20 18 20-28 20 28 20-18-4 40z" fill="#ffd23f" stroke="#111216" stroke-width="3" stroke-linejoin="round"/><rect x="14" y="70" width="72" height="12" rx="3" fill="#ffb000" stroke="#111216" stroke-width="3"/><circle cx="50" cy="56" r="5" fill="#ff4d8d" stroke="#111216" stroke-width="2"/>'},
+ {g:'Allgemein',n:'Daumen hoch',s:'<path d="M32 46h8l12-26c4-6 12-4 12 4l-4 18h18c6 0 10 6 8 12l-6 24c-1 5-5 8-10 8H40" fill="#ffd9b0" stroke="#111216" stroke-width="3" stroke-linejoin="round"/><rect x="14" y="46" width="22" height="40" rx="3" fill="#2b45d4" stroke="#111216" stroke-width="3"/>'},
+ {g:'Allgemein',n:'Regenbogen',s:'<path d="M14 66a36 36 0 0172 0" stroke="#ff5a3c" stroke-width="8" fill="none"/><path d="M24 66a26 26 0 0152 0" stroke="#ffd23f" stroke-width="8" fill="none"/><path d="M34 66a16 16 0 0132 0" stroke="#33d6e0" stroke-width="8" fill="none"/><circle cx="16" cy="70" r="11" fill="#fff" stroke="#111216" stroke-width="3"/><circle cx="84" cy="70" r="11" fill="#fff" stroke="#111216" stroke-width="3"/>'},
  {g:'Anatomie',n:'Herz',s:'<path d="M30 40c-6 18 4 38 26 50 18-14 28-30 24-46-3-12-16-18-26-12-8-6-20-4-24 8z" fill="#d62839"/><path d="M44 34c-2-10 2-20 12-22 8-1 14 4 14 12" fill="none" stroke="#c1121f" stroke-width="9" stroke-linecap="round"/><path d="M36 36V16" stroke="#4361ee" stroke-width="8" stroke-linecap="round"/><path d="M58 58c-4 8-10 12-17 14" stroke="#9d0208" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M66 46c2 6 1 12-3 18" stroke="#ff8fa3" stroke-width="3" fill="none" stroke-linecap="round"/>'},
  {g:'Anatomie',n:'Lunge',s:'<path d="M50 10v32" stroke="#8d99ae" stroke-width="7" stroke-linecap="round"/><path d="M50 40l-10 9M50 40l10 9" stroke="#8d99ae" stroke-width="5" stroke-linecap="round"/><path d="M40 34c-14-2-26 16-28 36-1 12 4 18 14 16l16-4c4-1 6-4 6-8V44c0-6-3-10-8-10z" fill="#f28482"/><path d="M60 34c14-2 26 16 28 36 1 12-4 18-14 16l-16-4c-4-1-6-4-6-8V44c0-6 3-10 8-10z" fill="#f5a3a1"/><path d="M38 52l-10 10M40 62l-12 8M62 52l10 10M60 62l12 8" stroke="#c9184a" stroke-width="2.5" stroke-linecap="round" opacity=".55"/>'},
  {g:'Anatomie',n:'Gehirn',s:'<path d="M50 20c-6-6-18-6-22 2-8 0-14 8-12 16-6 6-4 16 2 20 0 8 8 14 16 12 4 6 12 8 16 2V20z" fill="#ffafcc"/><path d="M50 20c6-6 18-6 22 2 8 0 14 8 12 16 6 6 4 16-2 20 0 8-8 14-16 12-4 6-12 8-16 2V20z" fill="#ffc8dd"/><path d="M50 20v52" stroke="#e07a9f" stroke-width="2.5"/><path d="M28 30c6 2 8 8 4 12M22 48c6-2 12 2 12 8M34 62c4-4 10-2 12 2M72 30c-6 2-8 8-4 12M78 48c-6-2-12 2-12 8M66 62c-4-4-10-2-12 2M40 28c2 4 6 6 10 6M60 28c-2 4-6 6-10 6" stroke="#e07a9f" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M54 74c2 6 6 10 12 12" stroke="#f4a3c0" stroke-width="7" stroke-linecap="round" fill="none"/>'},
@@ -1275,7 +1313,10 @@ const STICKERS=[
  {g:'Labels',n:'Frage?',...badge('Frage?','#4aa3df','#fff')},
  {g:'Labels',n:'Notfall',...badge('Notfall','#d00000','#fff')},
  {g:'Labels',n:'Gelernt',...badge('Gelernt ✓','#2b45d4','#fff')},
- {g:'Labels',n:'Super!',...badge('Super!','#ff8a00','#fff')}
+ {g:'Labels',n:'Super!',...badge('Super!','#ff8a00','#fff')},
+ {g:'Labels',n:'Idee',...badge('Idee!','#ffd23f','#111216')},
+ {g:'Labels',n:'To-do',...badge('To-do','#111216','#fff')},
+ {g:'Labels',n:'Top',...badge('Top!','#ff4d8d','#fff')}
 ];
 const STK={};
 const stkDef=n=>STICKERS.find(s=>s.n===n);
@@ -1313,11 +1354,11 @@ function insertSticker(n){
 }
 function selectNew(pg,it,label){clearSel();tool='lasso';renderTools();sel={pg,items:[it],box:bbox(it)};$('#selN').textContent=label;$('#selbar').hidden=false;live()}
 $('#stkB').onclick=stickerDialog;
-const CVS=['Herz','Gehirn','Lunge','Niere','Knochen','Zahn','Auge','DNA','Spritze','Stethoskop','Thermometer','Tabletten','Pflaster','Infusion','Erste Hilfe','Puls'];
+const CVS=['Stern','Blitz','Glühbirne','Kaffee','Rakete','Bleistift','Smiley','Bücher','Herzchen','Krone','Daumen hoch','Regenbogen','Herz','Gehirn','DNA','Stethoskop'];
 const stkSvg=(n,cls='')=>{const d=stkDef(n);if(!d)return '';const[vw,vh]=stkVb(d);return `<svg class="${cls}" viewBox="0 0 ${vw} ${vh}" aria-hidden="true">${d.s}</svg>`};
 function cvName(n){if(n.stk!==undefined&&n.stk!==null)return n.stk;let h=0;for(const ch of String(n.id))h=(h*31+ch.charCodeAt(0))>>>0;return CVS[h%CVS.length]}
 const cvSvg=n=>{const k=cvName(n);return k?stkSvg(k,'cvs'):''};
-$('#deco').innerHTML=[['Herz',64,16,24,-12],['Merken',26,0,30,-8],['Gehirn',2,36,24,8],['Spritze',84,44,14,16],['Pflaster',36,62,24,-6],['DNA',90,0,9,10]].map(([n,l,t,w,r])=>stkSvg(n).replace('<svg ',`<svg style="left:${l}%;top:${t}%;width:${w}%;transform:rotate(${r}deg)" `)).join('');
+$('#deco').innerHTML=[['Rakete',64,8,24,-8],['Idee',22,0,30,-8],['Glühbirne',2,34,22,10],['Stern',84,46,16,14],['Kaffee',36,58,22,-6],['Blitz',90,0,10,12]].map(([n,l,t,w,r])=>stkSvg(n).replace('<svg ',`<svg style="left:${l}%;top:${t}%;width:${w}%;transform:rotate(${r}deg)" `)).join('');
 /* Private Ordner */
 let myFolders=[],libFolder=null;
 const lfPath=fid=>{const out=[];let f=myFolders.find(x=>x.id===fid),g=0;while(f&&g++<50){out.unshift(f);f=myFolders.find(x=>x.id===f.parent)}return out};
@@ -1385,6 +1426,169 @@ function lfDialog(f){
     setTimeout(()=>b.querySelector('#lN')?.focus(),50);
   });
 }
+const IC_AI='<svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>';
+let GM=null;
+async function gem(){if(GM)return GM;const u='https://www.gstatic.com/firebasejs/12.0.0/';
+  const[{initializeApp},{getAI,getGenerativeModel,GoogleAIBackend}]=await Promise.all([import(u+'firebase-app.js'),import(u+'firebase-ai.js')]);
+  const app=initializeApp(window.FIREBASE_CONFIG,'badnotes-ai');GM={ai:getAI(app,{backend:new GoogleAIBackend()}),getGenerativeModel};return GM}
+const b64=blob=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=no;r.readAsDataURL(blob)});
+async function aiAsk(prompt,img,onText,signal){
+  if(store.mode!=='db')throw{code:'unavailable'};
+  let g;try{g=await gem()}catch(e){throw{code:'load'}}
+  const parts=[{text:prompt}];if(img)parts.push({inlineData:{data:await b64(img),mimeType:'image/jpeg'}});
+  const models=[...new Set([window.FIREBASE_AI_MODEL,'gemini-3.5-flash','gemini-2.5-flash'].filter(Boolean))];let last;
+  for(const m of models){
+    try{const model=g.getGenerativeModel(g.ai,{model:m});const res=await model.generateContentStream(parts);let t='';
+      for await(const ch of res.stream){if(signal.aborted)throw{code:'cancelled',text:t};let d='';try{d=ch.text()}catch(_){}t+=d;if(t)onText(t)}
+      return t}
+    catch(e){last=e;if(e&&e.code==='cancelled')throw e;if(!/not found|404|not supported|unsupported model|does not exist|is not available/i.test(String(e&&e.message||'')))throw e}
+  }
+  throw last;
+}
+function aiErr(e){const m=String(e&&(e.message||e.code)||'');
+  if(e&&e.code==='unavailable')return 'Die KI braucht die Badnotes-Cloud – melde dich an.';
+  if(e&&e.code==='load')return 'Die KI konnte nicht geladen werden. Bist du online?';
+  if(/app.?check/i.test(m))return 'Firebase blockiert die KI wegen „App Check“. Stell in der Firebase-Konsole unter App Check die Erzwingung für AI Logic aus (siehe meine Anleitung).';
+  if(/api-not-enabled|has not been used|is disabled|SERVICE_DISABLED|firebasevertexai|firebaseml|generativelanguage/i.test(m))return 'Die KI ist in Firebase noch nicht eingeschaltet: Firebase-Konsole → AI Logic → „Jetzt starten“ → Gemini Developer API.';
+  if(/quota|429|rate|RESOURCE_EXHAUSTED/i.test(m))return 'Das kostenlose Limit ist gerade erreicht – versuch es später nochmal.';
+  if(/safety|blocked/i.test(m))return 'Dazu kann die KI nichts schreiben.';
+  return 'Das hat nicht geklappt: '+m.slice(0,180)}
+/* KI-Schreibhilfe */
+const AI_ACTS=[
+ ['um','Umformulieren','Formuliere den Text klarer und flüssiger um. Inhalt und Bedeutung bleiben gleich.'],
+ ['korr','Korrigieren','Korrigiere nur Rechtschreibung, Grammatik und Zeichensetzung. Ändere sonst nichts.'],
+ ['fach','Fachsprache','Formuliere den Text in korrekter Fachsprache des jeweiligen Fachs, so wie man es in einer Prüfung oder einem Bericht schreiben würde.'],
+ ['einfach','Einfach erklären','Erkläre den Inhalt einfach und verständlich, so als würdest du es einer Mitschülerin erklären.'],
+ ['kurz','Kürzer','Kürze den Text auf das Wesentliche.'],
+ ['lang','Ausführlicher','Formuliere den Text ausführlicher und vollständiger aus.'],
+ ['stich','Stichpunkte','Fasse den Inhalt als übersichtliche Stichpunkte zusammen.'],
+ ['zus','Zusammenfassen','Fasse den Inhalt in 3 bis 5 Sätzen zusammen.'],
+ ['fragen','Lernfragen','Erstelle 5 Lernfragen mit kurzen Antworten zu diesem Inhalt. Format je Frage: "F: …" in einer Zeile, darunter "A: …".'],
+ ['ab','Handschrift abtippen','Schreibe die Handschrift auf dem Bild möglichst genau als Text ab. Erfinde nichts dazu; unleserliche Stellen markierst du mit [?].']
+];
+const AI_BASE='Du bist eine Schreibhilfe in einer Notiz-App für Schule und Ausbildung. Antworte auf Deutsch und gib NUR den fertigen Text zurück – ohne Einleitung, ohne Kommentar, ohne Markdown (keine Sternchen, keine Rauten). Für Aufzählungen nutze "• " am Zeilenanfang.';
+function wrapText(t,size,maxW){
+  mc.font=`500 ${size}px Figtree,system-ui,sans-serif`;const out=[];
+  for(const para of String(t).replace(/\r/g,'').split('\n')){
+    if(!para.trim()){out.push('');continue}
+    let line='';for(const w of para.split(/\s+/)){const tst=line?line+' '+w:w;if(mc.measureText(tst).width>maxW&&line){out.push(line);line=w}else line=tst}
+    out.push(line);
+  }
+  return out.join('\n').replace(/\n{3,}/g,'\n\n').trim();
+}
+const cleanAI=t=>String(t).replace(/\*\*(.+?)\*\*/g,'$1').replace(/^#+\s*/gm,'').replace(/^[-*]\s+/gm,'• ').trim();
+function aiDialog(){
+  if(!cur||cur.ro)return;
+  const selTx=sel?sel.items.filter(it=>it.k==='tx'):[];
+  const one=selTx.length===1&&sel.items.length===1?selTx[0]:null;
+  const pre=selTx.map(it=>it.v).join('\n\n');
+  let ctl=null,out='';
+  dialog(`<h2 class="aih">${IC_AI}KI-Schreibhilfe</h2>
+  <label>Dein Text<textarea class="tin ait" id="aiT" rows="4" placeholder="Text eintippen oder einfügen – oder leer lassen und die Handschrift der Seite nutzen">${esc(pre)}</textarea></label>
+  <label class="chk"><input type="checkbox" id="aiImg" ${pre?'':'checked'}> Handschrift dieser Seite mitschicken</label>
+  <p class="lab">Was soll die KI tun?</p>
+  <div class="seg" id="aiA">${AI_ACTS.map(([k,l])=>`<button data-a="${k}">${l}</button>`).join('')}</div>
+  <div class="aiown"><input class="tin" id="aiQ" placeholder="Oder eigene Bitte, z. B. „Erklär mir das mit einem Beispiel“"><button class="pri" id="aiGo">Los</button></div>
+  <div id="aiBox" hidden><p class="lab">Vorschlag</p><div class="aiout" id="aiOut"></div>
+    <div class="row" id="aiR" hidden><button id="aiIns">Auf Seite einfügen</button>${one?'<button id="aiRep">Text ersetzen</button>':''}<button id="aiCp">Kopieren</button></div></div>
+  <p class="hint2">KI kann Fehler machen – prüf Fachinhalte, bevor du damit lernst.</p>
+  <div class="acts"><button class="ghost" id="aiStop" hidden>Stopp</button><span></span><button class="ghost" id="aiX">Schließen</button></div>`,b=>{
+    const g=s=>b.querySelector(s);
+    const busy=v=>{b.querySelectorAll('#aiA button,#aiGo').forEach(x=>x.disabled=v);g('#aiStop').hidden=!v};
+    const run=async instr=>{
+      const txt=g('#aiT').value.trim(),useImg=g('#aiImg').checked;
+      if(!txt&&!useImg)return toast('Gib einen Text ein oder schick die Handschrift der Seite mit');
+      let img=null;
+      if(useImg){try{await ready();const c=render(pages[ci()],1);img=await new Promise(r=>c.toBlob(r,'image/jpeg',.85))}catch(e){}}
+      const prompt=`${AI_BASE}\n\nAufgabe: ${instr}\n\n`+(txt?`Text:\n"""\n${txt.slice(0,20000)}\n"""`:'')+(img?`\n\n${txt?'Zusätzlich siehst du die':'Der Inhalt steht handschriftlich auf der'} Notizbuchseite im Bild.`:'');
+      g('#aiBox').hidden=false;g('#aiR').hidden=true;g('#aiOut').textContent='Denkt nach …';g('#aiOut').classList.add('wait');out='';busy(true);
+      ctl=new AbortController();
+      try{
+        out=await aiAsk(prompt,img,t=>{out=t;g('#aiOut').classList.remove('wait');g('#aiOut').textContent=cleanAI(t)},ctl.signal);
+        out=cleanAI(out);g('#aiOut').textContent=out;g('#aiOut').classList.remove('wait');g('#aiR').hidden=!out;
+      }catch(e){
+        g('#aiOut').classList.remove('wait');
+        if(e&&e.code==='cancelled'){if(out){out=cleanAI(out);g('#aiR').hidden=false}else g('#aiBox').hidden=true}
+        else{g('#aiOut').textContent=aiErr(e);out=''}
+      }finally{busy(false);ctl=null}
+    };
+    g('#aiA').onclick=e=>{const t=e.target.closest('button');if(!t)return;const a=AI_ACTS.find(x=>x[0]===t.dataset.a);if(a[0]==='ab')g('#aiImg').checked=true;run(a[2])};
+    g('#aiGo').onclick=()=>{const v=g('#aiQ').value.trim();if(!v)return g('#aiQ').focus();run(v)};
+    g('#aiQ').addEventListener('keydown',e=>{if(e.key==='Enter')g('#aiGo').click()});
+    g('#aiStop').onclick=()=>ctl&&ctl.abort();
+    g('#aiX').onclick=()=>{ctl&&ctl.abort();closeDlg()};
+    g('#aiCp').onclick=()=>{(navigator.clipboard?navigator.clipboard.writeText(out):Promise.reject()).then(()=>toast('Kopiert'),()=>toast('Kopieren geht hier nicht – markiere den Text'))};
+    g('#aiIns').onclick=()=>{
+      const pg=pages[ci()],s=24,x=130,v=wrapText(out,s,W-x-50);
+      const it={k:'tx',x,y:0,s,c:col.tx,v};const h=v.split('\n').length*s*1.25;
+      let cy=H/3;if(pg.el){const r=pg.cv.getBoundingClientRect(),bb=box.getBoundingClientRect();cy=(bb.top+60-r.top)*H/r.height}
+      it.y=rd(clamp(cy,60,Math.max(60,H-h-40)));
+      closeDlg();addItems(pg,[it]);selectNew(pg,it,'Text');toast('Eingefügt – mit dem Lasso verschieben');
+    };
+    const rep=g('#aiRep');if(rep)rep.onclick=()=>{const it=one,pg=sel.pg,old=it.v,nv=wrapText(out,it.s,W-it.x-40);it.v=nv;push({pg,u(){it.v=old},r(){it.v=nv}});closeDlg();paint(pg);changed(pg);clearSel();toast('Text ersetzt')};
+    if(!pre)setTimeout(()=>g('#aiQ')?.blur(),0);
+  });
+}
+$('#aiB').onclick=aiDialog;
+/* Aussehen & Einstellungen */
+const LOOKS=[
+ ['sonne','Sonne','#ffd23f','#ff5a3c','#2b45d4'],
+ ['bubble','Bubblegum','#ff8fc7','#6b2bd9','#1f9eff'],
+ ['ozean','Ozean','#33d6e0','#ff6b35','#1d3fbf'],
+ ['limette','Limette','#c6f432','#ff3d7f','#3a2be0'],
+ ['lavendel','Lavendel','#b9a5ff','#ff7a59','#222a8f'],
+ ['tomate','Tomate','#ff6b4a','#1f2a6b','#1f2a6b'],
+ ['graphit','Graphit','#2a2d34','#ffd23f','#5b8cff']
+];
+const FONTS=[['archivo','Kräftig','Archivo'],['fredoka','Rund','Fredoka'],['space','Technisch','Space Grotesk']];
+const LOOK0={preset:'sonne',main:'#ffd23f',acc:'#ff5a3c',sec:'#2b45d4',mode:'auto',style:'hard',font:'archivo',deco:true};
+let look={...LOOK0};
+try{Object.assign(look,JSON.parse(localStorage.getItem('badnotes-look')||'{}'))}catch(e){}
+const lum=h=>{const n=parseInt(String(h).slice(1),16);if(isNaN(n))return 1;const c=[n>>16&255,n>>8&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
+function applyLook(){
+  const r=document.documentElement,st=r.style,ok=v=>/^#[0-9a-f]{6}$/i.test(v);
+  const main=ok(look.main)?look.main:LOOK0.main,acc=ok(look.acc)?look.acc:LOOK0.acc,sec=ok(look.sec)?look.sec:LOOK0.sec;
+  st.setProperty('--yel',main);st.setProperty('--acc',acc);st.setProperty('--blue',sec);
+  st.setProperty('--on',lum(main)<.35?'#ffffff':'#111216');
+  st.setProperty('--onacc',lum(acc)<.45?'#ffffff':'#111216');
+  st.setProperty('--onsec',lum(sec)<.45?'#ffffff':'#111216');
+  const f=FONTS.find(x=>x[0]===look.font)||FONTS[0];st.setProperty('--font',`'${f[2]}'`);
+  r.classList.toggle('soft',look.style==='soft');
+  if(look.mode==='light'||look.mode==='dark')r.dataset.theme=look.mode;else if(r.dataset.theme&&r.dataset.lookSet)delete r.dataset.theme;
+  if(look.mode!=='auto')r.dataset.lookSet='1';else delete r.dataset.lookSet;
+  const d=$('#deco');if(d)d.hidden=!look.deco;
+  const m=document.querySelector('meta[name=theme-color]');if(m)m.content=main;
+  try{localStorage.setItem('badnotes-look',JSON.stringify(look))}catch(e){}
+}
+applyLook();
+function lookDialog(){
+  const seg=(id,arr,val,fn)=>`<div class="seg" id="${id}">${arr.map(([k,l,s])=>`<button data-v="${k}" class="${k===val?'on':''}"${s?` style="font-family:'${s}'"`:''}>${l}</button>`).join('')}</div>`;
+  dialog(`<h2>Aussehen</h2>
+  <p class="lab">Farbschema</p>
+  <div class="thms" id="lkP">${LOOKS.map(([k,l,a,b,c])=>`<button data-p="${k}" class="thm${look.preset===k?' on':''}" style="--a:${a};--b:${b};--c:${c}"><span class="thd"><i></i><i></i><i></i></span>${l}</button>`).join('')}</div>
+  <p class="lab">Eigene Farben</p>
+  <div class="lkc">
+    <label><input type="color" id="lkM" value="${look.main}">Hauptfarbe</label>
+    <label><input type="color" id="lkA" value="${look.acc}">Akzent</label>
+    <label><input type="color" id="lkS" value="${look.sec}">Zweitfarbe</label>
+  </div>
+  <p class="lab">Stil</p>${seg('lkSt',[['hard','Kantig'],['soft','Weich']],look.style)}
+  <p class="lab">Schrift</p>${seg('lkF',FONTS,look.font)}
+  <p class="lab">Hell oder dunkel</p>${seg('lkMo',[['auto','Automatisch'],['light','Hell'],['dark','Dunkel']],look.mode)}
+  <label class="chk"><input type="checkbox" id="lkD" ${look.deco?'checked':''}> Sticker im Kopfbereich anzeigen</label>
+  <p class="hint2">Gilt für dieses Gerät. Änderungen siehst du sofort.</p>
+  <div class="acts"><button class="ghost" id="lkR">Zurücksetzen</button><span></span><button class="pri" id="lkX">Fertig</button></div>`,b=>{
+    const g=s=>b.querySelector(s),onSeg=(id,key)=>g(id).onclick=e=>{const t=e.target.closest('button');if(!t)return;look[key]=t.dataset.v;g(id).querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t));applyLook()};
+    onSeg('#lkSt','style');onSeg('#lkF','font');onSeg('#lkMo','mode');
+    g('#lkP').onclick=e=>{const t=e.target.closest('.thm');if(!t)return;const p=LOOKS.find(x=>x[0]===t.dataset.p);Object.assign(look,{preset:p[0],main:p[2],acc:p[3],sec:p[4]});
+      g('#lkM').value=p[2];g('#lkA').value=p[3];g('#lkS').value=p[4];b.querySelectorAll('.thm').forEach(x=>x.classList.toggle('on',x===t));applyLook()};
+    [['#lkM','main'],['#lkA','acc'],['#lkS','sec']].forEach(([id,k])=>g(id).addEventListener('input',e=>{look[k]=e.target.value;look.preset='eigene';b.querySelectorAll('.thm').forEach(x=>x.classList.remove('on'));applyLook()}));
+    g('#lkD').onchange=e=>{look.deco=e.target.checked;applyLook()};
+    g('#lkR').onclick=()=>{look={...LOOK0};applyLook();closeDlg();lookDialog()};
+    g('#lkX').onclick=closeDlg;
+  });
+}
+$('#setB').onclick=lookDialog;
 /* Tastatur */
 addEventListener('keydown',e=>{
   if(!cur||cur.ro||!dlg.hidden||e.target.closest('input,textarea'))return;
