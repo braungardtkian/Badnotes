@@ -75,22 +75,34 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 .h3{font-size:20px;margin:6px 0 0}
 </style>
 <main id="lib">
-  <header class="band"><div id="deco" aria-hidden="true"></div><div class="in">
-    <h1>Badnotes</h1>
-    <svg class="scrib" viewBox="0 0 300 18" aria-hidden="true"><path d="M4 12c40-8 80-8 120-2s90 6 172-6" stroke="#ff5a3c" style="stroke:var(--acc)" stroke-width="6" fill="none" stroke-linecap="round"/></svg>
-    <p>Schreiben, kritzeln, kleben. Deine Notizbücher für alles, was du lernst.</p>
-    <div class="bar">
-      <label class="srch"><svg class="i" viewBox="0 0 24 24"><path d="M11 18a7 7 0 100-14 7 7 0 000 14z M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Notizbücher suchen" aria-label="Notizbücher suchen"></label>
-      <button class="btn" id="impLib" style="background:rgba(255,255,255,.15)"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11 M7 10l5 5 5-5 M5 20h14"/></svg>Importieren</button>
-      <button class="btn acc" id="newTop"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14"/></svg>Neues Notizbuch</button>
+  <nav class="side" aria-label="Bereiche">
+    <div class="logo"><b>B</b><span>adnotes</span><i></i></div>
+    <div class="navl" id="tabs">
+      <button data-f="all" class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z"/></svg><span>Alle</span></button>
+      <button data-f="fav"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/></svg><span>Favoriten</span></button>
+      <button data-f="courses"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 100-8 4 4 0 000 8z M2 21v-1a6 6 0 0112 0v1 M16 3.5a4 4 0 010 7.5 M22 21v-1a6 6 0 00-4-5.6"/></svg><span>Kurse</span></button>
+      <button class="setb" id="setB" aria-label="Aussehen anpassen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg><span>Aussehen</span></button>
     </div>
-    <div class="tabs" id="tabs"><button data-f="all" class="on">Alle</button><button data-f="fav">Favoriten</button><button data-f="courses">Kurse</button><button class="setb" id="setB" aria-label="Aussehen anpassen"><svg class="i" viewBox="0 0 24 24"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg><span>Aussehen</span></button></div>
-  </div></header>
-  <section class="shelf">
-    <p id="libMsg">Lädt …</p>
-    <div id="grid"></div>
-    <p class="foot"><span id="store"></span> <button class="chip" id="logout" hidden>Abmelden</button></p>
-  </section>
+    <div class="sfold"><p>Ordner</p><div id="sideF"></div></div>
+  </nav>
+  <div class="mainc">
+    <header class="band"><div id="deco" aria-hidden="true"></div><div class="in">
+      <div class="mlogo">Badnotes<i></i></div>
+      <p class="date" id="today"></p>
+      <h1 id="hello">Hallo!</h1>
+      <div id="due"></div>
+      <div class="bar">
+        <label class="srch"><svg class="i" viewBox="0 0 24 24"><path d="M11 18a7 7 0 100-14 7 7 0 000 14z M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Notizbücher suchen" aria-label="Notizbücher suchen"></label>
+        <button class="btn" id="impLib"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11 M7 10l5 5 5-5 M5 20h14"/></svg>Importieren</button>
+        <button class="btn acc" id="newTop"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14"/></svg>Neues Notizbuch</button>
+      </div>
+    </div></header>
+    <section class="shelf">
+      <p id="libMsg">Lädt …</p>
+      <div id="grid"></div>
+      <p class="foot"><span id="store"></span> <button class="chip" id="logout" hidden>Abmelden</button><br><small class="ver">Badnotes · Version 7</small></p>
+    </section>
+  </div>
 </main>
 
 <style>
@@ -340,6 +352,63 @@ body{font-family:var(--font,'Archivo'),Archivo,Figtree,system-ui,sans-serif}
 @media(max-width:560px){#ovw{display:none}}
 #toast{background:var(--yel);color:var(--on);border:2.5px solid #111216;box-shadow:4px 4px 0 #111216}
 .thumbs .on canvas{outline:3px solid var(--acc)}
+<style>
+/* ===== Design v7: App-Layout ===== */
+#lib{display:block;min-height:100%;background:var(--desk)}
+.side{position:fixed;left:0;top:0;bottom:0;width:248px;background:var(--paper);border-right:2.5px solid var(--edge);display:flex;flex-direction:column;gap:22px;padding:calc(env(safe-area-inset-top) + 24px) 14px 20px;z-index:6;overflow:auto}
+.logo{font-weight:900;font-size:32px;letter-spacing:-.05em;display:flex;align-items:baseline;padding:0 10px;line-height:1}
+.logo i,.mlogo i{width:11px;height:11px;border-radius:50%;background:var(--acc);display:inline-block;margin-left:3px}
+.navl{display:flex;flex-direction:column;gap:4px}
+.navl button{display:flex;align-items:center;gap:12px;padding:0 14px;min-height:50px;border-radius:14px;font-weight:800;font-size:16px;color:var(--ink);text-align:left;border:2.5px solid transparent}
+.navl button:hover{background:var(--chip)}
+.navl .on{background:var(--yel);color:var(--on);border-color:var(--edge);box-shadow:3px 3px 0 var(--hs)}
+.sfold p{font-size:13px;font-weight:800;color:var(--mute);margin:0 0 6px 14px}
+#sideF button{display:flex;align-items:center;gap:10px;width:100%;padding:0 14px;min-height:42px;border-radius:12px;font-weight:700;font-size:15px;text-align:left}
+#sideF button:hover,#sideF button.on{background:var(--chip)}
+#sideF span:not(.fdot){overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sfe{color:var(--mute);margin-left:14px}
+.mainc{margin-left:248px;min-height:100vh}
+.band{border-bottom:0;border-radius:0 0 0 36px;padding:calc(env(safe-area-inset-top) + 30px) 32px 30px}
+.band .in{max-width:1100px;margin:0}
+.mlogo{display:none;font-weight:900;font-size:22px;letter-spacing:-.04em;margin-bottom:10px}
+.band .date{margin:0;font-weight:800;opacity:.75;font-size:15px}
+.band h1{font-size:clamp(44px,7vw,84px);transform:rotate(-1.5deg);margin:2px 0 6px}
+#due{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 20px;min-height:4px}
+#due button{display:inline-flex;gap:10px;align-items:center;background:#fff;color:#111216;border:2.5px solid #111216;border-radius:99px;padding:0 16px 0 5px;min-height:42px;font-weight:700;font-size:14px;box-shadow:3px 3px 0 #111216}
+#due b{background:var(--acc);color:var(--onacc);border-radius:99px;padding:3px 11px;font-weight:800}
+#impLib{background:#fff!important;color:#111216}
+.bar{max-width:900px}
+.shelf{padding:34px 32px 60px;max-width:1240px;margin:0}
+#grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:34px 26px}
+.cover{border-radius:8px 18px 18px 8px;background:radial-gradient(rgba(255,255,255,.16) 1.4px,transparent 1.6px) 0 0/14px 14px,var(--c)}
+.lb{left:19%;right:9%;top:auto;bottom:9%;background:none!important;border:0!important;color:#fff;font-size:clamp(17px,1.6vw,21px);font-weight:900;line-height:1.08;padding:0;letter-spacing:-.01em;text-shadow:0 2px 0 rgba(0,0,0,.28);-webkit-line-clamp:3}
+.cover.lt .lb{color:#111216;text-shadow:none}
+.cvs{right:7%;top:7%;bottom:auto;width:44%;height:38%;transform:rotate(8deg)}
+.cover::after{right:auto;left:11%;width:3px;background:rgba(255,255,255,.25)}
+.foot{margin-top:50px}.ver{opacity:.7}
+@media(max-width:960px){
+  .side{width:86px;padding-left:10px;padding-right:10px;align-items:center}
+  .logo span,.navl span,.sfold{display:none}.logo{padding:0;font-size:34px}
+  .navl button{justify-content:center;padding:0;width:56px}
+  .mainc{margin-left:86px}
+}
+@media(max-width:600px){
+  .side{top:auto;left:0;right:0;bottom:0;width:auto;flex-direction:row;padding:6px 8px calc(env(safe-area-inset-bottom) + 6px);border-right:0;border-top:2.5px solid var(--edge);overflow:visible}
+  .logo{display:none}
+  .navl{flex-direction:row;flex:1;justify-content:space-around}
+  .navl button{flex-direction:column;gap:2px;font-size:11px;min-height:56px;width:auto;padding:4px 12px}
+  .navl span{display:block}
+  .mainc{margin-left:0;padding-bottom:96px}
+  .mlogo{display:block}
+  .band{border-radius:0 0 28px 28px;padding:calc(env(safe-area-inset-top) + 18px) 18px 22px}
+  .shelf{padding:26px 18px 40px}
+  #grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:28px 18px}
+  #deco{top:calc(env(safe-area-inset-top) + 8px)!important;width:46vw!important;height:120px!important}
+}
+.navl .setb{margin-left:0}
+@media(max-width:600px){.bar .srch{flex:1 1 100%}.bar .btn{flex:1 1 0;justify-content:center;padding:0 8px;white-space:nowrap;font-size:15px;gap:6px}#deco svg:nth-child(3),#deco svg:nth-child(5){display:none}.band h1{font-size:44px}}
+:root.soft .side{border-color:transparent;box-shadow:0 0 30px rgba(0,0,0,.08)}
+:root.soft .navl .on,:root.soft #due button{border-color:transparent;box-shadow:0 6px 18px rgba(0,0,0,.14)}
 </style>
 <script>
 {
@@ -479,7 +548,7 @@ $('#grid').addEventListener('click',e=>{
 });
 $('#newTop').onclick=()=>nbDialog();
 $('#q').addEventListener('input',e=>{q=e.target.value.trim();renderLib()});
-$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTab(b.dataset.f)});
+$('#tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-f]');if(!b)return;if(b.dataset.f==='all')libFolder=null;setTab(b.dataset.f)});
 function setTab(f){filter=f;curCourse=null;$('#tabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.f===f));if(f==='courses')loadCourses();else renderLib()}
 
 function nbDialog(nb){
@@ -1336,13 +1405,23 @@ const CVS=['Stern','Blitz','Glühbirne','Kaffee','Rakete','Bleistift','Smiley','
 const stkSvg=(n,cls='')=>{const d=stkDef(n);if(!d)return '';const[vw,vh]=stkVb(d);return `<svg class="${cls}" viewBox="0 0 ${vw} ${vh}" aria-hidden="true">${d.s}</svg>`};
 function cvName(n){if(n.stk!==undefined&&n.stk!==null)return n.stk;let h=0;for(const ch of String(n.id))h=(h*31+ch.charCodeAt(0))>>>0;return CVS[h%CVS.length]}
 const cvSvg=n=>{const k=cvName(n);return k?stkSvg(k,'cvs'):''};
-$('#deco').innerHTML=[['Rakete',64,8,24,-8],['Idee',22,0,30,-8],['Glühbirne',2,34,22,10],['Stern',84,46,16,14],['Kaffee',36,58,22,-6],['Blitz',90,0,10,12]].map(([n,l,t,w,r])=>stkSvg(n).replace('<svg ',`<svg style="left:${l}%;top:${t}%;width:${w}%;transform:rotate(${r}deg)" `)).join('');
+$('#deco').innerHTML=[['Rakete',70,6,22,-8],['Idee',28,2,30,-8],['Glühbirne',6,40,20,10],['Stern',86,52,14,14],['Kaffee',40,56,20,-6],['Blitz',92,2,8,12]].map(([n,l,t,w,r])=>stkSvg(n).replace('<svg ',`<svg style="left:${l}%;top:${t}%;width:${w}%;transform:rotate(${r}deg)" `)).join('');
+function renderChrome(){
+  const h=new Date().getHours();$('#hello').textContent=h<11?'Guten Morgen':h<17?'Hallo!':h<22?'Guten Abend':'Gute Nacht';
+  $('#today').textContent=new Date().toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
+  const tops=myFolders.filter(f=>!f.parent).sort((a,b)=>a.name.localeCompare(b.name));
+  $('#sideF').innerHTML=tops.length?tops.map(f=>`<button data-sf="${esc(f.id)}" class="${filter==='all'&&libFolder===f.id?'on':''}"><span class="fdot" style="--c:${fCol(f)}"></span><span>${esc(f.name)}</span></button>`).join(''):'<small class="sfe">Noch keine Ordner</small>';
+  const due=myFolders.filter(f=>dayDiff(f.end)!==null&&dayDiff(f.end)>=0).sort((a,b)=>a.end.localeCompare(b.end)).slice(0,3);
+  $('#due').innerHTML=due.map(f=>{const n=dayDiff(f.end);return `<button data-sf="${esc(f.id)}"><b>${n===0?'Heute':n===1?'Morgen':'in '+n+' Tagen'}</b>${esc(f.name)}</button>`}).join('');
+}
+$('#sideF').onclick=$('#due').onclick=e=>{const b=e.target.closest('[data-sf]');if(!b)return;libFolder=b.dataset.sf;setTab('all')};
 /* Private Ordner */
 let myFolders=[],libFolder=null;
 const lfPath=fid=>{const out=[];let f=myFolders.find(x=>x.id===fid),g=0;while(f&&g++<50){out.unshift(f);f=myFolders.find(x=>x.id===f.parent)}return out};
 const lfTree=(p=null,d=0)=>myFolders.filter(f=>(f.parent||null)===p).sort((a,b)=>a.name.localeCompare(b.name)).flatMap(f=>[[f,d],...lfTree(f.id,d+1)]);
 const nbFolder=n=>myFolders.some(f=>f.id===n.folder)?n.folder:null;
 function renderLib(){
+  renderChrome();
   if(filter==='courses')return renderCourses();
   const flat=filter==='fav'||!!q;
   if(libFolder&&!myFolders.some(f=>f.id===libFolder))libFolder=null;
@@ -1363,7 +1442,7 @@ function renderLib(){
   const cnt=f=>nbs.filter(n=>n.folder===f.id).length+myFolders.filter(x=>x.parent===f.id).length;
   const fcard=f=>{const n=cnt(f);return `<button class="fold${dayDiff(f.end)<0?' past':''}" data-lfopen="${esc(f.id)}" style="--c:${fCol(f)}"><span class="ftab"></span><b>${esc(f.name)}</b><small>${n} ${n===1?'Eintrag':'Einträge'}</small>${endBadge(f)}</button>`};
   const ncard=n=>{const c=COV.includes(n.cover)?n.cover:COV[0],id=esc(n.id),fp=flat&&nbFolder(n)?lfPath(n.folder).map(f=>f.name).join(' › '):'';
-    return `<div><button class="cover" style="--c:${c}" data-open="${id}" aria-label="${esc(n.title)} öffnen"><span class="lb">${esc(n.title)}</span>${cvSvg(n)}</button>
+    return `<div><button class="cover${lum(c)>.45?' lt':''}" style="--c:${c}" data-open="${id}" aria-label="${esc(n.title)} öffnen"><span class="lb">${esc(n.title)}</span>${cvSvg(n)}</button>
     <div class="meta"><div><b>${esc(n.title)}</b><small>${n.pages.length} ${n.pages.length===1?'Seite':'Seiten'} · ${fmt(n.updated)}${fp?' · '+esc(fp):''}</small></div>
     <button class="ico${n.fav?' fav':''}" data-star="${id}" aria-label="Favorit" aria-pressed="${!!n.fav}">${ic('star')}</button>
     <button class="ico" data-menu="${id}" aria-label="Bearbeiten">${ic('more','fat')}</button></div></div>`};
