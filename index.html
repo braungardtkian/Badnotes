@@ -205,7 +205,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 .fold:hover{transform:translate(-2px,-2px)}
 .ftab{position:absolute;left:-2.5px;top:-15px;width:48%;height:17px;background:var(--c);border:2.5px solid var(--edge);border-bottom:0;border-radius:9px 9px 0 0}
 .fold b{font-size:17px;font-weight:800;line-height:1.2;hyphens:auto;overflow-wrap:break-word}.fold small{color:var(--mute);font-size:13px;font-weight:600}
-.fold.past{opacity:.62}
+.fold.past{opacity:.62}.fold{align-self:start}
 .due{display:inline-block;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;background:var(--paper);color:var(--ink);border:2px solid var(--edge);width:max-content;max-width:100%}
 .due.soon{background:var(--acc);color:#fff;border-color:#111216}.due.over{color:var(--mute)}
 .mvl{flex-direction:column;align-items:stretch}.mvl button{justify-content:flex-start;gap:10px}
@@ -350,6 +350,10 @@ const store={mode:'local',db:null,uid:null,
   lsSave(d){try{localStorage.setItem('notiz-v1',JSON.stringify(d))}catch(e){throw new Error('voll')}},
   nbP(){return 'data/users/'+this.uid},
   pgP(){return 'data/users/'+this.uid+'/lists/pages'},
+  fdP(){return 'data/users/'+this.uid+'/lists/folders'},
+  async listFolders(){if(this.db){const s=await this.db.collection(this.fdP()).get();return s.docs.map(d=>JSON.parse(JSON.stringify(d.data()||{}))).filter(f=>f.id&&f.name)}return Object.values(this.ls().folders||{})},
+  async saveFolder(f){const c=JSON.parse(JSON.stringify({id:f.id,name:f.name,color:f.color,end:f.end||null,parent:f.parent||null,at:f.at||Date.now()}));if(this.db)return this.db.doc(this.fdP()+'/'+f.id).set(c);const d=this.ls();d.folders=d.folders||{};d.folders[f.id]=c;this.lsSave(d)},
+  async delFolder(f){if(this.db)return this.db.doc(this.fdP()+'/'+f.id).delete();const d=this.ls();if(d.folders)delete d.folders[f.id];this.lsSave(d)},
   async init(){
     const cfg=window.FIREBASE_CONFIG;
     if(!window.firebase)return authOffline('Firebase konnte nicht geladen werden. Bist du online?');
@@ -369,7 +373,7 @@ const store={mode:'local',db:null,uid:null,
     return Object.values(this.ls().nbs);
   },
   async saveNb(nb){
-    const c={id:nb.id,title:nb.title,cover:nb.cover,stk:nb.stk??null,tpl:nb.tpl,bg:nb.bg||'w',fav:!!nb.fav,created:nb.created,updated:nb.updated,pages:[...nb.pages]};
+    const c={id:nb.id,title:nb.title,cover:nb.cover,stk:nb.stk??null,tpl:nb.tpl,bg:nb.bg||'w',fav:!!nb.fav,folder:nb.folder||null,created:nb.created,updated:nb.updated,pages:[...nb.pages]};
     if(this.db)return soft(this.db.doc(this.nbP()+'/'+nb.id).set(JSON.parse(JSON.stringify(c))));
     const d=this.ls();d.nbs[nb.id]=c;this.lsSave(d);
   },
@@ -439,24 +443,10 @@ addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden)closeDlg()});
 /* ---------- Bibliothek ---------- */
 const byId=id=>nbs.find(n=>n.id===id);
 function fmt(t){const d=new Date(t),n=new Date();if(d.toDateString()===n.toDateString())return 'Heute, '+d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'});return d.toLocaleDateString('de-DE',{day:'numeric',month:'short',year:d.getFullYear()===n.getFullYear()?undefined:'numeric'})}
-function renderLib(){
-  if(filter==='courses')return renderCourses();
-  let list=[...nbs].sort((a,b)=>b.updated-a.updated);
-  if(filter==='fav')list=list.filter(n=>n.fav);
-  if(q)list=list.filter(n=>n.title.toLowerCase().includes(q.toLowerCase()));
-  const m=$('#libMsg');
-  m.textContent=!nbs.length?'Noch keine Notizbücher. Leg dein erstes an – Papierart und Einbandfarbe kannst du frei wählen.':!list.length?(q?'Kein Notizbuch passt zu deiner Suche.':'Noch keine Favoriten – tippe auf den Stern unter einem Notizbuch.'):'';
-  m.hidden=!m.textContent;
-  $('#grid').innerHTML=(filter==='all'&&!q?`<button class="new" id="newNb">${ic('plus')}<span>Neues Notizbuch</span></button>`:'')+list.map(n=>{
-    const c=COV.includes(n.cover)?n.cover:COV[0],id=esc(n.id);
-    return `<div><button class="cover" style="--c:${c}" data-open="${id}" aria-label="${esc(n.title)} öffnen"><span class="lb">${esc(n.title)}</span>${cvSvg(n)}</button>
-    <div class="meta"><div><b>${esc(n.title)}</b><small>${n.pages.length} ${n.pages.length===1?'Seite':'Seiten'} · ${fmt(n.updated)}</small></div>
-    <button class="ico${n.fav?' fav':''}" data-star="${id}" aria-label="Favorit" aria-pressed="${!!n.fav}">${ic('star')}</button>
-    <button class="ico" data-menu="${id}" aria-label="Bearbeiten">${ic('more','fat')}</button></div></div>`}).join('');
-}
 $('#grid').addEventListener('click',e=>{
   const b=e.target.closest('button');if(!b)return;
   if(b.id==='newNb')return nbDialog();
+  if(libFolderClick(b))return;
   if(courseClick(b))return;
   if(b.dataset.open)return openNb(b.dataset.open);
   if(b.dataset.star){const n=byId(b.dataset.star);n.fav=!n.fav;saveNb(n,true);renderLib()}
@@ -468,9 +458,10 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(b)
 function setTab(f){filter=f;curCourse=null;$('#tabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.f===f));if(f==='courses')loadCourses();else renderLib()}
 
 function nbDialog(nb){
-  const isNew=!nb;let cover=nb?nb.cover:COV[(nbs.length)%COV.length],tpl='lined',bg='w',armed=false,stk=nb?cvName(nb):CVS[Math.floor(Math.random()*CVS.length)];
+  const isNew=!nb;let cover=nb?nb.cover:COV[(nbs.length)%COV.length],tpl='lined',bg='w',armed=false,stk=nb?cvName(nb):CVS[Math.floor(Math.random()*CVS.length)],fo=nb?(nbFolder(nb)||''):(libFolder||'');
   dialog(`<h2>${isNew?'Neues Notizbuch':'Notizbuch bearbeiten'}</h2>
   <label>Titel<input class="tin" id="fT" maxlength="60" value="${esc(nb?nb.title:'')}" placeholder="z. B. Anatomie"></label>
+  ${myFolders.length?`<p class="lab">Ordner</p><div class="seg mvl" id="fF"><button type="button" data-o="" class="${fo?'':'on'}">Kein Ordner</button>${lfTree().map(([x,d])=>`<button type="button" data-o="${esc(x.id)}" class="${x.id===fo?'on':''}" style="padding-left:${14+d*22}px"><span class="fdot" style="--c:${fCol(x)}"></span>${esc(x.name)}</button>`).join('')}</div>`:''}
   <p class="lab">Cover-Sticker</p><div class="cst" id="fS"><button type="button" data-s="" class="${stk?'':'on'}">Keiner</button>${CVS.map(k=>`<button type="button" data-s="${esc(k)}" class="${k===stk?'on':''}" title="${esc(k)}">${stkSvg(k)}</button>`).join('')}</div>
   <p class="lab">Einband</p><div class="csw" id="fC">${COV.map(c=>`<button type="button" class="cs${c===cover?' on':''}" data-c="${c}" style="--c:${c}" aria-label="Farbe ${c}"></button>`).join('')}</div>
   ${isNew?`<p class="lab">Papier</p><div class="seg" id="fP">${TPL.map(([k,l])=>`<button type="button" data-t="${k}" class="${k===tpl?'on':''}">${l}</button>`).join('')}</div>
@@ -478,17 +469,17 @@ function nbDialog(nb){
   ${isNew?'':'<p class="lab">Teilen</p><div class="row"><button id="fShare">In einem Kurs freigeben</button></div>'}
   <div class="acts">${isNew?'':'<button class="ghost danger" id="fDel">Löschen</button>'}<span></span><button class="ghost" id="fX">Abbrechen</button><button class="pri" id="fOk">${isNew?'Anlegen':'Speichern'}</button></div>`,b=>{
     const pick=(sel,attr,fn)=>{const g=b.querySelector(sel);g&&g.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;g.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t));fn(t.dataset[attr])})};
-    pick('#fC','c',v=>cover=v);pick('#fS','s',v=>stk=v);pick('#fP','t',v=>tpl=v);pick('#fB','b',v=>bg=v);
+    pick('#fC','c',v=>cover=v);pick('#fS','s',v=>stk=v);pick('#fF','o',v=>fo=v);pick('#fP','t',v=>tpl=v);pick('#fB','b',v=>bg=v);
     b.querySelector('#fX').onclick=closeDlg;
     const ok=async()=>{
       const title=b.querySelector('#fT').value.trim()||'Ohne Titel';
       if(isNew){
         const now=Date.now(),id=gid(),pid=gid();
-        const n={id,title,cover,stk,tpl,bg,fav:false,created:now,updated:now,pages:[pid]};
+        const n={id,title,cover,stk,folder:fo||null,tpl,bg,fav:false,created:now,updated:now,pages:[pid]};
         nbs.push(n);closeDlg();
         try{await store.savePage({id:pid,nb:id,tpl,bg,items:[]});await store.saveNb(n)}catch(e){failS(e)}
         openNb(id);
-      }else{nb.title=title;nb.cover=cover;nb.stk=stk;saveNb(nb,true);closeDlg();if(cur===nb)$('#nbTitle').textContent=title;else renderLib()}
+      }else{nb.title=title;nb.cover=cover;nb.stk=stk;nb.folder=fo||null;saveNb(nb,true);closeDlg();if(cur===nb)$('#nbTitle').textContent=title;else renderLib()}
     };
     b.querySelector('#fOk').onclick=ok;
     b.querySelector('#fT').addEventListener('keydown',e=>{if(e.key==='Enter')ok()});
@@ -986,7 +977,7 @@ async function importNew(files){
     }catch(e){toast(e.message||'Import fehlgeschlagen')}
   }
   if(!pgs.length)return;
-  const nb={id,title:baseName(files[0]),cover:COV[nbs.length%COV.length],tpl:'blank',bg:'w',fav:false,created:now,updated:now,pages:pgs.map(p=>p.id)};
+  const nb={id,title:baseName(files[0]),folder:libFolder||null,cover:COV[nbs.length%COV.length],tpl:'blank',bg:'w',fav:false,created:now,updated:now,pages:pgs.map(p=>p.id)};
   try{for(const p of pgs)await store.savePage(p);await store.saveNb(nb)}catch(e){failS(e)}
   nbs.push(nb);toast('Importiert');openNb(id);
 }
@@ -1327,6 +1318,73 @@ const stkSvg=(n,cls='')=>{const d=stkDef(n);if(!d)return '';const[vw,vh]=stkVb(d
 function cvName(n){if(n.stk!==undefined&&n.stk!==null)return n.stk;let h=0;for(const ch of String(n.id))h=(h*31+ch.charCodeAt(0))>>>0;return CVS[h%CVS.length]}
 const cvSvg=n=>{const k=cvName(n);return k?stkSvg(k,'cvs'):''};
 $('#deco').innerHTML=[['Herz',64,16,24,-12],['Merken',26,0,30,-8],['Gehirn',2,36,24,8],['Spritze',84,44,14,16],['Pflaster',36,62,24,-6],['DNA',90,0,9,10]].map(([n,l,t,w,r])=>stkSvg(n).replace('<svg ',`<svg style="left:${l}%;top:${t}%;width:${w}%;transform:rotate(${r}deg)" `)).join('');
+/* Private Ordner */
+let myFolders=[],libFolder=null;
+const lfPath=fid=>{const out=[];let f=myFolders.find(x=>x.id===fid),g=0;while(f&&g++<50){out.unshift(f);f=myFolders.find(x=>x.id===f.parent)}return out};
+const lfTree=(p=null,d=0)=>myFolders.filter(f=>(f.parent||null)===p).sort((a,b)=>a.name.localeCompare(b.name)).flatMap(f=>[[f,d],...lfTree(f.id,d+1)]);
+const nbFolder=n=>myFolders.some(f=>f.id===n.folder)?n.folder:null;
+function renderLib(){
+  if(filter==='courses')return renderCourses();
+  const flat=filter==='fav'||!!q;
+  if(libFolder&&!myFolders.some(f=>f.id===libFolder))libFolder=null;
+  let list=[...nbs].sort((a,b)=>b.updated-a.updated);
+  if(filter==='fav')list=list.filter(n=>n.fav);
+  if(q)list=list.filter(n=>n.title.toLowerCase().includes(q.toLowerCase()));
+  if(!flat)list=list.filter(n=>nbFolder(n)===libFolder);
+  const subs=flat?[]:myFolders.filter(f=>(f.parent||null)===libFolder);
+  const act=subs.filter(f=>!(dayDiff(f.end)<0)).sort((a,b)=>(a.end||'9999').localeCompare(b.end||'9999')||a.name.localeCompare(b.name));
+  const past=subs.filter(f=>dayDiff(f.end)<0).sort((a,b)=>b.end.localeCompare(a.end));
+  const m=$('#libMsg');
+  m.textContent=!nbs.length&&!myFolders.length?'Noch keine Notizbücher. Leg dein erstes an – oder zuerst Ordner, z. B. für jedes Fach.':flat&&!list.length?(q?'Kein Notizbuch passt zu deiner Suche.':'Noch keine Favoriten – tippe auf den Stern unter einem Notizbuch.'):'';
+  m.hidden=!m.textContent;
+  const path=libFolder?lfPath(libFolder):[],cf=path[path.length-1];
+  const crumbs=libFolder?`<nav class="crumbs full" aria-label="Ordnerpfad"><button data-lfgo="">Alle Notizbücher</button>${path.map(f=>`<span>›</span><button data-lfgo="${esc(f.id)}">${esc(f.name)}</button>`).join('')}</nav>`:'';
+  const fhead=cf?`<div class="fhead full" style="--c:${fCol(cf)}"><div><h3 class="h3" style="margin:0">${esc(cf.name)}</h3>${endBadge(cf)}</div><button class="chip" data-lfmenu="${esc(cf.id)}">Bearbeiten</button></div>`:'';
+  const tools=flat?'':`<div class="cact full"><button class="btn sec" id="lfNew"><svg class="i" viewBox="0 0 24 24"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z M12 11v5 M9.5 13.5h5"/></svg>${libFolder?'Unterordner anlegen':'Ordner anlegen'}</button></div>`;
+  const cnt=f=>nbs.filter(n=>n.folder===f.id).length+myFolders.filter(x=>x.parent===f.id).length;
+  const fcard=f=>{const n=cnt(f);return `<button class="fold${dayDiff(f.end)<0?' past':''}" data-lfopen="${esc(f.id)}" style="--c:${fCol(f)}"><span class="ftab"></span><b>${esc(f.name)}</b><small>${n} ${n===1?'Eintrag':'Einträge'}</small>${endBadge(f)}</button>`};
+  const ncard=n=>{const c=COV.includes(n.cover)?n.cover:COV[0],id=esc(n.id),fp=flat&&nbFolder(n)?lfPath(n.folder).map(f=>f.name).join(' › '):'';
+    return `<div><button class="cover" style="--c:${c}" data-open="${id}" aria-label="${esc(n.title)} öffnen"><span class="lb">${esc(n.title)}</span>${cvSvg(n)}</button>
+    <div class="meta"><div><b>${esc(n.title)}</b><small>${n.pages.length} ${n.pages.length===1?'Seite':'Seiten'} · ${fmt(n.updated)}${fp?' · '+esc(fp):''}</small></div>
+    <button class="ico${n.fav?' fav':''}" data-star="${id}" aria-label="Favorit" aria-pressed="${!!n.fav}">${ic('star')}</button>
+    <button class="ico" data-menu="${id}" aria-label="Bearbeiten">${ic('more','fat')}</button></div></div>`};
+  $('#grid').innerHTML=crumbs+fhead+tools+act.map(fcard).join('')+
+    (filter==='all'&&!q?`<button class="new" id="newNb">${ic('plus')}<span>${libFolder?'Neues Notizbuch hier':'Neues Notizbuch'}</span></button>`:'')+
+    list.map(ncard).join('')+
+    (past.length?`<h3 class="h3 full">Abgelaufen</h3>`+past.map(fcard).join(''):'');
+}
+function libFolderClick(b){
+  if(b.id==='lfNew'){lfDialog(null);return true}
+  if(b.dataset.lfopen){libFolder=b.dataset.lfopen;renderLib();$('#grid').scrollIntoView({block:'start'});return true}
+  if(b.dataset.lfgo!==undefined){libFolder=b.dataset.lfgo||null;renderLib();return true}
+  if(b.dataset.lfmenu){lfDialog(myFolders.find(f=>f.id===b.dataset.lfmenu));return true}
+  return false;
+}
+function lfDialog(f){
+  const isNew=!f;let color=f?fCol(f):COV[(myFolders.length+3)%COV.length],armed=false;
+  dialog(`<h2>${isNew?(libFolder?'Unterordner anlegen':'Ordner anlegen'):'Ordner bearbeiten'}</h2>
+  <label>Name<input class="tin" id="lN" maxlength="60" value="${esc(f?f.name:'')}" placeholder="z. B. Anatomie oder 1. Lehrjahr"></label>
+  <label style="margin-top:14px">Enddatum <span style="font-weight:500;color:var(--mute)">(optional, z. B. Prüfungstermin)</span><input class="tin" id="lE" type="date" value="${esc(f&&f.end||'')}"></label>
+  <p class="lab">Farbe</p><div class="csw" id="lC">${COV.map(v=>`<button type="button" class="cs${v===color?' on':''}" data-c="${v}" style="--c:${v}" aria-label="Farbe ${v}"></button>`).join('')}</div>
+  <p class="hint2">Nur du siehst diesen Ordner.</p>
+  <div class="acts">${isNew?'':'<button class="ghost danger" id="lD">Löschen</button>'}<span></span><button class="ghost" id="lX">Abbrechen</button><button class="pri" id="lOk">${isNew?'Anlegen':'Speichern'}</button></div>`,b=>{
+    b.querySelector('#lC').onclick=e=>{const t=e.target.closest('button');if(!t)return;color=t.dataset.c;b.querySelectorAll('.cs').forEach(x=>x.classList.toggle('on',x===t))};
+    b.querySelector('#lX').onclick=closeDlg;
+    const ok=()=>{const name=b.querySelector('#lN').value.trim();if(!name)return b.querySelector('#lN').focus();const end=b.querySelector('#lE').value||null;
+      let nf;if(isNew){nf={id:gid(),name,end,color,parent:libFolder||null,at:Date.now()};myFolders.push(nf)}else{Object.assign(f,{name,end,color});nf=f}
+      closeDlg();renderLib();toast(isNew?'Ordner angelegt':'Gespeichert');
+      Promise.resolve().then(()=>store.saveFolder(nf)).catch(failS)};
+    b.querySelector('#lOk').onclick=ok;
+    b.querySelector('#lN').addEventListener('keydown',e=>{if(e.key==='Enter')ok()});
+    const del=b.querySelector('#lD');
+    if(del)del.onclick=()=>{
+      if(nbs.some(n=>n.folder===f.id)||myFolders.some(x=>x.parent===f.id))return toast('Der Ordner ist nicht leer – verschiebe zuerst die Notizbücher');
+      if(!armed){armed=true;del.textContent='Wirklich löschen?';return}
+      closeDlg();myFolders=myFolders.filter(x=>x!==f);if(libFolder===f.id)libFolder=f.parent||null;renderLib();toast('Ordner gelöscht');
+      Promise.resolve().then(()=>store.delFolder(f)).catch(failS)};
+    setTimeout(()=>b.querySelector('#lN')?.focus(),50);
+  });
+}
 /* Tastatur */
 addEventListener('keydown',e=>{
   if(!cur||cur.ro||!dlg.hidden||e.target.closest('input,textarea'))return;
@@ -1345,6 +1403,7 @@ renderTools();
 (async()=>{
   await store.init();
   try{const got=await store.listNbs(),have=new Set(got.map(n=>n.id));nbs=[...got,...nbs.filter(n=>!have.has(n.id))]}catch(e){toast('Notizbücher konnten nicht geladen werden')}
+  try{myFolders=await store.listFolders()}catch(e){}
   if(store.mode==='db')C.list().then(c=>{courses=c;if(filter==='courses')renderLib()}).catch(()=>{});
   $('#store').textContent=store.mode==='db'?`Angemeldet als ${store.email||'Google-Konto'} – alles wird in deiner Badnotes-Cloud gespeichert.`:'Ohne Cloud: wird nur in diesem Browser gespeichert.';$('#logout').hidden=store.mode!=='db';
   renderLib();
