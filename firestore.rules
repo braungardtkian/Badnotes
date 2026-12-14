@@ -1,0 +1,59 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isMember(cid) {
+      return signedIn() && exists(/databases/$(database)/documents/courses/$(cid)/members/$(request.auth.uid));
+    }
+    function isCourseOwner(cid) {
+      return signedIn() && get(/databases/$(database)/documents/courses/$(cid)).data.owner == request.auth.uid;
+    }
+
+    // Eigene Notizbücher und Seiten: nur die Person selbst
+    match /data/users/{uid}/{rest=**} {
+      allow read, write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Anzeigenamen (für Mitgliederlisten in Kursen)
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Bilder und PDF-Seiten: lesen alle Angemeldeten (die zufällige ID kennt nur, wer die Seite sehen darf)
+    match /imgs/{id} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && request.resource.data.by == request.auth.uid;
+      allow update, delete: if signedIn() && resource.data.by == request.auth.uid;
+    }
+
+    // Kurse: Code = Dokument-ID. Abrufen nur mit bekanntem Code, keine Liste aller Kurse.
+    match /courses/{cid} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && request.resource.data.owner == request.auth.uid;
+      allow update: if signedIn() && resource.data.owner == request.auth.uid
+                    && request.resource.data.owner == resource.data.owner;
+      allow delete: if signedIn() && resource.data.owner == request.auth.uid;
+
+      match /members/{uid} {
+        allow read: if isMember(cid);
+        allow create, update: if signedIn() && request.auth.uid == uid;
+        allow delete: if signedIn() && (request.auth.uid == uid || isCourseOwner(cid));
+      }
+      match /items/{iid} {
+        allow read: if isMember(cid);
+        allow create: if isMember(cid) && request.resource.data.by == request.auth.uid;
+        allow update: if isMember(cid) && resource.data.by == request.auth.uid
+                      && request.resource.data.by == request.auth.uid;
+        allow delete: if signedIn() && (resource.data.by == request.auth.uid || isCourseOwner(cid));
+      }
+      match /pages/{pid} {
+        allow read, create: if isMember(cid);
+        allow update, delete: if isMember(cid) || isCourseOwner(cid);
+      }
+    }
+  }
+}
