@@ -112,7 +112,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
       <div id="msgBan"></div>
       <p id="libMsg">Lädt …</p>
       <div id="grid"></div>
-      <footer class="gmfoot"><span id="store"></span> <button class="gacc" id="logout" hidden>Abmelden</button> <button class="gacc" id="admI">Admin-Zugang</button> <button class="gacc kbhint" id="kbB">Tastenkürzel</button><br><small class="ver">Notely · Version 18</small></footer>
+      <footer class="gmfoot"><span id="store"></span> <button class="gacc" id="logout" hidden>Abmelden</button> <button class="gacc" id="admI">Admin-Zugang</button> <button class="gacc kbhint" id="kbB">Tastenkürzel</button><br><small class="ver">Notely · Version 19</small></footer>
     </section>
   </div>
 </main>
@@ -181,6 +181,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
     <button class="ico" id="fndB" aria-label="Im Notizbuch suchen" title="Im Notizbuch suchen (Strg+F)"><svg class="i" viewBox="0 0 24 24"><path d="M11 18a7 7 0 100-14 7 7 0 000 14z M20 20l-4-4"/></svg></button>
     <button class="ico" id="bmB" aria-label="Lesezeichen" title="Lesezeichen für diese Seite"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
     <button class="ico" id="shrB" aria-label="Teilen" title="Teilen und exportieren"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V4 M8 8l4-4 4 4 M5 12v7a1 1 0 001 1h12a1 1 0 001-1v-7"/></svg></button>
+    <button class="ico" id="rdB" aria-label="Lesemodus" title="Lesemodus"><svg class="i" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z M12 15a3 3 0 100-6 3 3 0 000 6z"/></svg></button>
     <button class="ico" id="impB" aria-label="Bild oder PDF importieren" title="Bild oder PDF importieren"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 16l5-5 4 4 2-2 5 5 M15.5 9.5h.01"/></svg></button>
     <button class="ico" id="aiB" aria-label="KI-Schreibhilfe" title="KI-Schreibhilfe"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button>
     <button class="ico" id="stkB" aria-label="Sticker" title="Sticker"><svg class="i" viewBox="0 0 24 24"><path d="M14 21H8a5 5 0 01-5-5V8a5 5 0 015-5h8a5 5 0 015 5v6z M14 21v-3a4 4 0 014-4h3 M8.5 10h.01 M15.5 10h.01 M8.5 14.5c1.8 1.6 4.2 1.6 6 0"/></svg></button>
@@ -188,7 +189,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
     <button class="ico" id="moreB" aria-label="Seite und Export" title="Seite, Ansicht, Export"><svg class="i fat" viewBox="0 0 24 24"><path d="M5 12h.01 M12 12h.01 M19 12h.01"/></svg></button>
   </div>
   <div class="tbar"><div id="tools"></div><div id="opts"></div></div>
-  <aside id="thP" hidden aria-label="Seitenminiaturen"><div class="thh"><div class="seg" id="thTab"><button data-v="all" class="on">Alle Seiten</button><button data-v="bm">Lesezeichen</button></div><button class="lnk" id="thSort">Seiten sortieren …</button></div><div id="thL"></div></aside>
+  <aside id="thP" hidden aria-label="Seitenminiaturen"><div class="thh"><div class="seg" id="thTab"><button data-v="all" class="on">Alle Seiten</button><button data-v="bm">Lesezeichen</button><button data-v="ol">Gliederung</button></div><button class="lnk" id="thSort">Seiten sortieren …</button></div><div id="thL"></div></aside>
   <div id="pages"></div>
   <div id="selbar" hidden>
     <span id="selN"></span>
@@ -203,6 +204,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
     <button data-s="done">Fertig</button>
   </div>
   <div id="pgi"></div>
+  <div id="zoomP" hidden><canvas id="zoomC"></canvas><div class="zctl"><button data-z="u" aria-label="Nach oben">↑</button><button data-z="d" aria-label="Nach unten">↓</button><button data-z="l" aria-label="Nach links">←</button><button data-z="r" aria-label="Nach rechts">→</button><button data-z="n" aria-label="Neue Zeile">↵ Zeile</button><button data-z="x">Schließen</button></div></div>
   <aside id="aiP" hidden aria-label="KI">
     <div class="aph"><span class="aih"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>KI</span><span class="sp"></span><button class="chip" id="aiNew">Neu</button><button class="ico" id="aiPc" aria-label="KI schließen"><svg class="i" viewBox="0 0 24 24"><path d="M6 6l12 12 M18 6L6 18"/></svg></button></div>
     <div id="aiLog"></div>
@@ -725,7 +727,7 @@ const store={mode:'local',db:null,uid:null,
     return Object.values(this.ls().nbs);
   },
   async saveNb(nb){
-    const c={id:nb.id,title:nb.title,cover:nb.cover,stk:nb.stk??null,pidx:nb.pidx||null,cards:(nb.cards||[]).slice(0,400).map(c=>({id:c.id,q:c.q,a:c.a})),bm:(nb.bm||[]).filter(x=>nb.pages.includes(x)),trash:nb.trash||null,cvPat:nb.cvPat||null,cvImg:nb.cvImg||null,tpl:nb.tpl,bg:nb.bg||'w',fav:!!nb.fav,folder:nb.folder||null,created:nb.created,updated:nb.updated,pages:[...nb.pages]};
+    const c={id:nb.id,title:nb.title,cover:nb.cover,stk:nb.stk??null,pidx:nb.pidx||null,cards:(nb.cards||[]).slice(0,400).map(c=>({id:c.id,q:c.q,a:c.a})),bm:(nb.bm||[]).filter(x=>nb.pages.includes(x)),trash:nb.trash||null,ol:(nb.ol||[]).filter(o=>nb.pages.includes(o.pid)).map(o=>({pid:o.pid,t:o.t})),cvPat:nb.cvPat||null,cvImg:nb.cvImg||null,tpl:nb.tpl,bg:nb.bg||'w',fav:!!nb.fav,folder:nb.folder||null,created:nb.created,updated:nb.updated,pages:[...nb.pages]};
     if(this.db)return soft(this.db.doc(this.nbP()+'/'+nb.id).set(JSON.parse(JSON.stringify(c))));
     const d=this.ls();d.nbs[nb.id]=c;this.lsSave(d);
   },
@@ -2571,7 +2573,7 @@ function toolPop(btn){
   p.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=Object.keys(b.dataset)[0];const o=$('#opts').querySelector(`button[data-${k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase())}="${b.dataset[k]}"]`);if(o)o.click();p.querySelectorAll('button').forEach(x=>{if(Object.keys(x.dataset)[0]===k)x.classList.toggle('on',x===b)})};
 }
 $('#tools').addEventListener('click',e=>{
-  const x=e.target.closest('[data-x]');if(x){if(x.dataset.x==='img')$('#impB').click();else $('#stkB').click();return}
+  const x=e.target.closest('[data-x]');if(x){if(x.dataset.x==='img'){$('#impB').click();return}if(x.dataset.x==='stk'){$('#stkB').click();return}}
   const b=e.target.closest('[data-tool]');if(!b||!isGN())return;
   if(b.dataset.tool===tool&&b.classList.contains('on')){e.stopImmediatePropagation();if(tPopEl)tPopClose();else toolPop(b)}else tPopClose();
 },true);
@@ -2751,6 +2753,76 @@ $('#grid').addEventListener('click',e=>{
     {t:'Mit Vorlage …',ic:'nb',f:()=>gPop($('#addTop'),TPL.map(([k,l])=>({t:l,ck:pages[c]&&pages[c].tpl===k,f:()=>{const p=newPage(pages[c]);p.tpl=k;insertPage(p,c+1);toast(`Neue Seite: ${l}`)}})),'Vorlage für die neue Seite')},
     {t:'Bild oder PDF importieren',ic:'imp',f:()=>$('#impB').click()}],'Seite hinzufügen')}}
 setTimeout(()=>{purgeTrash().catch(()=>{})},6000);
+/* Version 19: Zoomfenster, Gliederung, Lesemodus */
+/* ---- Zoomfenster (wie GoodNotes) ---- */
+let zOn=false,zpg=null,zx=60,zy=160,zRaf=0,zAct=null;const ZW=()=>W/3.2;
+const zP=$('#zoomP'),zC=$('#zoomC');
+function zFrame(){
+  document.querySelectorAll('.zfr').forEach(f=>f.remove());
+  if(!zOn||!zpg||!zpg.el)return;const r=zRect(),f=document.createElement('div');f.className='zfr';
+  f.style.cssText=`left:${zx/W*100}%;top:${zy/H*100}%;width:${r.w/W*100}%;height:${r.h/H*100}%`;zpg.el.append(f);
+  let d=null;
+  f.addEventListener('pointerdown',e=>{e.stopPropagation();e.preventDefault();d={x:e.clientX,y:e.clientY,zx,zy,k:W/zpg.el.getBoundingClientRect().width};try{f.setPointerCapture(e.pointerId)}catch(_){}});
+  f.addEventListener('pointermove',e=>{if(!d)return;e.stopPropagation();zx=clamp(d.zx+(e.clientX-d.x)*d.k,0,W-r.w);zy=clamp(d.zy+(e.clientY-d.y)*d.k,0,H-r.h);f.style.left=zx/W*100+'%';f.style.top=zy/H*100+'%';zDraw()});
+  f.addEventListener('pointerup',e=>{d=null;e.stopPropagation()});
+}
+function zRect(){const w=ZW(),cw=zC.clientWidth||600,ch=zC.clientHeight||200;return{w,h:w*ch/cw}}
+function zSize(){const d=devicePixelRatio||1;zC.width=Math.round(zC.clientWidth*d);zC.height=Math.round(zC.clientHeight*d)}
+function zDraw(){if(zRaf)return;zRaf=requestAnimationFrame(()=>{zRaf=0;if(!zOn||!zpg)return;
+  const x=zC.getContext('2d'),s=zC.width/ZW();x.setTransform(s,0,0,s,-zx*s,-zy*s);drawPage(x,zpg);
+  if(act&&act.pg===zpg&&act.it)drawItem(x,act.it);
+  x.setTransform(1,0,0,1,0,0);x.strokeStyle='rgba(52,120,246,.5)';x.setLineDash([6,6]);x.lineWidth=2;const ex=zC.width*.78;x.beginPath();x.moveTo(ex,0);x.lineTo(ex,zC.height);x.stroke();x.setLineDash([]);
+})}
+function zToggle(v){
+  zOn=v??!zOn;zP.hidden=!zOn;$('#ed').classList.toggle('zoomon',zOn);
+  if(zOn){zpg=pages[ci()];if(!zpg){zOn=false;zP.hidden=true;return}if(['hand','tx','laser','tape'].includes(tool)){tool='pen';renderTools()}zSize();zFrame();zDraw()}else{zFrame()}
+  renderTools();
+}
+function zFake(e){const r=zC.getBoundingClientRect(),s=r.width/ZW(),px=zx+(e.clientX-r.left)/s,py=zy+(e.clientY-r.top)/s,pr=zpg.cv.getBoundingClientRect();
+  return{pointerId:e.pointerId,pointerType:e.pointerType==='touch'?'touch':(e.pointerType||'pen'),pressure:e.pressure,button:0,clientX:pr.left+px*pr.width/W,clientY:pr.top+py*pr.height/H,target:zpg.cv,_px:px}}
+zC.addEventListener('pointerdown',e=>{
+  if(!zOn||!zpg||cur.ro||act)return;if(e.pointerType==='touch'&&penOnly)return;if(e.pointerType==='mouse'&&e.button!==0)return;
+  e.preventDefault();try{zC.setPointerCapture(e.pointerId)}catch(_){}zAct=e.pointerId;begin(zFake(e),zpg);zDraw();
+});
+zC.addEventListener('pointermove',e=>{if(zAct!==e.pointerId||!act)return;const evs=(e.getCoalescedEvents&&e.getCoalescedEvents().length)?e.getCoalescedEvents():[e];for(const ev of evs)moveAct(zFake(ev));zDraw()});
+const zEnd=e=>{if(zAct!==e.pointerId)return;zAct=null;const f=zFake(e);if(act)endAct(e.type==='pointercancel');
+  const r=zRect();if(f._px>zx+r.w*.78){zx+=r.w*.55;if(zx>W-r.w){zx=60;zy=Math.min(H-r.h,zy+r.h*.8)}zFrame()}
+  setTimeout(zDraw,30)};
+zC.addEventListener('pointerup',zEnd);zC.addEventListener('pointercancel',zEnd);
+$('#zoomP').addEventListener('click',e=>{const b=e.target.closest('button[data-z]');if(!b||!zpg)return;const r=zRect(),z=b.dataset.z;
+  if(z==='x')return zToggle(false);
+  if(z==='l')zx=Math.max(0,zx-r.w*.5);if(z==='r')zx=Math.min(W-r.w,zx+r.w*.5);
+  if(z==='u')zy=Math.max(0,zy-r.h*.8);if(z==='d')zy=Math.min(H-r.h,zy+r.h*.8);
+  if(z==='n'){zx=60;zy=zy+r.h*.8;if(zy>H-r.h){const i=pages.indexOf(zpg);if(pages[i+1]){zpg=pages[i+1];zy=120;goPage(i+1)}else zy=H-r.h}}
+  zFrame();zDraw()});
+{const _pt=paint;paint=function(pg){_pt(pg);if(zOn&&pg===zpg)zDraw()}}
+{const _bp2=buildPages;buildPages=function(){_bp2();if(zOn){if(!pages.includes(zpg))zpg=pages[ci()];zFrame();zDraw()}}}
+addEventListener('resize',()=>{if(zOn){zSize();zFrame();zDraw()}});
+$('#back').addEventListener('click',()=>{if(zOn)zToggle(false);if(rdOn)rdToggle(false)},true);
+/* Zoomfenster-Knopf in der Werkzeugleiste */
+{const _rt5=renderTools;renderTools=function(){_rt5();if(!isGN()||(cur&&cur.ro))return;
+  const t=$('#tools');if(t&&!t.querySelector('[data-x="zoom"]'))t.insertAdjacentHTML('beforeend',`<button class="tl tx2${zOn?' on':''}" data-x="zoom" title="Zoomfenster – klein und sauber schreiben"><svg class="i" viewBox="0 0 24 24"><path d="M3 14h18v7H3z M8 3h8v7H8z M12 10v4"/></svg><span>Zoom</span></button>`)}}
+$('#tools').addEventListener('click',e=>{const b=e.target.closest('[data-x="zoom"]');if(!b)return;e.stopImmediatePropagation();zToggle()},true);
+/* ---- Lesemodus ---- */
+let rdOn=false,rdTool=null;
+function rdToggle(v){rdOn=v??!rdOn;$('#ed').classList.toggle('readmode',rdOn);$('#rdB').classList.toggle('on',rdOn);
+  if(rdOn){if(zOn)zToggle(false);rdTool=tool;tool='hand';renderTools();toast('Lesemodus – nur blättern und lesen')}else{if(rdTool){tool=rdTool;rdTool=null;renderTools()}}}
+$('#rdB').onclick=()=>rdToggle();
+/* ---- Gliederung ---- */
+function olRender(){
+  if(thTab!=='ol')return;const ol=(cur.ol||[]).filter(o=>cur.pages.includes(o.pid));
+  thL.innerHTML=`<button class="oladd" id="olAdd">+ Diese Seite zur Gliederung</button>`+(ol.length?ol.map((o,i)=>`<div class="olr"><button class="olg" data-pid="${esc(o.pid)}"><b>${esc(o.t)}</b><small>Seite ${cur.pages.indexOf(o.pid)+1}</small></button><button class="olx" data-oi="${i}" aria-label="Entfernen">×</button></div>`).join(''):'<p class="thE">Noch keine Einträge. So baust du dir ein Inhaltsverzeichnis für dein Notizbuch.</p>');
+}
+{const _tr=thRender;thRender=function(){if(thTab==='ol'&&thOpen&&cur)return olRender();_tr()}}
+thL.addEventListener('click',e=>{
+  if(thTab!=='ol')return;const b=e.target.closest('button');if(!b)return;e.stopImmediatePropagation();
+  if(b.id==='olAdd'){const pg=pages[ci()];if(!pg||cur.ro)return;
+    dialog(`<h2>Gliederung</h2><label>Titel für Seite ${ci()+1}<input class="tin" id="olT" maxlength="60" value="Seite ${ci()+1}"></label><div class="acts"><span></span><button class="ghost" id="olC">Abbrechen</button><button class="pri" id="olO">Hinzufügen</button></div>`,d=>{
+      const inp=d.querySelector('#olT'),ok=()=>{cur.ol=[...(cur.ol||[]).filter(o=>o.pid!==pg.id),{pid:pg.id,t:inp.value.trim()||'Seite '+(pages.indexOf(pg)+1)}].sort((a,b)=>cur.pages.indexOf(a.pid)-cur.pages.indexOf(b.pid));saveNb(cur,true);closeDlg();olRender()};
+      d.querySelector('#olO').onclick=ok;d.querySelector('#olC').onclick=closeDlg;inp.addEventListener('keydown',ev=>{if(ev.key==='Enter')ok()});setTimeout(()=>{inp.focus();inp.select()},50)});return}
+  if(b.dataset.pid){const i=pages.findIndex(p=>p.id===b.dataset.pid);if(i>=0)goPage(i)}
+  if(b.dataset.oi){cur.ol.splice(+b.dataset.oi,1);saveNb(cur,true);olRender()}
+},true);
 /* Start */
 renderTools();
 (async()=>{
@@ -2955,6 +3027,33 @@ html.gn #shrB{order:3}
 .hsec~.hsec{margin-top:26px!important}
 .hnone{color:var(--gMu);margin:0}
 @media(max-width:560px){.gnav button[data-f="trash"]{display:none}}
+
+/* Version 19 */
+#zoomP{position:absolute;left:12px;right:12px;bottom:calc(env(safe-area-inset-bottom) + 12px);height:230px;z-index:9;display:flex;background:#fff;border-radius:16px;box-shadow:0 10px 40px rgba(0,0,0,.22),0 0 0 .5px rgba(0,0,0,.12);overflow:hidden}
+#zoomP[hidden]{display:none}
+#zoomC{flex:1;min-width:0;height:100%;touch-action:none;cursor:crosshair;display:block}
+.zctl{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:8px;background:light-dark(#f7f7f9,#1c1c1e);border-left:1px solid light-dark(#dedee3,#2c2c30);align-content:center}
+.zctl button{width:42px;height:42px;border-radius:10px;border:0;background:light-dark(#ececf1,#2c2c30);color:#3478f6;font-size:18px;font-weight:600}
+.zctl button:hover{background:color-mix(in srgb,#3478f6 15%,transparent)}
+.zctl button[data-z="n"]{grid-column:span 2;width:auto}
+.zctl button[data-z="x"]{grid-column:span 2;width:auto;color:var(--mute);font-size:14px}
+#ed.zoomon #pages{padding-bottom:270px!important}
+#ed.zoomon #pgi,#ed.zoomon #selbar{bottom:calc(env(safe-area-inset-bottom) + 256px)!important}
+.zfr{position:absolute;border:2.5px solid #3478f6;background:rgba(52,120,246,.07);border-radius:4px;z-index:3;cursor:move;touch-action:none;}
+.pg{position:relative}
+#ed.readmode .tbar{display:none!important}
+#ed.readmode #undo,#ed.readmode #redo,#ed.readmode #addTop,#ed.readmode #aiB{opacity:.35;pointer-events:none}
+#rdB.on{background:color-mix(in srgb,#3478f6 15%,transparent)}
+#ed.ro #rdB{display:none}
+html.gn #rdB{order:3}
+.oladd{margin:2px 10px 6px;align-self:stretch;min-height:36px;border-radius:9px;border:1.5px dashed light-dark(#cfd0d6,#3a3a3c);background:none;color:#3478f6;font-size:13.5px;font-weight:500}
+.olr{display:flex;align-items:center;align-self:stretch;margin:0 6px;border-radius:9px}
+.olr:hover{background:light-dark(#ececf1,#2c2c30)}
+.olg{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:1px;padding:7px 8px;background:none;border:0;text-align:left;color:inherit}
+.olg b{font-size:14px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}.olg small{font-size:12px;color:light-dark(#6e6e73,#98989d)}
+.olx{width:28px;height:28px;border:0;background:none;color:light-dark(#8a8a8f,#8d8d94);font-size:17px;border-radius:7px}
+#thL:has(.olr),#thL:has(.oladd){align-items:stretch;gap:2px}
+.thh .seg button{font-size:12px!important;padding:0 4px!important}
 </style>
 </body>
 </html>
