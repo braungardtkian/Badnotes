@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Badnotes</title>
+<title>Notely</title>
 <meta name="theme-color" content="#ffd23f">
-<meta name="claude:search" content="Badnotes ist eine handschriftliche Notiz-App im Stil von GoodNotes: Notizbücher mit farbigen Einbänden anlegen und mit Stift, Textmarker, Radierer, Lasso, Formen und Text auf liniertem, kariertem oder gepunktetem Papier schreiben. Mit Stickern, eigenem Farbschema und KI-Schreibhilfe. Bilder und PDFs lassen sich importieren und beschriften, und in Kursen mit Beitrittscode lassen sich Notizbücher mit anderen teilen. Unterstützt Stiftdruck, Zoom mit zwei Fingern, Seitenübersicht und Export als PDF oder Bild. Digitales Notizbuch, Notes-App, Whiteboard für Tablet und Handy.">
+<meta name="claude:search" content="Notely ist eine handschriftliche Notiz-App im Stil von GoodNotes: Notizbücher mit farbigen Einbänden anlegen und mit Stift, Textmarker, Radierer, Lasso, Formen und Text auf liniertem, kariertem oder gepunktetem Papier schreiben. Mit Stickern, eigenem Farbschema und KI-Schreibhilfe. Bilder und PDFs lassen sich importieren und beschriften, und in Kursen mit Beitrittscode lassen sich Notizbücher mit anderen teilen. Unterstützt Stiftdruck, Zoom mit zwei Fingern, Seitenübersicht und Export als PDF oder Bild. Digitales Notizbuch, Notes-App, Whiteboard für Tablet und Handy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Caveat:wght@500&family=Kalam&family=Patrick+Hand&family=Indie+Flower&family=Shadows+Into+Light&family=Architects+Daughter&family=Dancing+Script:wght@500&family=Fredoka:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&family=Figtree:wght@500&display=swap" rel="stylesheet">
@@ -76,7 +76,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 </style>
 <main id="lib" class="gn">
   <nav class="gside" aria-label="Bereiche">
-    <div class="gbrand"><span class="glogo">B</span><b>Badnotes</b></div>
+    <div class="gbrand"><span class="glogo">N</span><b>Notely</b></div>
     <div class="gnav" id="tabs">
       <button data-f="all" class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><span>Dokumente</span></button>
       <button data-f="fav"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/></svg><span>Favoriten</span></button>
@@ -105,7 +105,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
       <div id="msgBan"></div>
       <p id="libMsg">Lädt …</p>
       <div id="grid"></div>
-      <footer class="gmfoot"><span id="store"></span> <button class="gacc" id="logout" hidden>Abmelden</button> <button class="gacc" id="admI">Admin-Zugang</button> <button class="gacc kbhint" id="kbB">Tastenkürzel</button><br><small class="ver">Badnotes · Version 13</small></footer>
+      <footer class="gmfoot"><span id="store"></span> <button class="gacc" id="logout" hidden>Abmelden</button> <button class="gacc" id="admI">Admin-Zugang</button> <button class="gacc kbhint" id="kbB">Tastenkürzel</button><br><small class="ver">Notely · Version 13</small></footer>
     </section>
   </div>
 </main>
@@ -250,7 +250,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 #toast{position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 14px);transform:translateX(-50%);background:#191c22;color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;z-index:30;box-shadow:0 8px 24px rgba(0,0,0,.3);max-width:calc(100% - 24px)}
 </style>
 <div id="auth" class="auth" hidden><div class="sheet">
-  <h1 class="aw">Badnotes</h1>
+  <h1 class="aw">Notely</h1>
   <form id="aForm" novalidate>
     <p>Melde dich an, damit deine Notizen auf all deinen Geräten gespeichert sind und du Kurse nutzen kannst.</p>
     <button type="button" class="gbtn" id="aG"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="#4285F4" d="M22.6 12.3c0-.8-.1-1.6-.2-2.3H12v4.4h6a5.1 5.1 0 01-2.2 3.4v2.8h3.6c2-1.9 3.2-4.7 3.2-8.3z"/><path fill="#34A853" d="M12 23c3 0 5.5-1 7.3-2.7l-3.6-2.8c-1 .7-2.2 1.1-3.7 1.1-2.9 0-5.3-1.9-6.2-4.5H2.1v2.9A11 11 0 0012 23z"/><path fill="#FBBC05" d="M5.8 14.1a6.6 6.6 0 010-4.2V7H2.1a11 11 0 000 10z"/><path fill="#EA4335" d="M12 5.4c1.6 0 3.1.6 4.2 1.7l3.2-3.2A11 11 0 002.1 7l3.7 2.9C6.7 7.3 9.1 5.4 12 5.4z"/></svg>Mit Google anmelden</button>
@@ -260,7 +260,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
     <label>Passwort<input class="tin" id="aPw" type="password" autocomplete="current-password"></label>
     <p class="err" id="aErr" hidden></p>
     <button class="pri wide" id="aGo" type="submit">Anmelden</button>
-    <p class="adnote">Hinweis: Der Admin dieser Badnotes-Installation kann alle Notizbücher einsehen.</p>
+    <p class="adnote">Hinweis: Der Admin dieser Notely-Installation kann alle Notizbücher einsehen.</p>
     <div class="acts"><button type="button" class="ghost" id="aMode">Neues Konto erstellen</button><span></span><button type="button" class="ghost" id="aReset">Passwort vergessen?</button></div>
   </form>
   <div id="aOff" hidden><p id="aOffT"></p><button class="pri wide" id="aLocal">Ohne Cloud nutzen</button></div>
@@ -1384,13 +1384,13 @@ function loadFail(msg){if(filter!=='courses')return;const m=$('#libMsg');m.hidde
 async function loadCourses(){
   if(store.mode!=='db')return renderLib();
   $('#libMsg').hidden=false;$('#libMsg').textContent='Kurse werden geladen …';$('#grid').innerHTML='';
-  try{courses=await withT(C.list())}catch(e){return loadFail(e.message==='timeout'?'Das Laden dauert zu lange. Prüfe dein Internet und schließe andere Tabs mit Badnotes.':'Kurse konnten nicht geladen werden ('+(e.code||e.message||'Fehler')+').')}
+  try{courses=await withT(C.list())}catch(e){return loadFail(e.message==='timeout'?'Das Laden dauert zu lange. Prüfe dein Internet und schließe andere Tabs mit Notely.':'Kurse konnten nicht geladen werden ('+(e.code||e.message||'Fehler')+').')}
   if(filter==='courses')renderLib();
 }
 const cCol=c=>COV.includes(c.color)?c.color:COV[0];
 function renderCourses(){
   const m=$('#libMsg'),g=$('#grid');
-  if(store.mode!=='db'){m.hidden=false;m.textContent='Kurse und Freigaben funktionieren nur mit der Badnotes-Cloud. Lade die Seite neu und melde dich an.';g.innerHTML='';return}
+  if(store.mode!=='db'){m.hidden=false;m.textContent='Kurse und Freigaben funktionieren nur mit der Notely-Cloud. Lade die Seite neu und melde dich an.';g.innerHTML='';return}
   if(curCourse)return renderCourse(curCourse);
   m.textContent=courses.length?'':'Du bist noch in keinem Kurs. Leg einen an und gib den Code weiter – oder tritt mit einem Code bei.';m.hidden=!m.textContent;
   g.innerHTML=`<div class="cact full"><button class="btn pri" id="cNew">${ic('plus')}Kurs anlegen</button><button class="btn sec" id="cJoin">Mit Code beitreten</button></div>`+
@@ -1413,7 +1413,7 @@ async function renderCourse(c){
     g.innerHTML=head+'<p class="full" style="color:var(--mute)">Lädt …</p>';
     try{const[items,mem,folders]=await withT(Promise.all([C.items(c.id),C.members(c.id),C.folders(c.id).catch(()=>[])]));const names={};
       try{if(store.user&&store.user.profiles){const ps=await withT(store.user.profiles([...new Set([...mem,...items.map(i=>i.by)])]),8000);for(const k in ps)names[k]=(ps[k]&&ps[k].name)||''}}catch(e){}
-      cData={c,items,mem,names,folders}}catch(e){if(curCourse===c&&filter==='courses'&&!cur)loadFail(e.message==='timeout'?'Der Kurs lädt zu lange. Prüfe dein Internet und schließe andere Tabs mit Badnotes.':'Kurs konnte nicht geladen werden ('+(e.code||e.message||'Fehler')+').');return}
+      cData={c,items,mem,names,folders}}catch(e){if(curCourse===c&&filter==='courses'&&!cur)loadFail(e.message==='timeout'?'Der Kurs lädt zu lange. Prüfe dein Internet und schließe andere Tabs mit Notely.':'Kurs konnte nicht geladen werden ('+(e.code||e.message||'Fehler')+').');return}
     if(curCourse!==c||filter!=='courses'||cur)return;
   }
   const{items,mem,names,folders}=cData,nm=id=>id===store.uid?'dir':(names[id]||'jemandem');
@@ -1554,7 +1554,7 @@ async function doShare(nb,cids,scope,pageId,pageNo,folder){
   }catch(e){permErr()}
 }
 function shareDialog(nb,pageId,pageNo){
-  if(store.mode!=='db')return toast('Freigeben geht nur, wenn du mit der Badnotes-Cloud angemeldet bist');
+  if(store.mode!=='db')return toast('Freigeben geht nur, wenn du mit der Notely-Cloud angemeldet bist');
   if(!courses.length)return dialog(`<h2>Freigeben</h2><p>Du bist noch in keinem Kurs. Leg zuerst einen an oder tritt mit einem Code bei.</p><div class="acts"><span></span><button class="ghost" id="sX">Abbrechen</button><button class="pri" id="sG">Zu den Kursen</button></div>`,
     b=>{b.querySelector('#sX').onclick=closeDlg;b.querySelector('#sG').onclick=()=>{closeDlg();if(cur)leave();setTab('courses')}});
   let scope='nb';
@@ -1853,7 +1853,7 @@ async function aiAsk(prompt,img,onText,signal){
   throw last;
 }
 function aiErr(e){const m=String(e&&(e.message||e.code)||'');
-  if(e&&e.code==='unavailable')return 'Die KI braucht die Badnotes-Cloud – melde dich an.';
+  if(e&&e.code==='unavailable')return 'Die KI braucht die Notely-Cloud – melde dich an.';
   if(e&&e.code==='load')return 'Die KI konnte nicht geladen werden. Bist du online?';
   if(/app.?check/i.test(m))return 'Firebase blockiert die KI wegen „App Check“. Stell in der Firebase-Konsole unter App Check die Erzwingung für AI Logic aus (siehe meine Anleitung).';
   if(/api-not-enabled|has not been used|is disabled|SERVICE_DISABLED|firebasevertexai|firebaseml|generativelanguage/i.test(m))return 'Die KI ist in Firebase noch nicht eingeschaltet: Firebase-Konsole → AI Logic → „Jetzt starten“ → Gemini Developer API.';
@@ -2071,8 +2071,8 @@ applyLook();
 function lookDialog(){
   const seg=(id,arr,val,fn)=>`<div class="seg" id="${id}">${arr.map(([k,l,s])=>`<button data-v="${k}" class="${k===val?'on':''}"${s?` style="font-family:'${s}'"`:''}>${l}</button>`).join('')}</div>`;
   dialog(`<h2>Aussehen</h2>
-  <p class="lab">Design</p><div class="seg" id="lkSk">${[['gn','GoodNotes-Stil'],['bn','Badnotes-Stil (bunt)']].map(([k,l])=>`<button data-v="${k}" class="${(look.skin||'gn')===k?'on':''}">${l}</button>`).join('')}</div>
-  <p class="lab">Farbschema <span style="font-weight:500;text-transform:none;letter-spacing:0">(für den Badnotes-Stil)</span></p>
+  <p class="lab">Design</p><div class="seg" id="lkSk">${[['gn','GoodNotes-Stil'],['bn','Bunter Stil']].map(([k,l])=>`<button data-v="${k}" class="${(look.skin||'gn')===k?'on':''}">${l}</button>`).join('')}</div>
+  <p class="lab">Farbschema <span style="font-weight:500;text-transform:none;letter-spacing:0">(für den bunten Stil)</span></p>
   <div class="thms" id="lkP">${LOOKS.map(([k,l,a,b,c])=>`<button data-p="${k}" class="thm${look.preset===k?' on':''}" style="--a:${a};--b:${b};--c:${c}"><span class="thd"><i></i><i></i><i></i></span>${l}</button>`).join('')}</div>
   <p class="lab">Eigene Farben</p>
   <div class="lkc">
@@ -2412,7 +2412,7 @@ function admInfo(){
   dialog(`<h2>Admin-Zugang</h2>
   <p class="hint2" style="margin:0 0 12px">Als Admin siehst du alle Notizbücher aller Personen mit Namen – nur zum Ansehen, du kannst nichts verändern. Admin wird man nur über die Firebase-Konsole.</p>
   <p class="lab">Deine Benutzer-ID</p><div class="row"><code class="uidc">${esc(store.uid||'')}</code><button id="uidCp">Kopieren</button></div>
-  <p class="hint2">So wirst du Admin: Firebase-Konsole → Firestore Database → Sammlung <b>admins</b> anlegen → Dokument-ID = diese Benutzer-ID → ein Feld, z. B. <b>an</b> = true → speichern. Danach Badnotes neu laden.</p>
+  <p class="hint2">So wirst du Admin: Firebase-Konsole → Firestore Database → Sammlung <b>admins</b> anlegen → Dokument-ID = diese Benutzer-ID → ein Feld, z. B. <b>an</b> = true → speichern. Danach Notely neu laden.</p>
   <p class="lab">Status</p><p style="margin:0;font-weight:600">${store.isAdmin?'✓ Du bist Admin':'Noch kein Admin'}</p>
   <div class="acts"><span></span><button class="pri" id="adX">Fertig</button></div>`,b=>{
     b.querySelector('#adX').onclick=closeDlg;
@@ -2476,7 +2476,7 @@ async function admSend(preUid){
         if(app)await withT(store.db.collection('msgs').add({title,text,to,by:store.uid,at:Date.now()}),10000);
         let mailN=0,missing=0;
         if(mail){const ids=to==='all'?users.map(u=>u.uid):[to],em=await admEmails(ids),list=Object.values(em);mailN=list.length;missing=ids.length-list.length;
-          if(list.length){const q=new URLSearchParams({subject:title||'Badnotes',body:(text||'')+'\n\n– gesendet aus Badnotes'}).toString().replace(/\+/g,'%20');
+          if(list.length){const q=new URLSearchParams({subject:title||'Notely',body:(text||'')+'\n\n– gesendet aus Notely'}).toString().replace(/\+/g,'%20');
             location.href='mailto:'+(list.length===1?encodeURIComponent(list[0])+'?':'?bcc='+list.map(encodeURIComponent).join(',')+'&')+q}}
         closeDlg();
         toast([app?'In der App gesendet':'',mail?(mailN?`Mail an ${mailN} ${mailN===1?'Adresse':'Adressen'} vorbereitet`:'Keine E-Mail-Adressen gefunden'):'',missing?`${missing} ohne bekannte E-Mail`:''].filter(Boolean).join(' · '));
@@ -2496,7 +2496,7 @@ renderTools();
   try{myFolders=await store.listFolders()}catch(e){}
   if(store.db){admCheck();msgLoad()}
   if(store.mode==='db')C.list().then(c=>{courses=c;if(filter==='courses')renderLib()}).catch(()=>{});
-  $('#store').textContent=store.mode==='db'?`Angemeldet als ${store.email||'Google-Konto'} – alles wird in deiner Badnotes-Cloud gespeichert.`:'Ohne Cloud: wird nur in diesem Browser gespeichert.';$('#logout').hidden=store.mode!=='db';
+  $('#store').textContent=store.mode==='db'?`Angemeldet als ${store.email||'Google-Konto'} – alles wird in deiner Notely-Cloud gespeichert.`:'Ohne Cloud: wird nur in diesem Browser gespeichert.';$('#logout').hidden=store.mode!=='db';
   renderLib();
 })();
 }
@@ -2582,6 +2582,12 @@ html.gn .cst .on{background:color-mix(in srgb,var(--gA) 15%,transparent)!importa
 html.gn .cs{border:0!important;box-shadow:none}
 html.gn .cs.on{box-shadow:0 0 0 2px light-dark(#fff,#1c1c1e),0 0 0 4px var(--gA)!important}
 html.gn .thm{border-color:var(--gLn)!important;box-shadow:none!important}
+html.gn .auth{background:light-dark(#f2f2f7,#000000)!important;background-image:none!important}
+html.gn .auth .sheet{box-shadow:0 10px 40px rgba(0,0,0,.08)!important}
+html.gn .aw{font-weight:700!important;font-size:34px!important;letter-spacing:-.02em;text-shadow:none!important;transform:none!important;display:flex;align-items:center;gap:12px}
+html.gn .aw::before{content:"N";width:44px;height:44px;border-radius:11px;background:#3478f6;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:800;flex:none}
+html.gn .gbtn{border:1px solid var(--gLn)!important;box-shadow:none!important;font-weight:600;background:light-dark(#fff,#2a2a2e);color:var(--gTx)}
+html.gn .or{color:var(--gMu)}
 </style>
 </body>
 </html>
