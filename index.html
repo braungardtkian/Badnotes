@@ -93,6 +93,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
         <button class="gback" id="gBack" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span></span></button>
         <span class="gsp"></span>
         <label class="gsrch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 100-14 7 7 0 000 14z M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Suchen" aria-label="Titel und Inhalte durchsuchen"></label>
+        <button class="gib" id="gBell" hidden aria-label="Nachrichten" title="Nachrichten"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z M10 20a2 2 0 004 0"/></svg><em hidden></em></button>
         <button class="gib" id="impLib" aria-label="Importieren" title="Importieren"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11 M7 10l5 5 5-5 M5 20h14"/></svg></button>
         <button class="gib" id="gView" aria-label="Sortieren und Ansicht" title="Sortieren und Ansicht"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16 M7 12h10 M10 18h4"/></svg></button>
         <button class="gib" id="newTop" aria-label="Neu" title="Neues Notizbuch (Strg+N)"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14"/></svg></button>
@@ -101,9 +102,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
       <span id="today" hidden></span><div id="deco" hidden aria-hidden="true"></div><span id="hello" hidden></span>
     </header>
     <section class="gshelf">
+      <div id="msgBan"></div>
       <p id="libMsg">Lädt …</p>
       <div id="grid"></div>
-      <footer class="gmfoot"><span id="store"></span> <button class="gacc" id="logout" hidden>Abmelden</button> <button class="gacc" id="admI">Admin-Zugang</button> <button class="gacc kbhint" id="kbB">Tastenkürzel</button><br><small class="ver">Badnotes · Version 11</small></footer>
+      <footer class="gmfoot"><span id="store"></span> <button class="gacc" id="logout" hidden>Abmelden</button> <button class="gacc" id="admI">Admin-Zugang</button> <button class="gacc kbhint" id="kbB">Tastenkürzel</button><br><small class="ver">Badnotes · Version 12</small></footer>
     </section>
   </div>
 </main>
@@ -617,6 +619,15 @@ body{font-family:var(--font,'Archivo'),Archivo,Figtree,system-ui,sans-serif}
 #lib.gn #grid>.gnew,#lib.gn #grid>.gc,#lib.gn #grid>.gf{align-self:start}
 #lib.gn #grid{align-items:start}
 #lib.gn #grid.list>*{align-self:stretch;width:100%}
+.mban{display:flex;gap:14px;align-items:flex-start;background:color-mix(in srgb,var(--gA) 9%,var(--gBg));border:1px solid color-mix(in srgb,var(--gA) 25%,transparent);border-radius:16px;padding:14px 16px;margin:4px 0 22px;max-width:760px}
+.mbi{width:38px;height:38px;border-radius:50%;background:var(--gA);color:#fff;display:grid;place-items:center;flex:none}.mbi .i{width:20px;height:20px}
+.mban>div{flex:1;min-width:0}.mban b{font-size:16px}.mban p{margin:4px 0;line-height:1.45;color:var(--gTx)}.mban small{color:var(--gMu)}
+#gBell{position:relative}#gBell em{position:absolute;top:4px;right:3px;min-width:17px;height:17px;border-radius:9px;background:#e5484d;color:#fff;font:700 11px/17px -apple-system,Segoe UI,Arial,sans-serif;font-style:normal;padding:0 4px}
+.mitem{padding:12px 0;border-bottom:1px solid var(--line)}.mitem:last-of-type{border-bottom:0}.mitem small{display:block;color:var(--mute);font-size:12.5px}.mitem p{margin:6px 0 0;line-height:1.45}
+.admbar{display:flex;gap:8px;flex-wrap:wrap}.gacc.pri2{background:var(--gA);color:#fff}
+.admu .gacc{margin-left:auto}
+.msent{display:flex;flex-direction:column;gap:2px;max-height:200px;overflow:auto}.msent>div{display:flex;align-items:center;gap:10px;padding:6px 0;border-bottom:1px solid var(--line)}.msent span{flex:1;min-width:0}.msent b{display:block;font-size:14.5px}.msent small{color:var(--mute);font-size:12.5px}
+#sX{resize:vertical;font:inherit;min-height:110px}
 /* Laptop: Mauszeiger je Werkzeug */
 @media(pointer:fine){
 #ed[data-tool="pen"] #pages .pg,#ed[data-tool="hl"] #pages .pg,#ed[data-tool="sh"] #pages .pg{cursor:crosshair}
@@ -694,6 +705,7 @@ const store={mode:'local',db:null,uid:null,
     $('#auth').hidden=true;
     this.db=fs;this.uid=u.uid;this.mode='db';this.email=u.email||'';
     fs.doc('users/'+u.uid).set({name:u.displayName||(u.email||'').split('@')[0]||'Unbekannt',seen:Date.now()},{merge:true}).catch(()=>{});
+    if(u.email)fs.doc('users/'+u.uid+'/priv/info').set({email:u.email},{merge:true}).catch(()=>{});
     this.user={profiles:async ids=>{const o={};await Promise.all(ids.map(id=>fs.doc('users/'+id).get().then(x=>{o[id]={name:x.exists?(x.data().name||''):''}}).catch(()=>{o[id]={name:''}})));return o}};
   },
   async listNbs(){
@@ -1697,6 +1709,7 @@ const ICN={chev:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="
   dup:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h11v11H8z M5 16V5h11"/></svg>',
   nb:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a1 1 0 011 1v16a1 1 0 01-1 1H6z M9 3v18 M12 8h4"/></svg>',
   fold:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>',
+  bell:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z M10 20a2 2 0 004 0"/></svg>',
   imp:'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11 M7 10l5 5 5-5 M5 20h14"/></svg>'};
 const foldSvg=c=>`<svg class="fold-ic" viewBox="0 0 120 96" aria-hidden="true"><path d="M4 12a6 6 0 016-6h30a6 6 0 014.2 1.8L51 14h59a6 6 0 016 6v62a6 6 0 01-6 6H10a6 6 0 01-6-6z" style="fill:color-mix(in srgb,${c} 72%,#000)"/><rect x="4" y="24" width="112" height="66" rx="7" style="fill:${c}"/><rect x="4" y="24" width="112" height="10" rx="5" style="fill:rgba(255,255,255,.22)"/></svg>`;
 /* Popover-Menü wie in GoodNotes */
@@ -1751,6 +1764,7 @@ function renderChrome(){
   const bk=$('#gBack');bk.hidden=!cf;if(cf){bk.dataset.lfgo=par?par.id:'';bk.querySelector('span').textContent=par?par.name:'Dokumente'}
   $('#gT').textContent=filter==='admin'?'Admin · Alle Notizbücher':filter==='fav'?'Favoriten':filter==='courses'?'Geteilt & Kurse':q?'Suche':cf?cf.name:'Dokumente';
   $('#gTx').innerHTML=cf&&!q?`${endBadge(cf)}<button data-lfmenu="${esc(cf.id)}">Bearbeiten</button>`:'';
+  if(typeof msgUI==='function'&&typeof msgs!=='undefined')try{msgUI()}catch(e){}
   $('#gView').hidden=$('#newTop').hidden=filter==='courses'||filter==='admin';
 }
 $('#sideF').onclick=$('#due').onclick=e=>{const b=e.target.closest('[data-sf]');if(!b)return;libFolder=b.dataset.sf;q='';$('#q').value='';setTab('all')};
@@ -2366,12 +2380,12 @@ async function renderAdmin(){
   const ql=q.toLowerCase(),tot=admData.reduce((s,u)=>s+u.nbs.length,0);
   m.hidden=false;m.textContent=`${admData.length} ${admData.length===1?'Person':'Personen'} · ${tot} Notizbücher · nur ansehen`;
   const path=(u,fid)=>{const out=[];let f=u.folders.find(x=>x.id===fid),i=0;while(f&&i++<30){out.unshift(f.name);f=u.folders.find(x=>x.id===f.parent)}return out.join(' › ')};
-  g.innerHTML=`<div class="full"><button class="gacc" id="admRe">Aktualisieren</button></div>`+admData.map(u=>{
+  g.innerHTML=`<div class="full admbar"><button class="gacc pri2" id="admSend">Nachricht / Update senden</button><button class="gacc" id="admRe">Aktualisieren</button></div>`+admData.map(u=>{
     let list=[...u.nbs].sort((a,b)=>(b.updated||0)-(a.updated||0));
     if(ql&&!u.name.toLowerCase().includes(ql))list=list.filter(n=>(n.title||'').toLowerCase().includes(ql)||Object.values(n.pidx||{}).some(t=>t.toLowerCase().includes(ql)));
     if(ql&&!list.length)return '';
     const last=Math.max(u.seen,...u.nbs.map(n=>n.updated||0));
-    return `<div class="admu full"><span class="admav">${esc((u.name.trim()[0]||'?').toUpperCase())}</span><div><b>${esc(u.name)}</b><small>${u.nbs.length} ${u.nbs.length===1?'Notizbuch':'Notizbücher'}${last?' · zuletzt aktiv '+fmt(last):''}${u.uid===store.uid?' · du':''}${u.err?' · nicht lesbar':''}</small></div></div>`+
+    return `<div class="admu full"><span class="admav">${esc((u.name.trim()[0]||'?').toUpperCase())}</span><div><b>${esc(u.name)}</b><small>${u.nbs.length} ${u.nbs.length===1?'Notizbuch':'Notizbücher'}${last?' · zuletzt aktiv '+fmt(last):''}${u.uid===store.uid?' · du':''}${u.err?' · nicht lesbar':''}</small></div>${u.uid!==store.uid?`<button class="gacc" data-msgu="${esc(u.uid)}">Nachricht</button>`:''}</div>`+
       (list.length?list.map(n=>{const fp=n.folder?path(u,n.folder):'';return `<div class="gc"><div class="gcv">${coverEl(n,`data-adm="${esc(u.uid)}|${esc(n.id)}" aria-label="${esc(n.title)} von ${esc(u.name)} ansehen"`)}</div>
         <div class="gmeta"><span class="gtl"><b>${esc(n.title||'Ohne Titel')}</b></span><small>${esc(u.name)} · ${fmt(n.updated||0)}</small><small>${n.pages.length} ${n.pages.length===1?'Seite':'Seiten'}${fp?' · '+esc(fp):''}</small></div></div>`}).join(''):`<p class="full admnone">Noch keine Notizbücher.</p>`);
   }).join('');
@@ -2405,13 +2419,81 @@ function admInfo(){
   });
 }
 $('#admI').onclick=admInfo;
+/* Nachrichten & Updates vom Admin */
+let msgs=[],msgRead=new Set();
+const readP=()=>'data/users/'+store.uid+'/lists/meta/read';
+async function msgLoad(){
+  if(!store.db)return;
+  try{
+    const[a,b,r]=await Promise.all([store.db.collection('msgs').where('to','==','all').get(),store.db.collection('msgs').where('to','==',store.uid).get(),store.db.doc(readP()).get().catch(()=>null)]);
+    const m=new Map();[...a.docs,...b.docs].forEach(d=>m.set(d.id,{id:d.id,...d.data()}));
+    msgs=[...m.values()].sort((x,y)=>(y.at||0)-(x.at||0));
+    if(r&&r.exists)msgRead=new Set(r.data().ids||[]);
+  }catch(e){}
+  msgUI();
+}
+function msgUnread(){return msgs.filter(m=>!msgRead.has(m.id))}
+function msgUI(){
+  const n=msgUnread().length,bl=$('#gBell');if(bl){bl.hidden=!msgs.length;bl.querySelector('em').textContent=n||'';bl.querySelector('em').hidden=!n}
+  const ban=$('#msgBan');if(!ban)return;const u=msgUnread()[0];
+  ban.innerHTML=u&&filter!=='admin'?`<div class="mban"><span class="mbi">${ICN.bell}</span><div><b>${esc(u.title||'Neuigkeit')}</b><p>${esc(u.text||'').replace(/\n/g,'<br>')}</p><small>${fmt(u.at||0)}${n>1?` · noch ${n-1} weitere`:''}</small></div><button class="gacc" id="mbOk">OK</button></div>`:'';
+  const ok=$('#mbOk');if(ok)ok.onclick=()=>msgMark([u.id]);
+}
+async function msgMark(ids){ids.forEach(i=>msgRead.add(i));msgUI();try{await store.db.doc(readP()).set({ids:[...msgRead].slice(-300)})}catch(e){}}
+function msgList(){
+  msgMark(msgs.map(m=>m.id));
+  dialog(`<h2>Nachrichten</h2>${msgs.length?msgs.map(m=>`<div class="mitem"><b>${esc(m.title||'Neuigkeit')}</b><small>${fmt(m.at||0)}${m.to!=='all'?' · nur an dich':''}</small><p>${esc(m.text||'').replace(/\n/g,'<br>')}</p></div>`).join(''):'<p class="hint2">Noch keine Nachrichten.</p>'}
+  <div class="acts"><span></span><button class="pri" id="mlX">Fertig</button></div>`,b=>{b.querySelector('#mlX').onclick=closeDlg});
+}
+/* Admin: senden */
+async function admEmails(uids){
+  const out={};await Promise.all(uids.map(u=>store.db.doc('users/'+u+'/priv/info').get().then(s=>{if(s.exists&&s.data().email)out[u]=s.data().email}).catch(()=>{})));return out;
+}
+async function admSend(preUid){
+  const users=(admData&&!admData.err?admData:[]).filter(u=>u.uid!==store.uid);
+  let sent=[];try{const s=await store.db.collection('msgs').get();sent=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0))}catch(e){}
+  const nm=uid=>uid==='all'?'Alle':(users.find(u=>u.uid===uid)||{}).name||'Unbekannt';
+  dialog(`<h2>Nachricht senden</h2>
+  <p class="lab">An</p><div class="seg mvl" id="sTo"><button type="button" data-u="all" class="${preUid?'':'on'}">Alle (${users.length} ${users.length===1?'Person':'Personen'})</button>${users.map(u=>`<button type="button" data-u="${esc(u.uid)}" class="${u.uid===preUid?'on':''}">${esc(u.name)}</button>`).join('')}</div>
+  <label style="margin-top:14px">Titel<input class="tin" id="sT" maxlength="80" placeholder="z. B. Update: Version 12 ist da"></label>
+  <label style="margin-top:12px">Nachricht<textarea class="tin" id="sX" rows="5" maxlength="2000" placeholder="Was ist neu?"></textarea></label>
+  <label class="chk"><input type="checkbox" id="sApp" checked> In der App anzeigen</label>
+  <label class="chk"><input type="checkbox" id="sMail"> Auch per E-Mail (öffnet deine Mail-App mit allen Adressen)</label>
+  <p class="err" id="sErr" hidden></p>
+  ${sent.length?`<p class="lab">Bisher gesendet</p><div class="msent">${sent.map(m=>`<div><span><b>${esc(m.title||'')}</b><small>an ${esc(nm(m.to))} · ${fmt(m.at||0)}</small></span><button class="ghost danger" data-del="${esc(m.id)}">Löschen</button></div>`).join('')}</div>`:''}
+  <div class="acts"><span></span><button class="ghost" id="sCx">Abbrechen</button><button class="pri" id="sGo">Senden</button></div>`,b=>{
+    let to=preUid||'all';const g=s=>b.querySelector(s);
+    g('#sTo').onclick=e=>{const t=e.target.closest('button');if(!t)return;to=t.dataset.u;g('#sTo').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===t))};
+    g('#sCx').onclick=closeDlg;
+    const ms=g('.msent');if(ms)ms.onclick=async e=>{const t=e.target.closest('[data-del]');if(!t)return;try{await store.db.doc('msgs/'+t.dataset.del).delete();t.parentElement.remove();toast('Nachricht gelöscht')}catch(err){toast('Löschen fehlgeschlagen')}};
+    g('#sGo').onclick=async()=>{
+      const title=g('#sT').value.trim(),text=g('#sX').value.trim(),app=g('#sApp').checked,mail=g('#sMail').checked,er=g('#sErr');
+      if(!title&&!text){er.hidden=false;er.textContent='Bitte schreib einen Titel oder eine Nachricht.';return}
+      if(!app&&!mail){er.hidden=false;er.textContent='Wähle „In der App“ oder „Per E-Mail“.';return}
+      g('#sGo').disabled=true;
+      try{
+        if(app)await withT(store.db.collection('msgs').add({title,text,to,by:store.uid,at:Date.now()}),10000);
+        let mailN=0,missing=0;
+        if(mail){const ids=to==='all'?users.map(u=>u.uid):[to],em=await admEmails(ids),list=Object.values(em);mailN=list.length;missing=ids.length-list.length;
+          if(list.length){const q=new URLSearchParams({subject:title||'Badnotes',body:(text||'')+'\n\n– gesendet aus Badnotes'}).toString().replace(/\+/g,'%20');
+            location.href='mailto:'+(list.length===1?encodeURIComponent(list[0])+'?':'?bcc='+list.map(encodeURIComponent).join(',')+'&')+q}}
+        closeDlg();
+        toast([app?'In der App gesendet':'',mail?(mailN?`Mail an ${mailN} ${mailN===1?'Adresse':'Adressen'} vorbereitet`:'Keine E-Mail-Adressen gefunden'):'',missing?`${missing} ohne bekannte E-Mail`:''].filter(Boolean).join(' · '));
+      }catch(e){g('#sGo').disabled=false;er.hidden=false;er.textContent=e&&e.code==='permission-denied'?'Keine Berechtigung – sind die neuen Firestore-Regeln veröffentlicht?':'Senden fehlgeschlagen. Bist du online?'}
+    };
+    setTimeout(()=>g('#sT')?.focus(),50);
+  });
+}
+$('#grid').addEventListener('click',e=>{if(filter!=='admin')return;const b=e.target.closest('button');if(!b)return;if(b.id==='admSend')admSend();if(b.dataset.msgu)admSend(b.dataset.msgu)});
+$('#gHead').addEventListener('click',e=>{if(e.target.closest('#gBell'))msgList()});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&store.db)msgLoad()});
 /* Start */
 renderTools();
 (async()=>{
   await store.init();
   try{const got=await store.listNbs(),have=new Set(got.map(n=>n.id));nbs=[...got,...nbs.filter(n=>!have.has(n.id))]}catch(e){toast('Notizbücher konnten nicht geladen werden')}
   try{myFolders=await store.listFolders()}catch(e){}
-  if(store.db)admCheck();
+  if(store.db){admCheck();msgLoad()}
   if(store.mode==='db')C.list().then(c=>{courses=c;if(filter==='courses')renderLib()}).catch(()=>{});
   $('#store').textContent=store.mode==='db'?`Angemeldet als ${store.email||'Google-Konto'} – alles wird in deiner Badnotes-Cloud gespeichert.`:'Ohne Cloud: wird nur in diesem Browser gespeichert.';$('#logout').hidden=store.mode!=='db';
   renderLib();
