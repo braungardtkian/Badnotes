@@ -6,18 +6,30 @@ service cloud.firestore {
     function isMember(cid) {
       return signedIn() && exists(/databases/$(database)/documents/courses/$(cid)/members/$(request.auth.uid));
     }
+    // Admin: nur wer in der Sammlung "admins" steht (nur über die Firebase-Konsole änderbar)
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
     function isCourseOwner(cid) {
       return signedIn() && get(/databases/$(database)/documents/courses/$(cid)).data.owner == request.auth.uid;
     }
 
-    // Eigene Notizbücher und Seiten: nur die Person selbst
+    // Eigene Notizbücher und Seiten: schreiben nur die Person selbst, lesen auch der Admin
     match /data/users/{uid}/{rest=**} {
-      allow read, write: if signedIn() && request.auth.uid == uid;
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow write: if signedIn() && request.auth.uid == uid;
+    }
+
+    // Admin-Liste: jede Person darf nur prüfen, ob sie selbst Admin ist
+    match /admins/{uid} {
+      allow get: if signedIn() && request.auth.uid == uid;
+      allow list, write: if false;
     }
 
     // Anzeigenamen (für Mitgliederlisten in Kursen)
     match /users/{uid} {
-      allow read: if signedIn();
+      allow get: if signedIn();
+      allow list: if isAdmin();
       allow write: if signedIn() && request.auth.uid == uid;
     }
 

@@ -92,6 +92,18 @@ Tipp: Am Handy kannst du die Seite im Browser-Menü über **Zum Home-Bildschirm*
 
 ---
 
+## Admin-Zugang (ab Version 11)
+
+Als Admin siehst du in der Seitenleiste den Bereich „Admin“ mit allen Notizbüchern aller Personen und ihren Namen – nur zum Ansehen.
+
+1. Neue Regeln aus `firestore.rules` in der Firebase-Konsole unter **Firestore Database → Regeln** einfügen und **Veröffentlichen**.
+2. In Badnotes unten auf **Admin-Zugang** tippen und deine **Benutzer-ID kopieren**.
+3. Firebase-Konsole → **Firestore Database → Daten** → **Sammlung starten** → Sammlungs-ID `admins`.
+4. Dokument-ID = deine Benutzer-ID, ein Feld `an` (Typ boolean) = `true` → Speichern.
+5. Badnotes neu laden – fertig.
+
+Admin kann man nur über die Firebase-Konsole werden. Auf dem Anmeldebildschirm steht ein Hinweis, dass der Admin Notizbücher einsehen kann – sag das den Leuten in deinem Kurs bitte auch direkt.
+
 ## Wer sieht was?
 
 - **Deine Notizbücher** sieht nur du.
