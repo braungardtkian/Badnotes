@@ -81,9 +81,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
   <nav class="gside" aria-label="Bereiche">
     <div class="gbrand"><img class="glogo img" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23ffffff'/%3E%3Cstop offset='1' stop-color='%23eef1f7'/%3E%3C/linearGradient%3E%3ClinearGradient id='ink' x1='0' y1='1' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%232d5bff'/%3E%3Cstop offset='.55' stop-color='%233478f6'/%3E%3Cstop offset='1' stop-color='%235ab0ff'/%3E%3C/linearGradient%3E%3ClinearGradient id='pen' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop offset='0' stop-color='%233a3a40'/%3E%3Cstop offset='.5' stop-color='%231c1c1e'/%3E%3Cstop offset='1' stop-color='%23000'/%3E%3C/linearGradient%3E%3Cfilter id='sh' x='-30%25' y='-30%25' width='160%25' height='160%25'%3E%3CfeDropShadow dx='0' dy='8' stdDeviation='10' flood-color='%231f3b8a' flood-opacity='.22'/%3E%3C/filter%3E%3C/defs%3E%3Crect width='512' height='512' rx='114' fill='url(%23bg)'/%3E%3Cg stroke='%23dfe5f0' stroke-width='5' stroke-linecap='round'%3E%3Cline x1='96' y1='168' x2='416' y2='168'/%3E%3Cline x1='96' y1='236' x2='416' y2='236'/%3E%3Cline x1='96' y1='304' x2='416' y2='304'/%3E%3Cline x1='96' y1='372' x2='416' y2='372'/%3E%3C/g%3E%3Cpath d='M144 362 C150 300 156 220 160 150 C162 128 178 124 188 142 L300 336 C310 354 326 350 328 330 C334 268 336 204 344 150 C348 136 362 150 372 160' fill='none' stroke='url(%23ink)' stroke-width='40' stroke-linecap='round' stroke-linejoin='round' filter='url(%23sh)'/%3E%3Cg transform='translate(372 160) rotate(42)' filter='url(%23sh)'%3E%3Cpath d='M-17 -4 L0 34 L17 -4 Z' fill='%23c9ccd4'/%3E%3Cpath d='M-6 21 L0 34 L6 21 Z' fill='%231c1c1e'/%3E%3Crect x='-17' y='-112' width='34' height='110' rx='9' fill='url(%23pen)'/%3E%3Crect x='-17' y='-46' width='34' height='9' fill='%233478f6'/%3E%3Crect x='-17' y='-112' width='34' height='22' rx='9' fill='%232a2a2e'/%3E%3C/g%3E%3C/svg%3E" alt=""><b>Notely</b></div>
     <div class="gnav" id="tabs">
+      <button data-f="home"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-7 9 7 M5 10v10h5v-6h4v6h5V10"/></svg><span>Startseite</span></button>
       <button data-f="all" class="on"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg><span>Dokumente</span></button>
       <button data-f="fav"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.8 5.8 6.2.9-4.5 4.4 1 6.2L12 17.4 6.5 20.3l1-6.2L3 9.7l6.2-.9z"/></svg><span>Favoriten</span></button>
       <button data-f="courses"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a4 4 0 100-8 4 4 0 000 8z M2 21v-1a6 6 0 0112 0v1 M16 3.5a4 4 0 010 7.5 M22 21v-1a6 6 0 00-4-5.6"/></svg><span>Geteilt &amp; Kurse</span></button>
+      <button data-f="trash"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13"/></svg><span>Papierkorb</span></button>
       <button data-f="admin" id="admTab" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z M9 12l2 2 4-4"/></svg><span>Admin</span></button>
       <button id="setB" class="gsetm" aria-label="Einstellungen"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15a3 3 0 100-6 3 3 0 000 6z M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg><span>Einstellungen</span></button>
     </div>
@@ -110,7 +112,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
       <div id="msgBan"></div>
       <p id="libMsg">Lädt …</p>
       <div id="grid"></div>
-      <footer class="gmfoot"><span id="store"></span> <button class="gacc" id="logout" hidden>Abmelden</button> <button class="gacc" id="admI">Admin-Zugang</button> <button class="gacc kbhint" id="kbB">Tastenkürzel</button><br><small class="ver">Notely · Version 17</small></footer>
+      <footer class="gmfoot"><span id="store"></span> <button class="gacc" id="logout" hidden>Abmelden</button> <button class="gacc" id="admI">Admin-Zugang</button> <button class="gacc kbhint" id="kbB">Tastenkürzel</button><br><small class="ver">Notely · Version 18</small></footer>
     </section>
   </div>
 </main>
@@ -723,7 +725,7 @@ const store={mode:'local',db:null,uid:null,
     return Object.values(this.ls().nbs);
   },
   async saveNb(nb){
-    const c={id:nb.id,title:nb.title,cover:nb.cover,stk:nb.stk??null,pidx:nb.pidx||null,cards:(nb.cards||[]).slice(0,400).map(c=>({id:c.id,q:c.q,a:c.a})),bm:(nb.bm||[]).filter(x=>nb.pages.includes(x)),cvPat:nb.cvPat||null,cvImg:nb.cvImg||null,tpl:nb.tpl,bg:nb.bg||'w',fav:!!nb.fav,folder:nb.folder||null,created:nb.created,updated:nb.updated,pages:[...nb.pages]};
+    const c={id:nb.id,title:nb.title,cover:nb.cover,stk:nb.stk??null,pidx:nb.pidx||null,cards:(nb.cards||[]).slice(0,400).map(c=>({id:c.id,q:c.q,a:c.a})),bm:(nb.bm||[]).filter(x=>nb.pages.includes(x)),trash:nb.trash||null,cvPat:nb.cvPat||null,cvImg:nb.cvImg||null,tpl:nb.tpl,bg:nb.bg||'w',fav:!!nb.fav,folder:nb.folder||null,created:nb.created,updated:nb.updated,pages:[...nb.pages]};
     if(this.db)return soft(this.db.doc(this.nbP()+'/'+nb.id).set(JSON.parse(JSON.stringify(c))));
     const d=this.ls();d.nbs[nb.id]=c;this.lsSave(d);
   },
@@ -1772,10 +1774,10 @@ function renderChrome(){
   $('#due').innerHTML=due.map(f=>{const n=dayDiff(f.end);return `<button data-sf="${esc(f.id)}"><b>${n===0?'Heute':n===1?'Morgen':'in '+n+' T.'}</b>${esc(f.name)}</button>`}).join('');
   const path=libFolder&&filter==='all'?lfPath(libFolder):[],cf=path[path.length-1],par=path[path.length-2];
   const bk=$('#gBack');bk.hidden=!cf;if(cf){bk.dataset.lfgo=par?par.id:'';bk.querySelector('span').textContent=par?par.name:'Dokumente'}
-  $('#gT').textContent=filter==='admin'?'Admin · Alle Notizbücher':filter==='fav'?'Favoriten':filter==='courses'?'Geteilt & Kurse':q?'Suche':cf?cf.name:'Dokumente';
+  $('#gT').textContent=filter==='home'?'Startseite':filter==='trash'?'Papierkorb':filter==='admin'?'Admin · Alle Notizbücher':filter==='fav'?'Favoriten':filter==='courses'?'Geteilt & Kurse':q?'Suche':cf?cf.name:'Dokumente';
   $('#gTx').innerHTML=cf&&!q?`${endBadge(cf)}<button data-lfmenu="${esc(cf.id)}">Bearbeiten</button>`:'';
   if(typeof msgUI==='function'&&typeof msgs!=='undefined')try{msgUI()}catch(e){}
-  $('#gSel').hidden=$('#gView').hidden=$('#newTop').hidden=filter==='courses'||filter==='admin';
+  $('#gSel').hidden=$('#gView').hidden=$('#newTop').hidden=filter==='courses'||filter==='admin'||filter==='home'||filter==='trash';
 }
 $('#sideF').onclick=$('#due').onclick=e=>{const b=e.target.closest('[data-sf]');if(!b)return;libFolder=b.dataset.sf;q='';$('#q').value='';setTab('all')};
 $('#gHead').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='gView')return viewMenu(b);if(b.id==='newTop')return newMenu(b);libFolderClick(b)});
@@ -2580,12 +2582,12 @@ function settingsDlg(){
   dialog(`<h2>Einstellungen</h2>
   <div class="setl">
     <p class="lab">Konto</p><div class="setg"><div class="setr"><span>${esc(acc||'Notely')}</span></div>${lo&&!lo.hidden?'<button class="setr" id="stLo"><span>Abmelden</span><i>›</i></button>':''}</div>
-    <p class="lab">Allgemein</p><div class="setg"><button class="setr" id="stLook"><span>Darstellung</span><i>›</i></button><button class="setr kbhint" id="stKb"><span>Tastenkürzel</span><i>›</i></button>${ad?'<button class="setr" id="stAd"><span>Admin-Zugang</span><i>›</i></button>':''}</div>
+    <p class="lab">Allgemein</p><div class="setg"><button class="setr" id="stLook"><span>Darstellung</span><i>›</i></button><button class="setr" id="stTr"><span>Papierkorb</span><i>›</i></button><button class="setr kbhint" id="stKb"><span>Tastenkürzel</span><i>›</i></button>${ad?'<button class="setr" id="stAd"><span>Admin-Zugang</span><i>›</i></button>':''}</div>
     <p class="lab">Über</p><div class="setg"><div class="setr"><span>Notely</span><small>${esc(($('.ver')||{}).textContent||'')}</small></div></div>
   </div>
   <div class="acts"><span></span><button class="pri" id="stX">Fertig</button></div>`,b=>{
     const g=s=>b.querySelector(s);g('#stX').onclick=closeDlg;
-    g('#stLook').onclick=()=>{closeDlg();lookDialog()};
+    g('#stLook').onclick=()=>{closeDlg();lookDialog()};g('#stTr').onclick=()=>{closeDlg();libFolder=null;setTab('trash')};
     const k=g('#stKb');if(k)k.onclick=()=>{closeDlg();kbdHelp()};
     const a=g('#stAd');if(a)a.onclick=()=>{closeDlg();ad.click()};
     const l=g('#stLo');if(l)l.onclick=()=>{closeDlg();lo.click()};
@@ -2598,7 +2600,7 @@ let tabs=[];try{tabs=JSON.parse(localStorage.getItem('notely-tabs')||'[]')}catch
 const saveTabs=()=>{try{localStorage.setItem('notely-tabs',JSON.stringify(tabs.slice(0,8)))}catch(e){}};
 function renderTabs(){
   const bar=$('#tabsBar');if(!bar)return;
-  tabs=tabs.filter(id=>byId(id));
+  tabs=tabs.filter(id=>byId(id)&&!byId(id).trash);
   bar.hidden=!isGN()||!cur||cur.ro||tabs.length<2;
   $('#ed').classList.toggle('hastabs',!bar.hidden);
   if(bar.hidden)return;
@@ -2631,7 +2633,7 @@ $('#libSel').addEventListener('click',async e=>{
   if(b.dataset.a==='fav'){const on=!list.every(n=>n.fav);list.forEach(n=>{n.fav=on;saveNb(n,true)});toast(on?'Zu Favoriten hinzugefügt':'Aus Favoriten entfernt')}
   if(b.dataset.a==='move'){return gPop(b,[{t:'Kein Ordner',f:()=>{list.forEach(n=>{n.folder=null;saveNb(n,true)});selMode=false;renderLib();selRender()}},...lfTree().map(([f,d])=>({t:' '.repeat(d)+f.name,f:()=>{list.forEach(n=>{n.folder=f.id;saveNb(n,true)});toast(`${list.length} verschoben nach „${f.name}“`);selMode=false;renderLib();selRender()}}))],'Verschieben nach')}
   if(b.dataset.a==='del'){if(!b.dataset.armed){b.dataset.armed=1;b.textContent=`${list.length} wirklich löschen?`;return}
-    nbs=nbs.filter(n=>!selSet.has(n.id));for(const n of list){try{await store.delNb(n)}catch(err){}}toast(list.length===1?'Notizbuch gelöscht':`${list.length} Notizbücher gelöscht`)}
+    list.forEach(n=>{n.trash=Date.now();saveNb(n,true)});toast(list.length===1?'In den Papierkorb gelegt':`${list.length} in den Papierkorb gelegt`)}
   selMode=false;selSet.clear();renderLib();selRender();
   const d=$('#libSel [data-a="del"]');d.textContent='Löschen';delete d.dataset.armed;
 });
@@ -2705,6 +2707,50 @@ const tpEnd=e=>{
 box.addEventListener('pointerup',tpEnd,true);box.addEventListener('pointercancel',tpEnd,true);
 /* Mit der Hand oder im Ansehen-Modus aufdecken */
 box.addEventListener('click',e=>{if(tool!=='hand'&&!(cur&&cur.ro))return;const pg=pgAt(e);if(!pg)return;const[x,y]=pt(e,pg),t=tapeAt(pg,x,y);if(t){t.open=!t.open;repaint(pg);if(!cur.ro)changed(pg)}});
+/* Version 18: Startseite, Papierkorb, Seitenvorlagen */
+/* ---- Papierkorb ---- */
+const TRASH_DAYS=30;
+delNbUI=function(nb){nb.trash=Date.now();saveNb(nb,true);tabs=tabs.filter(x=>x!==nb.id);saveTabs();if(cur===nb)leave();else renderLib();toast('In den Papierkorb gelegt')};
+async function purgeTrash(){const old=nbs.filter(n=>n.trash&&Date.now()-n.trash>TRASH_DAYS*864e5);for(const n of old){nbs=nbs.filter(x=>x!==n);try{await store.delNb(n)}catch(e){}}}
+function trashMenu(anchor,nb){
+  gPop(anchor,[{t:'Wiederherstellen',ic:'open',f:()=>{delete nb.trash;nb.trash=null;saveNb(nb,true);renderLib();toast('Wiederhergestellt')}},'-',
+    {t:'Endgültig löschen',ic:'del',dg:1,arm:'Wirklich endgültig löschen?',f:async()=>{nbs=nbs.filter(x=>x!==nb);renderLib();try{await store.delNb(nb);toast('Endgültig gelöscht')}catch(e){failS(e)}}}],nb.title);
+}
+function miniCard(n,extra){const id=esc(n.id);return `<div class="gc"><div class="gcv">${coverEl(n,`${extra==='trash'?`data-tmenu="${id}"`:`data-open="${id}"`} aria-label="${esc(n.title)}"`)}</div><div class="gmeta"><button class="gtl" ${extra==='trash'?`data-tmenu="${id}"`:`data-menu="${id}"`}><b>${esc(n.title)}</b>${ICN.chev}</button><small>${extra==='trash'?'Gelöscht '+fmt(n.trash):fmt(n.updated)}</small></div></div>`}
+function renderTrash(){
+  const g=$('#grid'),m=$('#libMsg'),list=nbs.filter(n=>n.trash).sort((a,b)=>b.trash-a.trash);
+  m.hidden=false;m.textContent=list.length?`Notizbücher im Papierkorb werden nach ${TRASH_DAYS} Tagen endgültig gelöscht.`:'Der Papierkorb ist leer.';
+  g.innerHTML=(list.length?`<div class="full admbar"><button class="gacc" id="trEmpty" style="color:#e5484d">Papierkorb leeren</button></div>`:'')+list.map(n=>miniCard(n,'trash')).join('');
+  hydrateCovers(g);
+}
+/* ---- Startseite ---- */
+function renderHome(){
+  const g=$('#grid'),m=$('#libMsg'),live=nbs.filter(n=>!n.trash);m.hidden=true;
+  const rec=[...live].sort((a,b)=>b.updated-a.updated).slice(0,8),fav=live.filter(n=>n.fav).sort((a,b)=>b.updated-a.updated).slice(0,8);
+  const tops=myFolders.filter(f=>!f.parent).sort((a,b)=>a.name.localeCompare(b.name)).slice(0,8);
+  g.innerHTML=`<h3 class="full hsec">Zuletzt verwendet</h3>`+(rec.length?rec.map(n=>miniCard(n)).join(''):`<p class="full hnone">Noch nichts geöffnet. Leg unter „Dokumente“ dein erstes Notizbuch an.</p>`)+
+    (fav.length?`<h3 class="full hsec">Favoriten</h3>`+fav.map(n=>miniCard(n)).join(''):'')+
+    (tops.length?`<h3 class="full hsec">Ordner</h3>`+tops.map(f=>`<div class="gf"><button class="gfi" data-hf="${esc(f.id)}">${foldSvg(fCol(f))}</button><div class="gmeta"><span class="gtl"><b>${esc(f.name)}</b></span></div></div>`).join(''):'');
+  hydrateCovers(g);
+}
+{const _rl5=renderLib;renderLib=function(){
+  if(q&&(filter==='home'||filter==='trash')){setTab('all');return}
+  if(filter==='trash'||filter==='home'){renderChrome();$('#grid').classList.remove('list');return filter==='trash'?renderTrash():renderHome()}
+  const all=nbs;nbs=all.filter(n=>!n.trash);try{_rl5()}finally{nbs=all}
+}}
+$('#grid').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tmenu){e.stopImmediatePropagation();trashMenu(b,byId(b.dataset.tmenu));return}
+  if(b.id==='trEmpty'){e.stopImmediatePropagation();if(!b.dataset.armed){b.dataset.armed=1;b.textContent='Wirklich alles löschen?';return}
+    const list=nbs.filter(n=>n.trash);nbs=nbs.filter(n=>!n.trash);renderLib();(async()=>{for(const n of list){try{await store.delNb(n)}catch(err){}}toast('Papierkorb geleert')})();return}
+  if(b.dataset.hf){e.stopImmediatePropagation();libFolder=b.dataset.hf;setTab('all')}
+},true);
+/* ---- Neue Seite mit Vorlage ---- */
+{const prev=$('#addTop').onclick;$('#addTop').onclick=()=>{if(!cur||cur.ro)return;const c=ci();
+  gPop($('#addTop'),[{t:'Vor dieser Seite',ic:'plus',f:()=>{insertPage(newPage(pages[c]),c);toast('Neue Seite eingefügt')}},{t:'Nach dieser Seite',ic:'plus',f:()=>addPage(c)},{t:'Am Ende',ic:'plus',f:()=>addPage(pages.length-1)},'-',
+    {t:'Mit Vorlage …',ic:'nb',f:()=>gPop($('#addTop'),TPL.map(([k,l])=>({t:l,ck:pages[c]&&pages[c].tpl===k,f:()=>{const p=newPage(pages[c]);p.tpl=k;insertPage(p,c+1);toast(`Neue Seite: ${l}`)}})),'Vorlage für die neue Seite')},
+    {t:'Bild oder PDF importieren',ic:'imp',f:()=>$('#impB').click()}],'Seite hinzufügen')}}
+setTimeout(()=>{purgeTrash().catch(()=>{})},6000);
 /* Start */
 renderTools();
 (async()=>{
@@ -2903,6 +2949,12 @@ html.gn #shrB{order:3}
 #lzC{position:absolute;pointer-events:none;z-index:7}
 #pages.t-laser .pg{cursor:crosshair}
 #pages.t-tape .pg{cursor:crosshair}
+
+/* Version 18 */
+.hsec{font-size:21px!important;font-weight:700!important;margin:6px 0 -14px!important}
+.hsec~.hsec{margin-top:26px!important}
+.hnone{color:var(--gMu);margin:0}
+@media(max-width:560px){.gnav button[data-f="trash"]{display:none}}
 </style>
 </body>
 </html>
