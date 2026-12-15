@@ -1884,6 +1884,7 @@ function aiErr(e){const m=String(e&&(e.message||e.code)||'');
   if(e&&e.code==='unavailable')return 'Die KI braucht die Notely-Cloud – melde dich an.';
   if(e&&e.code==='load')return 'Die KI konnte nicht geladen werden. Bist du online?';
   if(/app.?check/i.test(m))return 'Firebase blockiert die KI wegen „App Check“. Stell in der Firebase-Konsole unter App Check die Erzwingung für AI Logic aus (siehe meine Anleitung).';
+  if(/free tier is not available|denied access|project.{0,20}restricted|PERMISSION_DENIED/i.test(m))return 'Google hat die kostenlose KI (Gemini-Gratisstufe) für dein Firebase-Projekt gesperrt. Das ist eine Einstellung bei Google, kein Fehler in Notely. Prüfe dein Google-Konto unter aistudio.google.com (Alter bestätigen, Telefonnummer) oder richte in Firebase den Blaze-Tarif ein. (Details: '+m.slice(0,160)+')';
   if(/api-not-enabled|has not been used|is disabled|SERVICE_DISABLED|firebasevertexai|firebaseml|generativelanguage/i.test(m))return 'Die KI ist in Firebase noch nicht eingeschaltet: Firebase-Konsole → AI Logic → „Jetzt starten“ → Gemini Developer API. Danach 2–5 Minuten warten und Notely neu laden. (Details: '+m.slice(0,200)+')';
   if(/quota|429|rate|RESOURCE_EXHAUSTED/i.test(m))return 'Das kostenlose Limit ist gerade erreicht – versuch es später nochmal.';
   if(/safety|blocked/i.test(m))return 'Dazu kann die KI nichts schreiben.';
