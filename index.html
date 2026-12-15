@@ -98,17 +98,19 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
         <label class="gsrch"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 18a7 7 0 100-14 7 7 0 000 14z M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Suchen" aria-label="Titel und Inhalte durchsuchen"></label>
         <button class="gib" id="gBell" hidden aria-label="Nachrichten" title="Nachrichten"><svg class="i" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0112 0v5l2 2H4z M10 20a2 2 0 004 0"/></svg><em hidden></em></button>
         <button class="gib" id="impLib" aria-label="Importieren" title="Importieren"><svg class="i" viewBox="0 0 24 24"><path d="M12 4v11 M7 10l5 5 5-5 M5 20h14"/></svg></button>
+        <button id="gSel">Auswählen</button>
         <button class="gib" id="gView" aria-label="Sortieren und Ansicht" title="Sortieren und Ansicht"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16 M7 12h10 M10 18h4"/></svg></button>
         <button class="gib" id="newTop" aria-label="Neu" title="Neues Notizbuch (Strg+N)"><svg class="i" viewBox="0 0 24 24"><path d="M12 5v14 M5 12h14"/></svg></button>
       </div>
       <div class="gtitle"><h1 id="gT">Dokumente</h1><span id="gTx"></span></div>
       <span id="today" hidden></span><div id="deco" hidden aria-hidden="true"></div><span id="hello" hidden></span>
     </header>
+    <div id="libSel" hidden><span id="lsN"></span><button data-a="fav">Favorit</button><button data-a="move">Verschieben</button><button data-a="del" class="dg">Löschen</button></div>
     <section class="gshelf">
       <div id="msgBan"></div>
       <p id="libMsg">Lädt …</p>
       <div id="grid"></div>
-      <footer class="gmfoot"><span id="store"></span> <button class="gacc" id="logout" hidden>Abmelden</button> <button class="gacc" id="admI">Admin-Zugang</button> <button class="gacc kbhint" id="kbB">Tastenkürzel</button><br><small class="ver">Notely · Version 14</small></footer>
+      <footer class="gmfoot"><span id="store"></span> <button class="gacc" id="logout" hidden>Abmelden</button> <button class="gacc" id="admI">Admin-Zugang</button> <button class="gacc kbhint" id="kbB">Tastenkürzel</button><br><small class="ver">Notely · Version 17</small></footer>
     </section>
   </div>
 </main>
@@ -164,6 +166,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
 .txin{position:absolute;z-index:3;background:rgba(43,69,212,.07);border:1.5px dashed var(--blue);border-radius:3px;outline:0;resize:none;font-family:Figtree,system-ui,sans-serif;font-weight:500;line-height:1.25;padding:0;margin:0;overflow:hidden;white-space:pre;min-height:1.4em;user-select:text;-webkit-user-select:text}
 </style>
 <section id="ed" hidden>
+  <div id="tabsBar" hidden></div>
   <div class="top">
     <button class="ico" id="back" aria-label="Zurück zur Bibliothek"><svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
     <button id="nbTitle" title="Notizbuch umbenennen"></button>
@@ -175,6 +178,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--blue);outline-o
     <button class="ico" id="ovw" aria-label="Seitenübersicht" title="Seitenübersicht"><svg class="i" viewBox="0 0 24 24"><path d="M4 4h7v7H4z M13 4h7v7h-7z M4 13h7v7H4z M13 13h7v7h-7z"/></svg></button>
     <button class="ico" id="fndB" aria-label="Im Notizbuch suchen" title="Im Notizbuch suchen (Strg+F)"><svg class="i" viewBox="0 0 24 24"><path d="M11 18a7 7 0 100-14 7 7 0 000 14z M20 20l-4-4"/></svg></button>
     <button class="ico" id="bmB" aria-label="Lesezeichen" title="Lesezeichen für diese Seite"><svg class="i" viewBox="0 0 24 24"><path d="M6 3h12v18l-6-4-6 4z"/></svg></button>
+    <button class="ico" id="shrB" aria-label="Teilen" title="Teilen und exportieren"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V4 M8 8l4-4 4 4 M5 12v7a1 1 0 001 1h12a1 1 0 001-1v-7"/></svg></button>
     <button class="ico" id="impB" aria-label="Bild oder PDF importieren" title="Bild oder PDF importieren"><svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 16l5-5 4 4 2-2 5 5 M15.5 9.5h.01"/></svg></button>
     <button class="ico" id="aiB" aria-label="KI-Schreibhilfe" title="KI-Schreibhilfe"><svg class="i" viewBox="0 0 24 24"><path d="M12 3l1.8 4.7 4.7 1.8-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z M19 15l.8 2.2 2.2.8-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></button>
     <button class="ico" id="stkB" aria-label="Sticker" title="Sticker"><svg class="i" viewBox="0 0 24 24"><path d="M14 21H8a5 5 0 01-5-5V8a5 5 0 015-5h8a5 5 0 015 5v6z M14 21v-3a4 4 0 014-4h3 M8.5 10h.01 M15.5 10h.01 M8.5 14.5c1.8 1.6 4.2 1.6 6 0"/></svg></button>
@@ -805,7 +809,7 @@ $('#tabs').addEventListener('click',e=>{const b=e.target.closest('button[data-f]
 function setTab(f){filter=f;curCourse=null;$('#tabs').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x.dataset.f===f));if(f==='courses')loadCourses();else renderLib()}
 
 function nbDialog(nb){
-  const isNew=!nb;let cover=nb?nb.cover:COV[(nbs.length)%COV.length],tpl='lined',bg='w',armed=false,stk=nb?cvName(nb):CVS[Math.floor(Math.random()*CVS.length)],fo=nb?(nbFolder(nb)||''):(libFolder||''),pat=nb&&nb.cvPat||'dots',cvImg=nb&&nb.cvImg||null;
+  const isNew=!nb;let cover=nb?nb.cover:COV[(nbs.length)%COV.length],tpl='lined',bg='w',armed=false,stk=nb?cvName(nb):(document.documentElement.classList.contains('gn')?'':CVS[Math.floor(Math.random()*CVS.length)]),fo=nb?(nbFolder(nb)||''):(libFolder||''),pat=nb&&nb.cvPat||(document.documentElement.classList.contains('gn')?'none':'dots'),cvImg=nb&&nb.cvImg||null;
   dialog(`<h2>${isNew?'Neues Notizbuch':'Notizbuch bearbeiten'}</h2>
   <label>Titel<input class="tin" id="fT" maxlength="60" value="${esc(nb?nb.title:'')}" placeholder="z. B. Anatomie"></label>
   ${myFolders.length?`<p class="lab">Ordner</p><div class="seg mvl" id="fF"><button type="button" data-o="" class="${fo?'':'on'}">Kein Ordner</button>${lfTree().map(([x,d])=>`<button type="button" data-o="${esc(x.id)}" class="${x.id===fo?'on':''}" style="padding-left:${14+d*22}px"><span class="fdot" style="--c:${fCol(x)}"></span>${esc(x.name)}</button>`).join('')}</div>`:''}
@@ -1771,7 +1775,7 @@ function renderChrome(){
   $('#gT').textContent=filter==='admin'?'Admin · Alle Notizbücher':filter==='fav'?'Favoriten':filter==='courses'?'Geteilt & Kurse':q?'Suche':cf?cf.name:'Dokumente';
   $('#gTx').innerHTML=cf&&!q?`${endBadge(cf)}<button data-lfmenu="${esc(cf.id)}">Bearbeiten</button>`:'';
   if(typeof msgUI==='function'&&typeof msgs!=='undefined')try{msgUI()}catch(e){}
-  $('#gView').hidden=$('#newTop').hidden=filter==='courses'||filter==='admin';
+  $('#gSel').hidden=$('#gView').hidden=$('#newTop').hidden=filter==='courses'||filter==='admin';
 }
 $('#sideF').onclick=$('#due').onclick=e=>{const b=e.target.closest('[data-sf]');if(!b)return;libFolder=b.dataset.sf;q='';$('#q').value='';setTab('all')};
 $('#gHead').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='gView')return viewMenu(b);if(b.id==='newTop')return newMenu(b);libFolderClick(b)});
@@ -2543,6 +2547,164 @@ function findIn(){
 }
 $('#fndB').onclick=findIn;
 addEventListener('keydown',e=>{if(cur&&dlg.hidden&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='f'){e.preventDefault();e.stopImmediatePropagation();findIn()}},true);
+/* Version 15: schlicht wie GoodNotes */
+const isGN=()=>document.documentElement.classList.contains('gn');
+/* Bild & Sticker als Werkzeuge in der Leiste */
+{const _rt2=renderTools;renderTools=function(){_rt2();
+  if(!isGN()||(cur&&cur.ro))return;
+  $('#tools').insertAdjacentHTML('beforeend',`<button class="tl tx2" data-x="img" title="Bild oder PDF">${'<svg class="i" viewBox="0 0 24 24"><path d="M4 5h16v14H4z M4 16l5-5 4 4 2-2 5 5 M15.5 9.5h.01"/></svg>'}<span>Bild</span></button><button class="tl tx2" data-x="stk" title="Sticker"><svg class="i" viewBox="0 0 24 24"><path d="M14 21H8a5 5 0 01-5-5V8a5 5 0 015-5h8a5 5 0 015 5v6z M14 21v-3a4 4 0 014-4h3 M8.5 10h.01 M15.5 10h.01 M8.5 14.5c1.8 1.6 4.2 1.6 6 0"/></svg><span>Sticker</span></button>`);
+}}
+/* Erneut auf das aktive Werkzeug tippen = Einstellungen (wie GoodNotes) */
+let tPopEl=null;
+function tPopClose(){if(tPopEl){tPopEl.remove();tPopEl=null}}
+function toolPop(btn){
+  tPopClose();const grps=[...$('#opts').querySelectorAll('.grp')].filter(g=>g.querySelector('.chip'));
+  const names={pen:'Stift',er:'Radierer',tx:'Text',sh:'Formen',tape:'Klebeband'};
+  if(!grps.length)return;
+  const p=document.createElement('div');p.className='gpop tpop';
+  p.innerHTML=`<p>${names[tool]||'Einstellungen'}</p>`;grps.forEach(g=>p.append(g.cloneNode(true)));
+  if(tool==='pen')p.insertAdjacentHTML('beforeend','<p style="margin-top:10px">Weitere Stifteinstellungen findest du unter ⋯</p>');
+  document.body.append(p);tPopEl=p;
+  const r=btn.getBoundingClientRect();p.style.left=Math.min(Math.max(8,r.left+r.width/2-p.offsetWidth/2),innerWidth-p.offsetWidth-8)+'px';p.style.top=(r.bottom+8)+'px';
+  p.onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=Object.keys(b.dataset)[0];const o=$('#opts').querySelector(`button[data-${k.replace(/[A-Z]/g,m=>'-'+m.toLowerCase())}="${b.dataset[k]}"]`);if(o)o.click();p.querySelectorAll('button').forEach(x=>{if(Object.keys(x.dataset)[0]===k)x.classList.toggle('on',x===b)})};
+}
+$('#tools').addEventListener('click',e=>{
+  const x=e.target.closest('[data-x]');if(x){if(x.dataset.x==='img')$('#impB').click();else $('#stkB').click();return}
+  const b=e.target.closest('[data-tool]');if(!b||!isGN())return;
+  if(b.dataset.tool===tool&&b.classList.contains('on')){e.stopImmediatePropagation();if(tPopEl)tPopClose();else toolPop(b)}else tPopClose();
+},true);
+addEventListener('pointerdown',e=>{if(tPopEl&&!tPopEl.contains(e.target)&&!e.target.closest('#tools'))tPopClose()},true);
+/* Einstellungen wie in GoodNotes */
+function settingsDlg(){
+  const lo=$('#logout'),ad=$('#admI'),acc=$('#store').textContent;
+  dialog(`<h2>Einstellungen</h2>
+  <div class="setl">
+    <p class="lab">Konto</p><div class="setg"><div class="setr"><span>${esc(acc||'Notely')}</span></div>${lo&&!lo.hidden?'<button class="setr" id="stLo"><span>Abmelden</span><i>›</i></button>':''}</div>
+    <p class="lab">Allgemein</p><div class="setg"><button class="setr" id="stLook"><span>Darstellung</span><i>›</i></button><button class="setr kbhint" id="stKb"><span>Tastenkürzel</span><i>›</i></button>${ad?'<button class="setr" id="stAd"><span>Admin-Zugang</span><i>›</i></button>':''}</div>
+    <p class="lab">Über</p><div class="setg"><div class="setr"><span>Notely</span><small>${esc(($('.ver')||{}).textContent||'')}</small></div></div>
+  </div>
+  <div class="acts"><span></span><button class="pri" id="stX">Fertig</button></div>`,b=>{
+    const g=s=>b.querySelector(s);g('#stX').onclick=closeDlg;
+    g('#stLook').onclick=()=>{closeDlg();lookDialog()};
+    const k=g('#stKb');if(k)k.onclick=()=>{closeDlg();kbdHelp()};
+    const a=g('#stAd');if(a)a.onclick=()=>{closeDlg();ad.click()};
+    const l=g('#stLo');if(l)l.onclick=()=>{closeDlg();lo.click()};
+  });
+}
+$('#setB').onclick=()=>isGN()?settingsDlg():lookDialog();
+/* Version 16: noch mehr GoodNotes – Tabs, Auswählen, Laserpointer, Seiten-Menü, Teilen */
+/* ---- Dokument-Tabs oben ---- */
+let tabs=[];try{tabs=JSON.parse(localStorage.getItem('notely-tabs')||'[]')}catch(e){}
+const saveTabs=()=>{try{localStorage.setItem('notely-tabs',JSON.stringify(tabs.slice(0,8)))}catch(e){}};
+function renderTabs(){
+  const bar=$('#tabsBar');if(!bar)return;
+  tabs=tabs.filter(id=>byId(id));
+  bar.hidden=!isGN()||!cur||cur.ro||tabs.length<2;
+  $('#ed').classList.toggle('hastabs',!bar.hidden);
+  if(bar.hidden)return;
+  bar.innerHTML=tabs.map(id=>{const n=byId(id);return `<div class="dtab${cur&&cur.id===id?' on':''}" data-id="${esc(id)}"><button class="dtn">${esc(n.title)}</button><button class="dtx" aria-label="Tab schließen">×</button></div>`}).join('');
+}
+$('#tabsBar').addEventListener('click',e=>{
+  const t=e.target.closest('.dtab');if(!t)return;const id=t.dataset.id;
+  if(e.target.closest('.dtx')){tabs=tabs.filter(x=>x!==id);saveTabs();if(cur&&cur.id===id){const nx=tabs[0];leave();if(nx)openNb(nx)}else renderTabs();return}
+  if(cur&&cur.id===id)return;
+  leave();openNb(id);
+});
+/* Reihenfolge der Tabs stabil halten: neue Tabs hinten anhängen statt vorne */
+{const _o2=openNb;openNb=async function(id){if(byId(id)&&!tabs.includes(id)){tabs=[...tabs,id].slice(-8);saveTabs()}const r=_o2(id);renderTabs();await r;renderTabs();return r}}
+/* ---- Auswählen in der Übersicht ---- */
+let selMode=false,selSet=new Set();
+function selRender(){
+  $('#lib').classList.toggle('selm',selMode);$('#gSel').textContent=selMode?'Fertig':'Auswählen';
+  const sb=$('#libSel');sb.hidden=!selMode;
+  $('#grid').querySelectorAll('.gc').forEach(c=>{const b=c.querySelector('[data-open]');if(b)c.classList.toggle('picked',selSet.has(b.dataset.open))});
+  $('#lsN').textContent=selSet.size?`${selSet.size} ausgewählt`:'Notizbücher antippen';
+  $('#libSel').querySelectorAll('button').forEach(b=>b.disabled=!selSet.size);
+}
+$('#gSel').onclick=()=>{selMode=!selMode;selSet.clear();selRender()};
+$('#grid').addEventListener('click',e=>{
+  if(!selMode)return;const c=e.target.closest('.gc');if(!c)return;e.stopImmediatePropagation();e.preventDefault();
+  const id=c.querySelector('[data-open]')?.dataset.open;if(!id)return;selSet.has(id)?selSet.delete(id):selSet.add(id);selRender();
+},true);
+$('#libSel').addEventListener('click',async e=>{
+  const b=e.target.closest('button[data-a]');if(!b||!selSet.size)return;const list=[...selSet].map(byId).filter(Boolean);
+  if(b.dataset.a==='fav'){const on=!list.every(n=>n.fav);list.forEach(n=>{n.fav=on;saveNb(n,true)});toast(on?'Zu Favoriten hinzugefügt':'Aus Favoriten entfernt')}
+  if(b.dataset.a==='move'){return gPop(b,[{t:'Kein Ordner',f:()=>{list.forEach(n=>{n.folder=null;saveNb(n,true)});selMode=false;renderLib();selRender()}},...lfTree().map(([f,d])=>({t:' '.repeat(d)+f.name,f:()=>{list.forEach(n=>{n.folder=f.id;saveNb(n,true)});toast(`${list.length} verschoben nach „${f.name}“`);selMode=false;renderLib();selRender()}}))],'Verschieben nach')}
+  if(b.dataset.a==='del'){if(!b.dataset.armed){b.dataset.armed=1;b.textContent=`${list.length} wirklich löschen?`;return}
+    nbs=nbs.filter(n=>!selSet.has(n.id));for(const n of list){try{await store.delNb(n)}catch(err){}}toast(list.length===1?'Notizbuch gelöscht':`${list.length} Notizbücher gelöscht`)}
+  selMode=false;selSet.clear();renderLib();selRender();
+  const d=$('#libSel [data-a="del"]');d.textContent='Löschen';delete d.dataset.armed;
+});
+{const _rl=renderLib;renderLib=function(){_rl();if(selMode)selRender();renderTabs()}}
+/* ---- Laserpointer ---- */
+const lzC=document.createElement('canvas');lzC.id='lzC';$('#ed').append(lzC);let lzPts=[],lzRaf=0,lzDown=false;
+function lzSize(){const r=box.getBoundingClientRect(),e=$('#ed').getBoundingClientRect(),d=devicePixelRatio||1;lzC.style.left=(r.left-e.left)+'px';lzC.style.top=(r.top-e.top)+'px';lzC.style.width=r.width+'px';lzC.style.height=r.height+'px';lzC.width=r.width*d;lzC.height=r.height*d}
+function lzLoop(){const x=lzC.getContext('2d'),d=devicePixelRatio||1,now=performance.now();x.setTransform(d,0,0,d,0,0);x.clearRect(0,0,lzC.width,lzC.height);
+  lzPts=lzPts.filter(p=>now-p.t<900);
+  for(let i=1;i<lzPts.length;i++){const a=lzPts[i-1],b=lzPts[i];if(b.s!==a.s)continue;const al=1-(now-b.t)/900;x.strokeStyle=`rgba(255,59,48,${al})`;x.lineWidth=5;x.lineCap='round';x.shadowColor='rgba(255,59,48,.8)';x.shadowBlur=12;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}
+  if(lzPts.length||lzDown)lzRaf=requestAnimationFrame(lzLoop);else{lzRaf=0}}
+let lzS=0;
+box.addEventListener('pointerdown',e=>{if(tool!=='laser'||(e.pointerType==='touch'&&penOnly))return;e.stopImmediatePropagation();e.preventDefault();lzSize();lzDown=true;lzS++;const r=lzC.getBoundingClientRect();lzPts.push({x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now(),s:lzS});if(!lzRaf)lzRaf=requestAnimationFrame(lzLoop)},true);
+box.addEventListener('pointermove',e=>{if(tool!=='laser'||!lzDown)return;e.stopImmediatePropagation();const r=lzC.getBoundingClientRect();lzPts.push({x:e.clientX-r.left,y:e.clientY-r.top,t:performance.now(),s:lzS})},true);
+addEventListener('pointerup',()=>{lzDown=false},true);
+{const _rt3=renderTools;renderTools=function(){_rt3();if(cur&&cur.ro)return;const h=$('#tools [data-tool="hand"]');if(h&&isGN())h.insertAdjacentHTML('beforebegin',`<button class="tl${tool==='laser'?' on':''}" data-tool="laser" title="Laserpointer"><svg class="i" viewBox="0 0 24 24"><path d="M5 19l9-9 M14 10l2-2 M16.5 4.5v2 M19.5 7.5h-2 M18.6 5.4l-1.4 1.4"/><circle cx="18" cy="6" r=".5"/></svg><span>Laser</span></button>`);if(tool==='laser'){$('#opts').innerHTML='';box.className='t-laser'}}}
+/* ---- Neue Seite: Menü wie GoodNotes ---- */
+$('#addTop').onclick=()=>{if(!cur||cur.ro)return;const c=ci();
+  gPop($('#addTop'),[{t:'Vor dieser Seite',ic:'plus',f:()=>{insertPage(newPage(pages[c]),c);toast('Neue Seite eingefügt')}},{t:'Nach dieser Seite',ic:'plus',f:()=>addPage(c)},{t:'Am Ende',ic:'plus',f:()=>addPage(pages.length-1)},'-',{t:'Bild oder PDF importieren',ic:'imp',f:()=>$('#impB').click()}],'Seite hinzufügen')};
+/* ---- Teilen ---- */
+$('#shrB').onclick=()=>{if(!cur)return;const pg=pages[ci()];
+  gPop($('#shrB'),[{t:'Als PDF exportieren',ic:'share',f:()=>exportPdf()},{t:'Diese Seite als Bild',ic:'share',f:()=>exportPng(pg)},...(cur.ro?[]:['-',{t:'In einem Kurs freigeben',ic:'share',f:()=>shareDialog(cur)}])],'Teilen')};
+/* Version 17: Klebeband zum Lernen (wie GoodNotes) */
+const TPC=['#ffb3c7','#9fd8ff','#ffe08a','#b8f0c2','#c9b8ff'];
+let tapeC=TPC[0];try{const v=localStorage.getItem('notely-tape');if(TPC.includes(v))tapeC=v}catch(e){}
+{const _rt4=renderTools;renderTools=function(){_rt4();if(cur&&cur.ro)return;
+  const l=$('#tools [data-tool="lasso"]');if(l&&isGN())l.insertAdjacentHTML('beforebegin',`<button class="tl${tool==='tape'?' on':''}" data-tool="tape" title="Klebeband – zum Abdecken und Lernen"><svg class="i" viewBox="0 0 24 24"><path d="M4 9l11-5 5 11-11 5z M7.5 7.5l5 11 M11 6l5 11"/></svg><span>Klebeband</span></button>`);
+  if(tool==='tape'){
+    $('#opts').innerHTML=`<div class="grp">${TPC.map(c=>`<button class="sw${c===tapeC?' on':''}" data-tc="${c}" style="--c:${c}" aria-label="Klebeband-Farbe"></button>`).join('')}</div><div class="grp"><button class="chip" data-ta="show">Alle aufdecken</button><button class="chip" data-ta="hide">Alle abdecken</button></div><span class="hint">Ziehen = Klebeband aufkleben · Antippen = auf- oder zudecken</span>`;
+    box.className='t-tape';
+  }
+}}
+$('#opts').addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.tc){tapeC=b.dataset.tc;try{localStorage.setItem('notely-tape',tapeC)}catch(_){}renderTools()}
+  if(b.dataset.ta){const open=b.dataset.ta==='show';let n=0;pages.forEach(pg=>{let ch=false;pg.items.forEach(it=>{if(it.k==='sh'&&it.t==='tape'&&!!it.open!==open){it.open=open;ch=true;n++}});if(ch){repaint(pg);changed(pg)}});toast(n?(open?'Alles aufgedeckt':'Alles abgedeckt'):'Kein Klebeband in diesem Notizbuch')}
+});
+/* Zeichnen: Klebeband als Form-Element (so klappen Radierer, Lasso, Rückgängig) */
+{const _di=drawItem;drawItem=function(x,it){
+  if(it.k!=='sh'||it.t!=='tape')return _di(x,it);
+  x.save();x.lineCap='butt';x.strokeStyle=it.c;
+  x.beginPath();x.moveTo(it.x0,it.y0);x.lineTo(it.x1,it.y1);
+  if(it.open){x.globalAlpha=.28;x.lineWidth=it.w;x.stroke();x.globalAlpha=.8;x.setLineDash([10,8]);x.lineWidth=2.5;
+    const a=Math.atan2(it.y1-it.y0,it.x1-it.x0),ox=Math.sin(a)*it.w/2,oy=-Math.cos(a)*it.w/2;
+    for(const s of[1,-1]){x.beginPath();x.moveTo(it.x0+ox*s,it.y0+oy*s);x.lineTo(it.x1+ox*s,it.y1+oy*s);x.stroke()}}
+  else{x.globalAlpha=1;x.lineWidth=it.w;x.stroke();x.strokeStyle='rgba(255,255,255,.28)';x.setLineDash([7,11]);x.stroke()}
+  x.restore();
+}}
+const tpSegD=(px,py,it)=>{const dx=it.x1-it.x0,dy=it.y1-it.y0,L=dx*dx+dy*dy||1,t=Math.max(0,Math.min(1,((px-it.x0)*dx+(py-it.y0)*dy)/L));return Math.hypot(px-(it.x0+t*dx),py-(it.y0+t*dy))};
+function tapeAt(pg,x,y){for(let i=pg.items.length-1;i>=0;i--){const it=pg.items[i];if(it.k==='sh'&&it.t==='tape'&&tpSegD(x,y,it)<=it.w/2+6)return it}return null}
+function tapeToggle(pg,it){it.open=!it.open;repaint(pg);changed(pg);if(thOpen)thRender()}
+let tpA=null;
+box.addEventListener('pointerdown',e=>{
+  if(tool!=='tape'||cur&&cur.ro||(e.pointerType==='touch'&&penOnly))return;const pg=pgAt(e);if(!pg)return;
+  e.stopImmediatePropagation();e.preventDefault();const[x,y]=pt(e,pg);
+  tpA={pg,id:e.pointerId,x0:x,y0:y,it:null};try{e.target.setPointerCapture(e.pointerId)}catch(_){}
+},true);
+box.addEventListener('pointermove',e=>{
+  if(!tpA||e.pointerId!==tpA.id)return;e.stopImmediatePropagation();const[x,y]=pt(e,tpA.pg);
+  if(!tpA.it&&Math.hypot(x-tpA.x0,y-tpA.y0)<12)return;
+  if(!tpA.it){tpA.it={k:'sh',t:'tape',c:tapeC,w:38,x0:tpA.x0,y0:tpA.y0,x1:x,y1:y};tpA.pg.items.push(tpA.it)}
+  let x1=x,y1=y;const a=Math.atan2(y-tpA.y0,x-tpA.x0),sn=Math.round(a/(Math.PI/12))*(Math.PI/12);
+  if(Math.abs(a-sn)<.06){const L=Math.hypot(x-tpA.x0,y-tpA.y0);x1=tpA.x0+Math.cos(sn)*L;y1=tpA.y0+Math.sin(sn)*L}
+  tpA.it.x1=x1;tpA.it.y1=y1;paint(tpA.pg);
+},true);
+const tpEnd=e=>{
+  if(!tpA||e.pointerId!==tpA.id)return;e.stopImmediatePropagation();const{pg,it}=tpA;tpA=null;
+  if(!it){const[x,y]=pt(e,pg),t=tapeAt(pg,x,y);if(t)tapeToggle(pg,t);return}
+  push({pg,u:()=>{pg.items=pg.items.filter(i=>i!==it)},r:()=>{pg.items.push(it)}});changed(pg);if(thOpen)thRender();
+};
+box.addEventListener('pointerup',tpEnd,true);box.addEventListener('pointercancel',tpEnd,true);
+/* Mit der Hand oder im Ansehen-Modus aufdecken */
+box.addEventListener('click',e=>{if(tool!=='hand'&&!(cur&&cur.ro))return;const pg=pgAt(e);if(!pg)return;const[x,y]=pt(e,pg),t=tapeAt(pg,x,y);if(t){t.open=!t.open;repaint(pg);if(!cur.ro)changed(pg)}});
 /* Start */
 renderTools();
 (async()=>{
@@ -2672,6 +2834,75 @@ html.gn .aw::before{content:""!important;background:url("data:image/svg+xml,%3Cs
 .fnr button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:10px 8px;border:0;border-bottom:1px solid var(--line);background:none;border-radius:8px;color:var(--ink)}
 .fnr button:hover{background:var(--chip)}.fnr b{font-size:14px;color:#3478f6}.fnr span{font-size:14px;line-height:1.4}.fnr mark{background:#ffe066;border-radius:3px;padding:0 1px}
 @media(min-width:900px){html.gn .top{position:relative}html.gn #nbTitle{position:absolute;left:50%;transform:translateX(-50%);max-width:30vw;margin:0}}
+/* Version 15: schlicht wie GoodNotes */
+html.gn .gmfoot{display:none!important}
+html.gn #lib.gn .cover .lb,html.gn #lib.gn .cover .cvs,html.gn .cvprev .cvs,html.gn .cvprev .lb{display:none!important}
+html.gn #lib.gn .cover{background:var(--c)!important}
+html.gn #lib.gn .cover.hasimg{background:#ddd!important}
+html.gn #lib.gn .cover::after{display:block!important;content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,255,255,.12),transparent 30%,transparent 70%,rgba(0,0,0,.06));width:auto;left:0;right:0}
+html.gn .lab:has(+ #fS),html.gn #fS,html.gn #fPat{display:none!important}
+html.gn #lib.gn .gstar:not(.on){display:none}
+html.gn #lib.gn .gtl{font-weight:500}
+/* Kopfleiste: Reihenfolge wie GoodNotes */
+html.gn .top{gap:0}
+html.gn #back{order:0}html.gn #ovw{order:1}html.gn #fndB{order:2}html.gn #bmB{order:3}html.gn #nbTitle{order:4}html.gn #stat{order:5}html.gn .top .sp{order:6}html.gn #cpy{order:7}html.gn #undo{order:8}html.gn #redo{order:9}html.gn #aiB{order:10}html.gn #addTop{order:11}html.gn #moreB{order:12}
+html.gn #impB,html.gn #stkB{display:none!important}
+html.gn #aiB{color:var(--gA)!important}
+html.gn #stat{font-size:12px}
+/* Werkzeugleiste: nur Werkzeuge, 3 Farben, Stärken */
+html.gn #opts .grp:has(.chip),html.gn #opts .hint{display:none!important}
+html.gn #opts .grp:has(.sw) .sw:not(.on):not(.cust):nth-child(n+4){display:none}
+html.gn #opts .sw.cust{opacity:.9}
+html.gn #tools::after{display:none}
+html.gn .tbar{justify-content:center;gap:0 18px!important}
+html.gn #opts{gap:0 14px}
+html.gn #opts .grp{gap:6px}
+html.gn .tl.tx2{color:var(--gTx)}
+html.gn .tl.on::after{content:"";position:absolute;bottom:3px;left:50%;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:var(--gA)}
+html.gn .tl{position:relative}
+.tpop{min-width:200px;padding:8px}
+.tpop .grp{display:flex;flex-direction:column;align-items:stretch;gap:2px}
+.tpop .chip{justify-content:flex-start;min-height:40px!important;border-radius:9px!important;font-size:15px!important;text-align:left;padding:0 12px!important;background:none!important;color:var(--ink)!important;display:flex;align-items:center}
+.tpop .chip.on{color:#3478f6!important;font-weight:600}
+.tpop .chip.on::after{content:"✓";margin-left:auto;padding-left:14px}
+/* Einstellungen */
+.setl .lab{margin:16px 4px 6px}
+.setg{background:light-dark(#f2f2f7,#2c2c2e);border-radius:12px;overflow:hidden}
+.setr{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;padding:0 14px;background:none;border:0;border-bottom:1px solid light-dark(#e1e1e6,#3a3a3c);font-size:15.5px;color:var(--ink);text-align:left}
+.setr:last-child{border-bottom:0}.setr span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}.setr i{font-style:normal;color:var(--mute);font-size:20px}.setr small{color:var(--mute)}
+button.setr:hover{background:light-dark(#e8e8ed,#3a3a3c)}
+html.gn .sw:not(.on){box-shadow:inset 0 0 0 1px light-dark(rgba(0,0,0,.15),rgba(255,255,255,.35))}
+
+/* Version 16 */
+#tabsBar{display:flex;gap:2px;padding:calc(env(safe-area-inset-top) + 4px) 8px 0;background:light-dark(#e9e9ee,#111113);overflow-x:auto;scrollbar-width:none}
+#tabsBar[hidden]{display:none}
+#ed.hastabs .top{padding-top:2px!important}
+.dtab{display:flex;align-items:center;min-width:120px;max-width:220px;flex:0 1 200px;border-radius:9px 9px 0 0;background:transparent;color:light-dark(#6e6e73,#98989d)}
+.dtab.on{background:var(--gBar,#f7f7f9);color:light-dark(#1c1c1e,#f2f2f5)}
+.dtab:not(.on):hover{background:light-dark(#dedee3,#1c1c1e)}
+.dtn{flex:1;min-width:0;background:none;border:0;color:inherit;font-size:13.5px;font-weight:500;padding:8px 6px 8px 12px;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dtab.on .dtn{font-weight:600}
+.dtx{width:26px;height:26px;margin-right:4px;border-radius:6px;background:none;border:0;color:inherit;font-size:17px;line-height:1;opacity:.7}
+.dtx:hover{background:light-dark(#d4d4da,#2c2c30);opacity:1}
+html.gn #shrB{order:3}
+#shrB{display:none}html.gn #shrB{display:grid}
+#gSel{background:none;border:0;color:var(--gA,#3478f6);font-size:16px;font-weight:500;padding:0 10px;min-height:40px;border-radius:9px}
+#gSel:hover{background:var(--gHov)}
+#lib.selm .gc{cursor:pointer}
+#lib.selm .gc .gcv::after{content:"";position:absolute;right:8px;bottom:8px;width:24px;height:24px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.25);box-shadow:0 1px 4px rgba(0,0,0,.3)}
+#lib.selm .gc.picked .gcv::after{background:#3478f6 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12l4 4 8-8' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+#lib.selm .gc.picked .cover{outline:3px solid #3478f6;outline-offset:3px}
+#lib.selm .gstar,#lib.selm .gtl .i{display:none}
+#libSel{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom) + 18px);z-index:30;display:flex;align-items:center;gap:4px;padding:6px;border-radius:16px;background:light-dark(rgba(250,250,252,.97),rgba(40,40,44,.97));box-shadow:0 10px 36px rgba(0,0,0,.22),0 0 0 .5px rgba(0,0,0,.1);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)}
+#libSel[hidden]{display:none}
+#lsN{padding:0 12px;font-size:14px;color:var(--gMu,#8a8a8f);white-space:nowrap}
+#libSel button{background:none;border:0;color:#3478f6;font-size:15px;font-weight:500;min-height:40px;padding:0 12px;border-radius:10px;white-space:nowrap}
+#libSel button:hover{background:color-mix(in srgb,#3478f6 12%,transparent)}
+#libSel button.dg{color:#e5484d}#libSel button:disabled{opacity:.35}
+@media(max-width:900px){#libSel{bottom:calc(env(safe-area-inset-bottom) + 76px)}}
+#lzC{position:absolute;pointer-events:none;z-index:7}
+#pages.t-laser .pg{cursor:crosshair}
+#pages.t-tape .pg{cursor:crosshair}
 </style>
 </body>
 </html>
